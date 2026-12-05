@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>Anthropic が創薬データを買おうとしている ―― 売る側と買う側の損得と断られた後の次の手 | XLM開発会議 城北支部</title>
+  <meta name="description" content="Anthropic がバイオ企業の未公開の創薬データを買おうとし、多くの企業が断っていると報じられました。大手 AI 企業がこれまで独自データをどう得てきたか、売る側と買う側の損得、断られた後に双方が取りうる次の手を、公表資料をもとに整理します。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Anthropic が創薬データを買おうとしている ―― 売る側と買う側の損得と断られた後の次の手 | XLM開発会議 城北支部">
+  <meta property="og:description" content="Anthropic がバイオ企業の未公開の創薬データを買おうとし、多くの企業が断っていると報じられました。大手 AI 企業がこれまで独自データをどう得てきたか、売る側と買う側の損得、断られた後に双方が取りうる次の手を、公表資料をもとに整理します。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/blog/20261201-anthropic-drug-data/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/blog-20261201-anthropic-drug-data.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="Anthropic が創薬データを買おうとしている ―― 売る側と買う側の損得と断られた後の次の手">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/blog/20261201-anthropic-drug-data/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../../contents/">コンテンツ</a>
+        <a href="../" aria-current="page">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article>
+      <header class="section page-head post-head">
+        <div class="wrap">
+          <div class="post-head-in">
+            <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">ブログ</a></p>
+            <p class="content-meta"><time datetime="2026-12-01">2026.12.01</time><span class="content-tag">解説</span></p>
+            <h1>Anthropic が創薬データを買おうとしている ―― 売る側と買う側の損得と断られた後の次の手</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-paper">
+      <div class="wrap">
+        <div class="post-body">
+          <p>2026年11月30日、米国のテック系メディア The Information が「Anthropic がバイオ企業の創薬データを買おうとしているが、多くの企業が応じていない」と報じました<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup>。求めているのは、論文にならない失敗した実験や、途中でやめた臨床試験の結果など、外に出ていないデータだとされます。</p>
+          <p>AI 企業が自社のモデルを鍛えるために、外にないデータを探すのは今に始まったことではありません。この記事では、まず何が報じられたのかを確かめます。そのうえで、大手 AI 企業や IT 企業がこれまで独自データをどう得てきたかを振り返ります。最後に、データを売る側と買う側の損得と、断られた後に双方が取りうる次の手を整理します。</p>
+
+          <div class="keypoints">
+            <p class="keypoints-title">この記事のポイント</p>
+            <ul>
+              <li>報道によると、断る理由は<strong>「データを渡すと Anthropic が創薬の競合になる」</strong>という懸念です。提示額や Anthropic の担当者の発言は報じられていません。</li>
+              <li>これまでの医療データの取引では、<strong>製薬会社がデータ企業にお金を払う</strong>のがふつうでした。製薬会社どうしは、生データを外に出さずにモデルだけを共有する連合学習を選んできました。</li>
+              <li>Anthropic はデータを買う以外の手も、すでに打っています。<strong>会社ごと買う</strong>、<strong>計算資源と人を出して共同で研究する</strong>、<strong>自社の実験室でデータを作る</strong>の3つです。断った企業には、データを手元に置いたまま価値を得る道があります。</li>
+            </ul>
+          </div>
+
+          <p class="post-note">この記事は2026年12月1日時点の情報です。The Information の記事は有料のため本文は読めていません。報道の中身は、それを転載・要約した記事で確かめました。</p>
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">目次</p>
+            <ol>
+              <li><a href="#sec1">何が報じられたのか</a></li>
+              <li><a href="#sec2">Anthropic はなぜ創薬のデータを求めるのか</a></li>
+              <li><a href="#sec3">大手 AI 企業や IT 企業は独自データをどう得てきたか</a>
+                <ol>
+                  <li><a href="#sec3-1">データを得る5つの形</a></li>
+                  <li><a href="#sec3-2">うまくいかなかった例</a></li>
+                </ol>
+              </li>
+              <li><a href="#sec4">データを売る側の得と損</a></li>
+              <li><a href="#sec5">データを買う側の得と損</a></li>
+              <li><a href="#sec6">断られた後に Anthropic が取りうる次の手</a></li>
+              <li><a href="#sec7">断った企業が取りうる次の手</a></li>
+              <li><a href="#sec8">筆者の見立て</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="sec1">何が報じられたのか</h2>
+          <p>転載・要約した記事によると、報道の中身は次のとおりです<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup>。Anthropic はバイオ企業の非公開の研究データを、買うかライセンスを受ける形で手に入れようとしています。ところが多くの企業は応じていません。</p>
+          <p>断った例として名前が出たのが、AI 創薬の新興企業 Noetik です。CEO の Ron Alfa は「データを Anthropic にライセンスするなら、私たちが存在する理由は何なのか」と話したとされます<sup class="cite"><a href="#ref1">[1]</a></sup>。データを渡せば Anthropic のモデルが良くなり、いずれ Anthropic 自身が製薬会社に創薬の支援を売る競合になる、という懸念です。投資家の側にも、投資先に売らないよう助言した人がいると報じられました。</p>
+          <p>応じた例もあります。Generate Biomedicines は、Anthropic が創薬の進め方を観察できるようにする代わりに、Anthropic からエンジニアと計算資源の支援を受けると報じられました<sup class="cite"><a href="#ref2">[2]</a></sup>。データを売るのではなく、仕事ぶりを見せる形です。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>項目</th><th>報じられた内容</th><th>確かさ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">求めるデータ</th><td data-label="報じられた内容">論文にならない未公開のデータ。失敗した実験、中止した臨床試験の結果など</td><td data-label="確かさ"><span class="st st-mid">報道</span></td></tr>
+                <tr><th scope="row">取得の形</th><td data-label="報じられた内容">買う、またはライセンスを受ける</td><td data-label="確かさ"><span class="st st-mid">報道</span></td></tr>
+                <tr><th scope="row">断る理由</th><td data-label="報じられた内容">渡したデータで Anthropic が創薬の競合になるおそれ</td><td data-label="確かさ"><span class="st st-mid">報道</span></td></tr>
+                <tr><th scope="row">応じた例</th><td data-label="報じられた内容">Generate Biomedicines。データの売却ではなく、観察と引き換えに支援を受ける</td><td data-label="確かさ"><span class="st st-mid">報道</span></td></tr>
+                <tr><th scope="row">提示額</th><td data-label="報じられた内容">報じられていない</td><td data-label="確かさ"><span class="st st-ng">不明</span></td></tr>
+                <tr><th scope="row">Anthropic の発言</th><td data-label="報じられた内容">転載記事には、今回の件についての Anthropic の発言は見当たらない</td><td data-label="確かさ"><span class="st st-ng">不明</span></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図1</span>2026年11月30日の報道で報じられたことと、報じられていないこと。「報道」は The Information の記事を転載・要約した記事で確かめたもの<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup></figcaption>
+          </figure>
+
+          <aside class="column column-sm">
+            <p class="column-title">用語：独自データとデータライセンス</p>
+            <p>独自データ（プロプライエタリデータ）は、企業が自分で集めたり実験で作ったりして、外に公開していないデータです。データライセンスは、データの持ち主が権利を手元に残したまま、決まった目的と期間で使う権利を売る取引です。買い切りと違い、同じデータを複数の相手に売ることもできます。</p>
+          </aside>
+
+          <h2 id="sec2">Anthropic はなぜ創薬のデータを求めるのか</h2>
+          <p>今回の報道は、Anthropic がこの1年ほど続けてきたライフサイエンスへの動きの延長にあります。主な出来事を時系列に並べたのが図2です。</p>
+
+          <figure class="fig">
+            <ul class="timeline">
+              <li><b>2025年10月</b>研究者向けの「Claude for Life Sciences」を発表。実験ノートの Benchling や文献データベースの PubMed などにつなげるようにした<sup class="cite"><a href="#ref3">[3]</a></sup>。</li>
+              <li><b>2026年1月</b>「Claude for Healthcare」を発表し、医療の分野に広げた<sup class="cite"><a href="#ref4">[4]</a></sup>。</li>
+              <li><b>2026年4月</b>生物学の研究向けの AI モデルを作る Coefficient Bio の買収を完了。対価は自社株1540万株で、報道では約4億ドル相当とされる<sup class="cite"><a href="#ref6">[6]</a></sup>。</li>
+              <li><b>2026年9月</b>サンフランシスコの湾岸地域に、生物学の実験室（ウェットラボ）を設けたと Reuters が報じた<sup class="cite"><a href="#ref7">[7]</a></sup>。</li>
+              <li><b>2026年10月</b>社員1人の創薬企業 Mithril Medicine の買収と、自社での創薬の開始を公表。Bristol Myers Squibb や Generate Biomedicines など6社との提携も示した<sup class="cite"><a href="#ref5">[5]</a></sup>。</li>
+              <li><b>2026年11月</b>上場の目論見書で、医療・ライフサイエンスを新しい市場の筆頭に挙げた<sup class="cite"><a href="#ref6">[6]</a></sup>。月末にデータ購入の報道が出た<sup class="cite"><a href="#ref1">[1]</a></sup>。</li>
+            </ul>
+            <figcaption><span class="fig-no">図2</span>Anthropic のライフサイエンスへの主な動き</figcaption>
+          </figure>
+
+          <p>目論見書には、データについての記述もあります。Claude の学習データには、インターネットの公開情報のほかに、第三者からライセンスを受けたり作ってもらったりしたデータが含まれます。成功の条件として、データの提供元との関係を保つことを挙げています。競争上のリスクとしては、競合や顧客が「当社の持たない独自データ」を持つ可能性を書いています<sup class="cite"><a href="#ref6">[6]</a></sup>。</p>
+          <p>創薬では、公開データだけでは足りないとよく言われます。米国の51の大学医療センターの臨床試験を調べた研究では、終了から2年以内に結果が公開されたのは35.9%でした<sup class="cite"><a href="#ref18">[18]</a></sup>。効かなかった化合物や途中でやめた試験の記録は、とくに外に出にくいデータです。今回 Anthropic が求めたとされるのも、まさにこの種類のデータでした。</p>
+
+          <h2 id="sec3">大手 AI 企業や IT 企業は独自データをどう得てきたか</h2>
+          <p>外にないデータを得ようとする動きは、AI 企業に限らず IT 企業や製薬会社にもありました。医療と創薬の例を中心に、取得の形で分けて見ていきます。</p>
+
+          <h3 id="sec3-1">データを得る5つの形</h3>
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>形</th><th>データの動き</th><th>主な例</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">企業買収</th><td data-label="データの動き">データを持つ会社ごと買う</td><td data-label="主な例">Roche がカルテ由来のがんのデータを持つ Flatiron Health を19億ドルで買収（2018年）<sup class="cite"><a href="#ref9">[9]</a></sup>。Anthropic の Coefficient Bio と Mithril Medicine の買収</td></tr>
+                <tr><th scope="row">ライセンス</th><td data-label="データの動き">持ち主が権利を残したまま使わせる</td><td data-label="主な例">GSK が匿名化した患者データを使うため Tempus に初回7000万ドル（2022年）<sup class="cite"><a href="#ref13">[13]</a></sup>。Pathos が Tempus に3年で2億ドル<sup class="cite"><a href="#ref12">[12]</a></sup></td></tr>
+                <tr><th scope="row">共同研究</th><td data-label="データの動き">データを渡さず、一緒に研究や実験をする</td><td data-label="主な例">Generate Biomedicines と Anthropic（報道）<sup class="cite"><a href="#ref2">[2]</a></sup>。NVIDIA と Eli Lilly は実験で新しいデータを作る共同研究所を設けた<sup class="cite"><a href="#ref16">[16]</a></sup></td></tr>
+                <tr><th scope="row">連合学習</th><td data-label="データの動き">生データは各社に残し、モデルの更新分だけを集める</td><td data-label="主な例">製薬10社の MELLODDY（2019〜2022年）<sup class="cite"><a href="#ref14">[14]</a></sup>。AbbVie や武田など5社のタンパク質構造の共同学習<sup class="cite"><a href="#ref15">[15]</a></sup>。Lilly の TuneLab<sup class="cite"><a href="#ref16">[16]</a></sup></td></tr>
+                <tr><th scope="row">訴訟と和解</th><td data-label="データの動き">許可なく集めたデータについて、後から支払う</td><td data-label="主な例">海賊版の書籍を学習用に集めた件で、Anthropic が約15億ドルで和解（2026年7月に最終承認）<sup class="cite"><a href="#ref22">[22]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図3</span>独自データを得る主な形と実例</figcaption>
+          </figure>
+
+          <p>ここで気を付けたいのは、お金の向きです。医療データの取引では、製薬会社が Tempus のようなデータ企業にお金を払うのがふつうでした。公表された取引の金額を比べると、図4のようになります。AI 企業がバイオ企業からデータを買い取る形で、金額まで公表された例は見当たりませんでした。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">公表された医療・創薬データの取引の金額（億ドル）</p>
+              <p class="hbars-meta">棒の長さは Flatiron の買収額を100としたときの大きさ。Coefficient Bio は株式での支払いで、金額は報道の数字</p>
+              <div class="hbar"><span class="hbar-label">Roche → Flatiron（買収、2018年）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 100"></span></span><span class="hbar-val">19</span></div>
+              <div class="hbar"><span class="hbar-label">Anthropic → Coefficient Bio（買収、2026年）</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 21.1"></span></span><span class="hbar-val">約4</span></div>
+              <div class="hbar"><span class="hbar-label">Pathos → Tempus（ライセンス、3年）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 10.5"></span></span><span class="hbar-val">2</span></div>
+              <div class="hbar"><span class="hbar-label">GSK → Tempus（初回の支払い）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 3.7"></span></span><span class="hbar-val">0.7</span></div>
+              <div class="hbar"><span class="hbar-label">Recursion → Tempus（初回の支払い）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 1.2"></span></span><span class="hbar-val">0.22</span></div>
+            </div>
+            <figcaption><span class="fig-no">図4</span>公表された医療・創薬データの取引の金額<sup class="cite"><a href="#ref9">[9]</a></sup><sup class="cite"><a href="#ref12">[12]</a></sup><sup class="cite"><a href="#ref13">[13]</a></sup><sup class="cite"><a href="#ref6">[6]</a></sup>。Coefficient Bio はデータではなくモデルと人材を含む会社の買収で、同じ物差しでは比べられない</figcaption>
+          </figure>
+
+          <aside class="column column-sm">
+            <p class="column-title">用語：連合学習</p>
+            <p>連合学習（フェデレーテッドラーニング）は、データを1か所に集めずにモデルを学習させる方法です。各社が自分の環境でモデルを少し学習させ、その更新分だけを持ち寄って1つのモデルにまとめます。生データは外に出ません。製薬10社が参加した MELLODDY では、26億件を超える非公開の活性データを使い、全社で自社のモデルが良くなりました。ただし、データを増やしたときの伸びは頭打ちになったと報告されています<sup class="cite"><a href="#ref14">[14]</a></sup>。</p>
+          </aside>
+
+          <h3 id="sec3-2">うまくいかなかった例</h3>
+          <p>データを得ようとして、うまくいかなかった例もあります。</p>
+          <ul>
+            <li><strong>買ったデータを手放した</strong>：IBM は Watson Health のために医療費データの Truven などを買い集めました。しかし2022年1月、そのデータと分析の事業を投資会社に売ると発表しました。IBM は理由を、ハイブリッドクラウドと AI の戦略に集中するためと説明しています<sup class="cite"><a href="#ref10">[10]</a></sup>。</li>
+            <li><strong>患者データの提供が違法とされた</strong>：英国の Royal Free 病院は、約160万人分の患者記録を Google DeepMind に渡しました。英国の個人情報保護の監督機関 ICO は2017年に、病院の側がデータ保護法を守っていなかったと判断しました<sup class="cite"><a href="#ref11">[11]</a></sup>。</li>
+            <li><strong>断った側が訴えた</strong>：書籍の著者たちは、許可なく集められた本で学習されたとして Anthropic を訴え、約15億ドルの和解に至りました<sup class="cite"><a href="#ref22">[22]</a></sup>。</li>
+          </ul>
+
+          <h2 id="sec4">データを売る側の得と損</h2>
+          <p>データを持つバイオ企業や製薬会社にとって、売ることには得も損もあります。整理したのが図5です。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>観点</th><th>得</th><th>損</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">お金</th><td data-label="得">現金が入る。Tempus は2025年に、データと関連サービスで3.164億ドルを売り上げた<sup class="cite"><a href="#ref12">[12]</a></sup></td><td data-label="損">データの値段には相場がなく、安く売りすぎるおそれがある。データを売っていない Kanvas の CEO は、受けた申し出が「不十分だった」と話したとされる<sup class="cite"><a href="#ref2">[2]</a></sup></td></tr>
+                <tr><th scope="row">競争</th><td data-label="得">AI 企業の技術や計算資源を使える</td><td data-label="損">買い手のモデルが良くなり、自社の強みが薄れる。買い手が同じ市場の競合になるおそれもある（Noetik の懸念）<sup class="cite"><a href="#ref1">[1]</a></sup></td></tr>
+                <tr><th scope="row">権利</th><td data-label="得">ライセンスなら権利を手元に残し、複数の相手に売れる。Tempus は匿名化したデータの権利を持ち続けている<sup class="cite"><a href="#ref12">[12]</a></sup></td><td data-label="損">モデルに一度学習させたデータは取り戻せない</td></tr>
+                <tr><th scope="row">規制</th><td data-label="得">匿名化すれば、米国の医療情報の規制の対象から外せる<sup class="cite"><a href="#ref20">[20]</a></sup></td><td data-label="損">患者の同意の範囲を超えると責任を負う。Tempus 自身が同意の不足を事業のリスクに挙げている<sup class="cite"><a href="#ref12">[12]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図5</span>データを売る側から見た得と損（筆者の整理）</figcaption>
+          </figure>
+
+          <p>製薬会社の側でも、提携で生まれたデータの扱いが交渉の争点になっています。業界紙 BioSpace によると、Bayer は提携先のデータを厳しく管理することを求めてきました。Astellas の法務担当者は「データの取引の話が来たら不在の自動返信をオンにする」と冗談を言ったそうです<sup class="cite"><a href="#ref19">[19]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">用語：匿名化と医療データの規制</p>
+            <p>米国の医療情報の規制 HIPAA では、決まった方法で匿名化した情報は保護の対象から外れます。EU の GDPR では、健康や遺伝の情報は特別な種類のデータとして、原則として処理が禁止されています。例外は本人の明示の同意や、保護措置のもとでの科学研究などです。日本では2024年4月に改正次世代医療基盤法が施行され、国が認定した事業者が使える「仮名加工医療情報」が設けられました<sup class="cite"><a href="#ref20">[20]</a></sup>。</p>
+          </aside>
+
+          <h2 id="sec5">データを買う側の得と損</h2>
+          <p>買う側の Anthropic にとっての得と損をまとめたのが図6です。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>観点</th><th>得</th><th>損</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">モデルの性能</th><td data-label="得">公開データにない失敗の記録で、モデルが「何がうまくいかないか」を学べる</td><td data-label="損">出どころの違うデータを混ぜると雑音が増える。データを増やしても伸びは頭打ちになりうる<sup class="cite"><a href="#ref14">[14]</a></sup></td></tr>
+                <tr><th scope="row">競争</th><td data-label="得">他の AI 企業が持たないデータで差を付けられる。目論見書も独自データの不足をリスクに挙げている<sup class="cite"><a href="#ref6">[6]</a></sup></td><td data-label="損">データを持つ企業から「競合」と見られ、顧客や提携先との信頼を損なうおそれがある</td></tr>
+                <tr><th scope="row">費用</th><td data-label="得">自前で同じ実験をやり直すより早く安い場合がある</td><td data-label="損">相場がなく、独占で買えば高くつく</td></tr>
+                <tr><th scope="row">信頼と規制</th><td data-label="得">—</td><td data-label="損">患者データの扱いを誤れば、規制当局の判断や訴訟で評判を損なう<sup class="cite"><a href="#ref11">[11]</a></sup><sup class="cite"><a href="#ref22">[22]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図6</span>データを買う側（Anthropic）から見た得と損（筆者の整理）</figcaption>
+          </figure>
+
+          <p>信頼の問題は、Anthropic 自身も意識しているようです。Reuters の報道によると、Anthropic のライフサイエンス責任者は「薬を市場に出すことを事業にしている製薬会社やバイオ企業と競争するつもりはない」と話しています<sup class="cite"><a href="#ref7">[7]</a></sup>。一方で、自社で創薬を始めたことも公表しています<sup class="cite"><a href="#ref5">[5]</a></sup>。データを持つ企業がこの2つをどう受け止めるかが、交渉の行方を左右しそうです。</p>
+          <p>なお、Anthropic の商用規約は、顧客が Claude に送った内容で学習しないと定めています<sup class="cite"><a href="#ref8">[8]</a></sup>。ただしこれは、顧客が Claude を使うときのデータの話です。データそのものを買ったりライセンスを受けたりする取引は、これとは別の契約になります。</p>
+
+          <h2 id="sec6">断られた後に Anthropic が取りうる次の手</h2>
+          <p>データを売ってもらえない場合でも、Anthropic にはいくつかの道があります。その多くは、すでに Anthropic 自身や他社が実際に取っている手です。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>次の手</th><th>中身</th><th>実例</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">会社ごと買う</th><td data-label="中身">データやモデル、人材を持つ会社を買う</td><td data-label="実例">Anthropic の Coefficient Bio と Mithril Medicine の買収<sup class="cite"><a href="#ref5">[5]</a></sup><sup class="cite"><a href="#ref6">[6]</a></sup>。Roche の Flatiron の買収<sup class="cite"><a href="#ref9">[9]</a></sup></td></tr>
+                <tr><th scope="row">共同研究で観察する</th><td data-label="中身">データを買わずに、計算資源や人を出して一緒に創薬する</td><td data-label="実例">Generate Biomedicines との協力（報道）<sup class="cite"><a href="#ref2">[2]</a></sup>。10月に公表した6社との提携<sup class="cite"><a href="#ref5">[5]</a></sup></td></tr>
+                <tr><th scope="row">データを自前で作る</th><td data-label="中身">自社の実験室や自動化した実験で、新しいデータを作る</td><td data-label="実例">Anthropic のウェットラボ<sup class="cite"><a href="#ref7">[7]</a></sup>。NVIDIA と Lilly の共同研究所<sup class="cite"><a href="#ref16">[16]</a></sup></td></tr>
+                <tr><th scope="row">埋もれたデータを掘り起こす</th><td data-label="中身">破綻したバイオ企業の申請書類などを非独占で買う。公開データ作りに資金を出す</td><td data-label="実例">OpenAI の財団が、破綻企業のデータを集める試みに資金を出した<sup class="cite"><a href="#ref21">[21]</a></sup></td></tr>
+                <tr><th scope="row">データのある場所へつなぐ</th><td data-label="中身">データを持ち出さず、顧客の環境で Claude に使わせる</td><td data-label="実例">Claude for Life Sciences と研究用の作業環境 Claude Science<sup class="cite"><a href="#ref3">[3]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図7</span>データの購入を断られた後に、AI 企業が取りうる次の手</figcaption>
+          </figure>
+
+          <p>「データを自前で作る」と「会社ごと買う」は、データを持つ企業から見ると、Anthropic が競合に近づく動きでもあります。データを売ってもらえないほど、Anthropic は自分で作る方向に進みやすくなります。すると、売らなかった理由である「競合になる」という懸念が、かえって現実に近づくかもしれません。</p>
+
+          <h2 id="sec7">断った企業が取りうる次の手</h2>
+          <p>データを売らなかった企業にも、データを手元に置いたまま AI の力を使う道があります。製薬会社が実際に取っている形を並べたのが図8です。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>次の手</th><th>中身</th><th>実例</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">非独占で広く売る</th><td data-label="中身">1社に独占させず、権利を残して複数の相手にライセンスする</td><td data-label="実例">Tempus は取り決めの一部が独占でないと開示している<sup class="cite"><a href="#ref12">[12]</a></sup></td></tr>
+                <tr><th scope="row">同業で組む</th><td data-label="中身">連合学習で、データを出し合わずにモデルだけを共有する</td><td data-label="実例">MELLODDY<sup class="cite"><a href="#ref14">[14]</a></sup>。AISB では、できたモデルはデータを出した会社のものになる<sup class="cite"><a href="#ref15">[15]</a></sup></td></tr>
+                <tr><th scope="row">自社でモデルを持つ</th><td data-label="中身">自前の計算資源で、自社のデータからモデルを作る</td><td data-label="実例">Lilly は NVIDIA の GPU 1016基のスーパーコンピュータを持った<sup class="cite"><a href="#ref16">[16]</a></sup></td></tr>
+                <tr><th scope="row">専用モデルを作らせる</th><td data-label="中身">AI 企業に、自社のデータで自社だけが使うモデルを作らせる</td><td data-label="実例">Chai Discovery が Lilly のデータで Lilly 専用のモデルを作る（2026年1月）<sup class="cite"><a href="#ref17">[17]</a></sup></td></tr>
+                <tr><th scope="row">学習させずに使う</th><td data-label="中身">顧客のデータで学習しない契約のもとで AI を使う</td><td data-label="実例">Anthropic の商用規約<sup class="cite"><a href="#ref8">[8]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図8</span>データの売却を断った企業が取りうる次の手</figcaption>
+          </figure>
+
+          <p>Lilly の TuneLab は、さらに一歩進んだ形です。Lilly は10億ドル超をかけて得たとするデータでモデルを作り、バイオ企業に使わせています。その代わりに、参加する企業のデータでモデルを連合学習で磨きます<sup class="cite"><a href="#ref16">[16]</a></sup>。データを売る側にいた製薬会社が、データを集める側に回った例です。</p>
+
+          <h2 id="sec8">筆者の見立て</h2>
+          <p>ここからは筆者の意見です。今回の報道で目立つのは、データの取引の向きが変わりつつあることです。これまでは、製薬会社がデータ企業や AI 企業にお金を払ってきました。今回は、AI 企業がバイオ企業からデータを買おうとしています。売る側から見ると、買い手が自分の市場に入ってくるかもしれない相手になったわけです。断る企業が多いのは自然な反応だと思います。</p>
+          <p>そのため、データを「売るか売らないか」の二択は減っていくとみています。代わりに増えそうなのは、データを手元に置いたまま価値を分け合う形です。連合学習や専用モデル、観察と支援の交換がそれに当たります。Anthropic の側も、会社を買い、実験室を持ち、提携を重ねるという複数の道を同時に進めています。データの購入はその1つにすぎません。</p>
+          <p>今後の提携の発表では、次の点に注目すると動きが読みやすくなります。</p>
+          <ol>
+            <li><strong>データを学習に使うか</strong>：提携先のデータで AI 企業のモデルを学習させるのか、させないのか。</li>
+            <li><strong>独占かどうか</strong>：できたモデルやデータを、1社だけが使えるのか、広く使えるのか。</li>
+            <li><strong>だれが薬を作るのか</strong>：AI 企業は道具を売る側にとどまるのか、自ら薬を作る側に回るのか。</li>
+          </ol>
+
+          <section class="sources">
+            <h2>出典</h2>
+            <p class="post-note">確認日はすべて2026年12月1日。引用の日本語は筆者の訳です。本文の [番号] は下の一覧の番号に対応し、各項目の「本文：」に、その出典を使った主張を書いています。</p>
+            <ol class="ref-list">
+              <li id="ref1">Business Upturn「<a href="https://businessupturn.com/usa/business/tech/anthropic-wants-biotech-companies-drug-data-to-train-ai-but-startups-fear-creating-a-powerful-new-rival/" rel="noopener" target="_blank">Anthropic wants biotech companies' drug data to train AI, but startups fear creating a powerful new rival</a>」（2026年11月30日。The Information の報道の要約）<span class="ref-use">本文：報道の概要、求めるデータの種類、Noetik の発言と断る理由、投資家の助言</span></li>
+              <li id="ref2">El Fondo「<a href="https://www.el-fondo.com/en/news/anthropic-seeks-biotech-data-to-expand-ai-drug-models" rel="noopener" target="_blank">Anthropic seeks biotech data to expand AI drug models</a>」（2026年11月30日。MarketScreener の配信をもとにした記事）<span class="ref-use">本文：買うかライセンスを受ける形、Generate Biomedicines の例、Kanvas の発言</span></li>
+              <li id="ref3">Anthropic「<a href="https://www.anthropic.com/news/claude-for-life-sciences" rel="noopener" target="_blank">Claude for Life Sciences</a>」（2025年10月20日）<span class="ref-use">本文：研究者向けの製品とつながる外部のサービス、データのある場所へつなぐ形</span></li>
+              <li id="ref4">Anthropic「<a href="https://www.anthropic.com/news/healthcare-life-sciences" rel="noopener" target="_blank">Advancing Claude in healthcare and the life sciences</a>」（2026年1月11日）<span class="ref-use">本文：Claude for Healthcare の発表</span></li>
+              <li id="ref5">Anthropic「<a href="https://www.anthropic.com/research/early-progress-drug-development" rel="noopener" target="_blank">Early progress on accelerating drug development with Claude</a>」（2026年10月27日）<span class="ref-use">本文：Mithril Medicine の買収、自社での創薬の開始、6社との提携</span></li>
+              <li id="ref6">Anthropic, PBC「<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" rel="noopener" target="_blank">目論見書（Form 424B4）</a>」（2026年11月19日提出）、<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm" rel="noopener" target="_blank">S-1 初版</a>（10月26日提出）<span class="ref-use">本文：Coefficient Bio の買収と対価、新しい市場としての医療・ライフサイエンス、学習データと独自データについての記述。約4億ドルは Newcomer・BioSpace などの報道の数字</span></li>
+              <li id="ref7">Reuters（The Star の転載）「<a href="https://www.thestar.com.my/tech/tech-news/2026/09/18/exclusive-anthropic-quietly-sets-up-biology-lab-as-it-ramps-ai-drug-program" rel="noopener" target="_blank">Exclusive: Anthropic quietly sets up biology lab as it ramps AI drug program</a>」（2026年9月18日）<span class="ref-use">本文：ウェットラボの設置、ライフサイエンス責任者の「競争するつもりはない」という発言</span></li>
+              <li id="ref8">Anthropic「<a href="https://www.anthropic.com/legal/commercial-terms" rel="noopener" target="_blank">Commercial Terms of Service</a>」、「<a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" rel="noopener" target="_blank">Is my data used for model training?</a>」<span class="ref-use">本文：顧客が送った内容で学習しないという規約</span></li>
+              <li id="ref9">Roche「<a href="https://www.roche.com/media/releases/med-cor-2018-02-15" rel="noopener" target="_blank">Roche to acquire Flatiron Health</a>」（2018年2月15日）<span class="ref-use">本文：Flatiron の買収額（図3・図4・図7）</span></li>
+              <li id="ref10">IBM「<a href="https://newsroom.ibm.com/2022-01-21-Francisco-Partners-to-Acquire-IBMs-Healthcare-Data-and-Analytics-Assets" rel="noopener" target="_blank">Francisco Partners to Acquire IBM's Healthcare Data and Analytics Assets</a>」（2022年1月21日）<span class="ref-use">本文：Watson Health のデータ資産の売却と、その理由の説明</span></li>
+              <li id="ref11">TechCrunch「<a href="https://techcrunch.com/2017/07/03/uk-data-regulator-says-deepminds-initial-deal-with-the-nhs-broke-privacy-law" rel="noopener" target="_blank">UK data regulator says DeepMind's initial deal with the NHS broke privacy law</a>」（2017年7月3日）、ICO「<a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2017/07/royal-free-google-deepmind-trial-failed-to-comply-with-data-protection-law/" rel="noopener" target="_blank">Royal Free - Google DeepMind trial failed to comply with data protection law</a>」<span class="ref-use">本文：Royal Free 病院と DeepMind の件</span></li>
+              <li id="ref12">Tempus AI「<a href="https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm" rel="noopener" target="_blank">2025年度の年次報告書（Form 10-K）</a>」、「<a href="https://www.biospace.com/press-releases/tempus-reports-fourth-quarter-and-full-year-2025-results" rel="noopener" target="_blank">2025年通期の決算発表</a>」<span class="ref-use">本文：Pathos と Recursion のライセンス料、データの権利の保持、非独占の取り決め、同意のリスク、データと関連サービスの売上</span></li>
+              <li id="ref13">GSK「<a href="https://www.gsk.com/en-gb/media/press-releases/gsk-announces-expanded-collaboration-with-tempus-in-precision-medicine-to-accelerate-rd/" rel="noopener" target="_blank">GSK announces expanded collaboration with Tempus</a>」（2022年10月18日）<span class="ref-use">本文：GSK から Tempus への初回の支払い</span></li>
+              <li id="ref14">W. Heyndrickx ほか「<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11005050/" rel="noopener" target="_blank">MELLODDY: Cross-pharma Federated Learning at Unprecedented Scale</a>」J. Chem. Inf. Model., 2023<span class="ref-use">本文：製薬10社の連合学習、データの規模、全社での改善と伸びの頭打ち</span></li>
+              <li id="ref15">Apheris「<a href="https://www.apheris.com/networks/aisb" rel="noopener" target="_blank">AI Structural Biology Network</a>」<span class="ref-use">本文：5社によるタンパク質構造の連合学習、モデルは参加社のもの</span></li>
+              <li id="ref16">Eli Lilly「<a href="https://investor.lilly.com/news-releases/news-release-details/lilly-launches-tunelab-platform-give-biotechnology-companies" rel="noopener" target="_blank">Lilly launches TuneLab platform</a>」（2025年9月）、NVIDIA「<a href="https://blogs.nvidia.com/blog/lilly-ai-factory-nvidia-blackwell-dgx-superpod/" rel="noopener" target="_blank">Lilly の AI スーパーコンピュータについてのブログ</a>」（2025年10月）、NVIDIA「<a href="https://nvidianews.nvidia.com/news/nvidia-and-lilly-announce-co-innovation-lab-to-reinvent-drug-discovery-in-the-age-of-ai" rel="noopener" target="_blank">NVIDIA and Lilly Announce Co-Innovation Lab</a>」（2026年1月12日）<span class="ref-use">本文：TuneLab の仕組み、元データにかけた費用、GPU 1016基のスーパーコンピュータ、新しいデータを作る共同研究所</span></li>
+              <li id="ref17">Chai Discovery「<a href="https://www.biospace.com/press-releases/chai-discovery-announces-collaboration-with-eli-lilly-and-company-to-accelerate-biologics-discovery" rel="noopener" target="_blank">Chai Discovery Announces Collaboration with Eli Lilly and Company</a>」（2026年1月）<span class="ref-use">本文：Lilly のデータで Lilly 専用のモデルを作る契約</span></li>
+              <li id="ref18">R. Chen ほか「<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4768882" rel="noopener" target="_blank">Publication and reporting of clinical trial results: cross sectional analysis across academic medical centers</a>」BMJ, 2016<span class="ref-use">本文：臨床試験の結果が2年以内に公開された割合</span></li>
+              <li id="ref19">BioSpace「<a href="https://www.biospace.com/business/ai-data-becomes-sticking-point-in-biopharma-dealmaking" rel="noopener" target="_blank">AI data becomes sticking point in biopharma dealmaking</a>」（2026年7月22日）<span class="ref-use">本文：提携でのデータの扱いが交渉の争点になっていること、Bayer と Astellas の例</span></li>
+              <li id="ref20">米国 45 CFR 164.514（<a href="https://www.law.cornell.edu/cfr/text/45/164.514" rel="noopener" target="_blank">HIPAA の匿名化の規定</a>）、GDPR 第9条（<a href="https://gdpr-info.eu/art-9-gdpr/" rel="noopener" target="_blank">条文</a>）、内閣府「<a href="https://www8.cao.go.jp/iryou/kouhou/pdf/kaisei_jisedaiiryou_rikatsuyou.pdf" rel="noopener" target="_blank">改正次世代医療基盤法について（利活用編）</a>」（2024年4月）<span class="ref-use">本文：匿名化した情報の扱い、健康・遺伝の情報の扱い、仮名加工医療情報の制度</span></li>
+              <li id="ref21">MIT Technology Review「<a href="https://www.technologyreview.com/2026/09/15/1144129/ai-models-need-more-data-about-biology-and-openai-is-paying-to-create-it/" rel="noopener" target="_blank">AI models need more data about biology. OpenAI is paying to create it</a>」（2026年9月15日）<span class="ref-use">本文：OpenAI の財団による公開データ作りと、破綻企業のデータを集める試みへの資金</span></li>
+              <li id="ref22">Authors Guild「<a href="https://authorsguild.org/news/court-grants-final-approval-anthropic-copyright-settlement/" rel="noopener" target="_blank">Court grants final approval of Anthropic copyright settlement</a>」（2026年7月）<span class="ref-use">本文：書籍の著者による訴訟と約15億ドルの和解</span></li>
+            </ol>
+            <p class="post-note">この記事の下調べと下書きには、Anthropic の Claude を使いました。記事の主題は Anthropic なので、Anthropic の公表資料と報道を分け、Anthropic に有利にも不利にも寄らないよう努めました。図5・図6と「筆者の見立て」は筆者の整理と意見です。</p>
+          </section>
+        </div>
+
+        <footer class="post-foot">
+          <a href="../">← ブログの記事一覧へ</a>
+        </footer>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>

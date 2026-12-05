@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>暗号方式の歴史 | XLM開発会議 城北支部</title>
+  <meta name="description" content="古代のスキュタレーから、エニグマ、公開鍵暗号 RSA、AES、そして耐量子暗号まで。暗号を作る側と解く側の攻防を、85の出来事と6つの時代でたどる年表です。暗号を題材にした小説や映画も、関係する出来事に添えました。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="暗号方式の歴史 | XLM開発会議 城北支部">
+  <meta property="og:description" content="暗号を作る側と解く側の攻防を、85の出来事と6つの時代でたどる年表。RSA の素因数分解の記録の推移も図にしました。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/contents/crypto-history/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/contents-crypto-history.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="暗号方式の歴史">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/contents/crypto-history/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="data/history.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../" aria-current="page">コンテンツ</a>
+        <a href="../../blog/">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section page-head ch-head">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">コンテンツ</a><span aria-hidden="true"> / </span>暗号方式の歴史</p>
+        <h1 class="section-title"><span class="en">Cryptography</span>暗号方式の歴史</h1>
+        <p class="page-lead">暗号の歴史は、作る側と解く側の攻防の歴史です。文字を置き換える手作業の暗号は頻度分析に破られ、暗号機は初期の電子計算機に破られました。いま使われている公開鍵暗号も、量子計算機に備えて入れ替えが始まっています。主な出来事を6つの時代に分けてたどります。暗号を題材にした小説や映画も、関係する出来事に添えました。</p>
+
+        <section class="ch-keyfigs" aria-label="収録の概要">
+          <div class="ch-fig"><span class="ch-fig-num" id="kfTotal">—<span class="unit">件</span></span><span class="ch-fig-cap">収録した出来事</span></div>
+          <div class="ch-fig"><span class="ch-fig-num" id="kfKey">—<span class="unit">件</span></span><span class="ch-fig-cap">うち主要な出来事</span></div>
+          <div class="ch-fig"><span class="ch-fig-num" id="kfEras">—<span class="unit">の時代</span></span><span class="ch-fig-cap">古代から2026年まで</span></div>
+          <div class="ch-fig"><span class="ch-fig-num" id="kfWorks">—<span class="unit">作</span></span><span class="ch-fig-cap">暗号を題材にした作品</span></div>
+          <div class="ch-fig"><span class="ch-fig-num ch-fig-date" id="kfAsOf">—</span><span class="ch-fig-cap">確かめた日</span></div>
+        </section>
+
+      </div>
+    </section>
+
+    <div class="ch-bar" id="bar">
+      <div class="wrap ch-bar-in">
+        <nav class="ch-eras" id="eraNav" aria-label="時代へ移動"></nav>
+      </div>
+      <div class="wrap ch-filters">
+        <div class="ch-grp" role="group" aria-labelledby="catL">
+          <span class="ch-grp-l" id="catL">分類</span>
+          <div class="ch-cats" id="catBtns"></div>
+        </div>
+        <div class="ch-row">
+          <label class="ch-tg"><input type="checkbox" id="keyOnly">主要な出来事だけ</label>
+          <label class="ch-tg"><input type="checkbox" id="worksOnly">作品のある出来事だけ</label>
+          <label class="ch-search"><span class="ch-grp-l">キーワード</span><input type="search" id="q" placeholder="例：エニグマ、RSA、日本" autocomplete="off" enterkeyhint="search"></label>
+          <span class="ch-count" id="resultCount" aria-live="polite"></span>
+          <button type="button" class="ch-link-btn" id="resetBtn">条件をクリア</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="figStore" hidden>
+        <figure class="ch-evfig" data-fig="factoring" aria-labelledby="facTitle">
+          <p class="ch-fig-title" id="facTitle">公開された RSA の分解記録は896ビットまで来たが、2048ビットにはまだ遠い</p>
+          <p class="ch-fig-sub">公開の場で素因数分解された RSA の数の大きさ（ビット数）</p>
+          <div class="ch-bars" id="facBars"></div>
+          <figcaption class="ch-fig-cap-long">ビット数で見ると2倍強の差ですが、最も強いとされる解き方（数体ふるい法）の計算量はビット数とともに急激に大きくなるので、必要な計算は桁違いに増えます。2026年11月に広まった「RSA-2048 が破られた」といううわさの真偽は、ブログ記事「<a href="../../blog/20261201-rsa-rumor/">「RSA 暗号が解かれた」は本当か</a>」で確かめました。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="scytale" aria-labelledby="scyTitle">
+          <p class="ch-fig-title" id="scyTitle">スキュタレーは、文字を置き換えずに並べ替える</p>
+          <p class="ch-fig-sub">棒に細長い帯を巻いて横に書き、ほどくと文字の順番がばらばらになる（模式図）</p>
+          <svg class="ch-svg" viewBox="0 0 640 175" role="img" aria-labelledby="scySvgT">
+            <title id="scySvgT">棒に巻いた帯に HELPMEIAMUNDERATTACK を4行に書く。ほどくと帯の上では HENTEIDTLAEAPMRCMUAK の順に並ぶ</title>
+            <rect class="sv-rod" x="20" y="40" width="250" height="120" rx="12"/>
+            <g class="sv-band">
+              <rect x="30" y="48" width="230" height="22" rx="3"/><rect x="30" y="76" width="230" height="22" rx="3"/><rect x="30" y="104" width="230" height="22" rx="3"/><rect x="30" y="132" width="230" height="22" rx="3"/>
+            </g>
+            <g class="sv-mono">
+              <text x="40" y="64">H E L P M</text><text x="40" y="92">E I A M U</text><text x="40" y="120">N D E R A</text><text x="40" y="148">T T A C K</text>
+            </g>
+            <text class="sv-s" x="145" y="30" text-anchor="middle">棒に巻いた帯に、横に書く</text>
+            <path class="sv-path" d="M285 100 H345" marker-end="url(#chArrow)"/><text class="sv-s" x="315" y="90" text-anchor="middle">ほどく</text>
+            <rect class="sv-band-flat" x="360" y="86" width="270" height="28" rx="3"/>
+            <text class="sv-mono" x="370" y="105">HENTEIDTLAEAPMRCMUAK</text>
+            <text class="sv-s" x="495" y="140" text-anchor="middle">同じ太さの棒に巻き直すと読める</text>
+          </svg>
+          <figcaption class="ch-fig-cap-long">文字そのものは変えず、順番だけを入れ替える方式を「転置式」と呼びます。棒の太さが鍵の役割を果たします。古代ギリシアのスパルタで使われたと伝えられますが、本当に暗号に使われたのかについては学説が分かれています。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="caesar" aria-labelledby="caesarTitle">
+          <p class="ch-fig-title" id="caesarTitle">シーザー暗号は、アルファベットを決まった数だけずらす</p>
+          <p class="ch-fig-sub">ずらす数を変えると、上の段の文字が下の段の文字に置き換わる</p>
+          <div class="ch-caesar" id="caesar">
+            <div class="ch-caesar-ctl">
+              <label class="ch-caesar-in"><span>平文</span><input type="text" id="caesarText" value="ATTACK AT DAWN" maxlength="40" autocomplete="off" spellcheck="false"></label>
+              <label class="ch-caesar-shift"><span>ずらす数 <output id="caesarShiftOut">3</output></span><input type="range" id="caesarShift" min="0" max="25" value="3"></label>
+            </div>
+            <div class="ch-caesar-rows" id="caesarRows" aria-hidden="true"></div>
+            <p class="ch-caesar-out"><span>暗号文</span><output id="caesarOut">DWWDFN DW GDZQ</output></p>
+          </div>
+          <noscript><p class="ch-fig-cap-long">JavaScript を有効にすると、ずらす数を変えて試せます。</p></noscript>
+          <figcaption class="ch-fig-cap-long">ユリウス・カエサルは3つずらしたと伝えられています。ずらし方は25通りしかないので、全部試せばすぐに解けます。ずらすのではなく文字の対応表を自由に決める換字式でも、文字の出現頻度を数える頻度分析で解けることが、9世紀のアル＝キンディーの書物に記されています。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="freq" aria-labelledby="freqTitle">
+          <p class="ch-fig-title" id="freqTitle">置き換えても、文字の出現頻度の形は残る</p>
+          <p class="ch-fig-sub">英語の例文（筆者が作った、英字335文字）と、それをシーザー暗号でずらした文の、文字ごとの出現回数</p>
+          <label class="ch-caesar-shift"><span>ずらす数 <output id="freqShiftOut">3</output></span><input type="range" id="freqShift" min="0" max="25" value="3"></label>
+          <div class="ch-freq" id="freq" aria-hidden="true"></div>
+          <noscript><p class="ch-fig-cap-long">JavaScript を有効にすると表示されます。</p></noscript>
+          <figcaption class="ch-fig-cap-long">英語の文では E や T がよく現れます。シーザー暗号では、その山がずらした数だけ横に動くだけなので、いちばん高い山がどの文字かを見れば、ずらした数の見当がつきます。文字の対応を自由に決める換字式でも、山の高さの順番から対応を推し量れます。これが頻度分析です。ずらす数を変えると、下の段の山が横に動きます。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="vig" aria-labelledby="vigTitle">
+          <p class="ch-fig-title" id="vigTitle">ヴィジュネル暗号は、文字ごとにずらす数を変えて頻度の山を崩す</p>
+          <p class="ch-fig-sub">鍵語の文字（A＝0、B＝1、…）の数だけ、平文の文字を1文字ずつずらす</p>
+          <div class="ch-caesar" id="vig">
+            <div class="ch-caesar-ctl">
+              <label class="ch-caesar-in"><span>平文</span><input type="text" id="vigText" value="ATTACK AT DAWN" maxlength="40" autocomplete="off" spellcheck="false"></label>
+              <label class="ch-caesar-in"><span>鍵語</span><input type="text" id="vigKey" value="LEMON" maxlength="12" autocomplete="off" spellcheck="false"></label>
+            </div>
+            <div class="ch-vig" id="vigRows" aria-hidden="true"></div>
+            <p class="ch-caesar-out"><span>暗号文</span><output id="vigOut">LXFOPV EF RNHR</output></p>
+          </div>
+          <noscript><p class="ch-fig-cap-long">JavaScript を有効にすると、平文と鍵語を変えて試せます。</p></noscript>
+          <figcaption class="ch-fig-cap-long">同じ A でも、位置によって違う文字に置き換わるので、単純な頻度分析は効きません。1553年にベラーゾが示した方式で、のちにヴィジュネルの名で呼ばれるようになりました。それでも鍵語は繰り返し使われるので、暗号文に繰り返し現れる文字列の間隔から鍵の長さを割り出せます。この解読法は1863年にカシスキーが公表しました。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="enigma" aria-labelledby="enigmaTitle">
+          <p class="ch-fig-title" id="enigmaTitle">エニグマは、キーを押すたびに回転子が回り、置き換え方が変わる</p>
+          <p class="ch-fig-sub">キーを押してからランプが光るまでに電流が通る道（模式図）</p>
+          <p class="ch-scroll-hint">図は横にスクロールできます</p>
+          <div class="ch-svg-scroll" tabindex="0" aria-label="エニグマの図（横にスクロールできます）">
+          <svg class="ch-svg" viewBox="0 0 640 300" role="img" aria-labelledby="enigmaSvgT">
+            <title id="enigmaSvgT">キーボードから入った電流は、プラグボード、3つの回転子を通って反射板で折り返し、再び回転子とプラグボードを通ってランプを光らせる。キーを押すたびに右の回転子が1つ回る</title>
+            <defs><marker id="chArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sv-arrowhead"/></marker></defs>
+            <rect class="sv-box" x="20" y="200" width="110" height="46" rx="6"/><text class="sv-t" x="75" y="228" text-anchor="middle">キーボード</text>
+            <rect class="sv-box" x="20" y="60" width="110" height="46" rx="6"/><text class="sv-t" x="75" y="88" text-anchor="middle">ランプ</text>
+            <rect class="sv-box sv-soft" x="170" y="40" width="80" height="226" rx="6"/><text class="sv-t" x="210" y="156" text-anchor="middle">プラグ</text><text class="sv-t" x="210" y="176" text-anchor="middle">ボード</text>
+            <rect class="sv-rotor" x="300" y="40" width="58" height="226" rx="10"/><text class="sv-s" x="329" y="30" text-anchor="middle">左</text>
+            <rect class="sv-rotor" x="372" y="40" width="58" height="226" rx="10"/><text class="sv-s" x="401" y="30" text-anchor="middle">中</text>
+            <rect class="sv-rotor sv-hot" x="444" y="40" width="58" height="226" rx="10"/><text class="sv-s" x="473" y="30" text-anchor="middle">右</text>
+            <text class="sv-t" x="401" y="290" text-anchor="middle">回転子（ローター）</text>
+            <rect class="sv-box sv-soft" x="540" y="40" width="80" height="226" rx="6"/><text class="sv-t" x="580" y="156" text-anchor="middle">反射板</text>
+            <path class="sv-path" d="M130 223 H170 M250 223 H300 M358 223 H372 M430 223 H444 M502 223 H540" marker-end="url(#chArrow)"/>
+            <path class="sv-path sv-back" d="M540 83 H502 M444 83 H430 M372 83 H358 M300 83 H250 M170 83 H130" marker-end="url(#chArrow)"/>
+            <path class="sv-path" d="M590 223 C 620 223, 620 83, 590 83" />
+            <text class="sv-s" x="473" y="160" text-anchor="middle" transform="rotate(-90 473 160)">1文字ごとに1つ回る</text>
+          </svg>
+          </div>
+          <figcaption class="ch-fig-cap-long">右の回転子はキーを押すたびに1つ回るので、同じ文字を続けて打っても、毎回違う文字に置き換わります。一方で、反射板で折り返す作りのために、ある文字がそれ自身に置き換わることはありませんでした。こうした性質や、文面に決まって現れる語句が、ポーランドと英国の解読の手がかりになりました。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="keylen" aria-labelledby="klTitle">
+          <p class="ch-fig-title" id="klTitle">鍵が1ビット長くなるたびに、総当たりの手間は2倍になる</p>
+          <p class="ch-fig-sub">鍵の候補の数と、1998年の解読機 Deep Crack の速さ（毎秒約880億個）で全部を試したときの時間</p>
+          <div class="ch-table-wrap">
+            <table class="ch-table">
+              <thead><tr><th>鍵の長さ</th><th>候補の数</th><th>全部を試す時間（毎秒880億個）</th><th>棒（候補の数の桁）</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">56ビット（DES）</th><td data-label="候補の数">約7.2 × 10<sup>16</sup></td><td data-label="時間">約9.5日（実際は56時間で見つかった）</td><td data-label="桁"><span class="ch-log"><i style="--v: 22"></i></span></td></tr>
+                <tr><th scope="row">128ビット（AES）</th><td data-label="候補の数">約3.4 × 10<sup>38</sup></td><td data-label="時間">約1.2 × 10<sup>20</sup>年</td><td data-label="桁"><span class="ch-log"><i style="--v: 50"></i></span></td></tr>
+                <tr><th scope="row">256ビット（AES）</th><td data-label="候補の数">約1.2 × 10<sup>77</sup></td><td data-label="時間">約4.2 × 10<sup>58</sup>年</td><td data-label="桁"><span class="ch-log"><i style="--v: 100"></i></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption class="ch-fig-cap-long">棒の長さは候補の数の桁数（10の何乗か）に比例させています。宇宙の年齢は約1.4 × 10<sup>10</sup>年です。DES の56ビットは1998年に専用の解読機で実際に破られ、後継の AES は128ビット以上の鍵を使います。時間は単純な割り算による目安です。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="keys" aria-labelledby="keyTitle">
+          <p class="ch-fig-title" id="keyTitle">公開鍵暗号は、鍵を前もって渡しておく必要をなくした</p>
+          <p class="ch-fig-sub">共通鍵暗号と公開鍵暗号で、鍵の使い方を比べる（模式図）</p>
+          <div class="ch-keys">
+            <div class="ch-keypanel">
+              <p class="ch-keypanel-h">共通鍵暗号（DES、AES など）</p>
+              <svg class="ch-svg" viewBox="0 0 300 150" role="img" aria-labelledby="symT">
+                <title id="symT">送る人と受け取る人が、前もって同じ鍵を共有しておき、その鍵で暗号化と復号をする</title>
+                <rect class="sv-box" x="10" y="45" width="80" height="50" rx="6"/><text class="sv-t" x="50" y="75" text-anchor="middle">送る人</text>
+                <rect class="sv-box" x="210" y="45" width="80" height="50" rx="6"/><text class="sv-t" x="250" y="75" text-anchor="middle">受け取る人</text>
+                <path class="sv-path" d="M90 70 H210" marker-end="url(#chArrow)"/><text class="sv-s" x="150" y="62" text-anchor="middle">暗号文</text>
+                <circle class="sv-key" cx="50" cy="122" r="9"/><circle class="sv-key" cx="250" cy="122" r="9"/>
+                <text class="sv-s" x="66" y="126">鍵A</text><text class="sv-s" x="266" y="126">鍵A</text>
+                <path class="sv-path sv-dash" d="M60 122 H240"/><text class="sv-s" x="150" y="145" text-anchor="middle">同じ鍵を前もって渡す</text>
+              </svg>
+              <p class="ch-keypanel-note">速いが、鍵をどうやって安全に渡すかが問題になる。</p>
+            </div>
+            <div class="ch-keypanel">
+              <p class="ch-keypanel-h">公開鍵暗号（RSA など）</p>
+              <svg class="ch-svg" viewBox="0 0 300 150" role="img" aria-labelledby="pubT">
+                <title id="pubT">受け取る人が公開鍵を誰にでも配り、送る人はその公開鍵で暗号化する。復号できるのは秘密鍵を持つ受け取る人だけ</title>
+                <rect class="sv-box" x="10" y="45" width="80" height="50" rx="6"/><text class="sv-t" x="50" y="75" text-anchor="middle">送る人</text>
+                <rect class="sv-box" x="210" y="45" width="80" height="50" rx="6"/><text class="sv-t" x="250" y="75" text-anchor="middle">受け取る人</text>
+                <path class="sv-path" d="M90 70 H210" marker-end="url(#chArrow)"/><text class="sv-s" x="150" y="62" text-anchor="middle">暗号文</text>
+                <path class="sv-path sv-back" d="M210 30 H90" marker-end="url(#chArrow)"/><text class="sv-s" x="150" y="22" text-anchor="middle">公開鍵を配る</text>
+                <circle class="sv-key sv-pub" cx="50" cy="122" r="9"/><text class="sv-s" x="66" y="126">公開鍵で暗号化</text>
+                <circle class="sv-key" cx="232" cy="122" r="9"/><text class="sv-s" x="248" y="126">秘密鍵</text>
+                <text class="sv-s" x="292" y="145" text-anchor="end">復号できるのはここだけ</text>
+              </svg>
+              <p class="ch-keypanel-note">鍵を前もって渡さなくてよい。同じ仕組みで、秘密鍵による署名も作れる。</p>
+            </div>
+          </div>
+          <figcaption class="ch-fig-cap-long">実際の通信では、公開鍵暗号で共通鍵を安全に共有し、本体のデータは速い共通鍵暗号で暗号化する、という組み合わせが使われます。公開鍵暗号は1976年の Diffie–Hellman 鍵交換と1977年の RSA で公に知られるようになりましたが、英国の GCHQ ではそれより前に同じ考えが見つかっていました。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="rsa" aria-labelledby="rsaTitle">
+          <p class="ch-fig-title" id="rsaTitle">小さな数で RSA を動かしてみる</p>
+          <p class="ch-fig-sub">素数 p＝61、q＝53 から作った鍵で、数を暗号化して元に戻す（教科書でよく使われる例）</p>
+          <div class="ch-rsa" id="rsa">
+            <ol class="ch-rsa-steps">
+              <li><b>鍵を作る</b>2つの素数を掛けて n ＝ 61 × 53 ＝ 3233。公開鍵は (n, e) ＝ (3233, 17)、秘密鍵は d ＝ 2753</li>
+              <li><b>暗号化</b>送る数 m を e 乗して n で割った余り：c ＝ m<sup>17</sup> mod 3233</li>
+              <li><b>復号</b>受け取った c を d 乗して n で割った余り：m ＝ c<sup>2753</sup> mod 3233</li>
+            </ol>
+            <label class="ch-caesar-shift"><span>送る数 m <output id="rsaMOut">65</output></span><input type="range" id="rsaM" min="2" max="3232" value="65"></label>
+            <p class="ch-rsa-res">暗号文 c ＝ <output id="rsaC">2790</output>　→　復号すると <output id="rsaD">65</output></p>
+          </div>
+          <noscript><p class="ch-fig-cap-long">JavaScript を有効にすると、送る数を変えて試せます。m ＝ 65 なら c ＝ 2790 で、復号すると 65 に戻ります。</p></noscript>
+          <figcaption class="ch-fig-cap-long">秘密鍵 d は、n を 61 と 53 に素因数分解できる人だけが計算できます。3233 なら手でも分解できますが、実際の RSA では n が2048ビット（10進数で617桁）あり、分解できないことが安全性の根拠になっています。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="quantum" aria-labelledby="qTitle">
+          <p class="ch-fig-title" id="qTitle">量子計算機の影響は、暗号の種類によって大きく違う</p>
+          <p class="ch-fig-sub">いま使われている主な暗号と、量子計算機が実現した場合の影響</p>
+          <div class="ch-table-wrap">
+            <table class="ch-table">
+              <thead><tr><th>暗号の種類</th><th>例</th><th>量子計算機の影響</th><th>備え</th></tr></thead>
+              <tbody>
+                <tr class="is-hot"><th scope="row">公開鍵暗号（素因数分解・離散対数）</th><td data-label="例">RSA、楕円曲線暗号、Diffie–Hellman</td><td data-label="影響"><b>大きい</b>。Shor のアルゴリズムで効率よく解かれる</td><td data-label="備え">耐量子暗号へ置き換える。米国の NIST は2035年より後に使用を禁止する予定</td></tr>
+                <tr><th scope="row">共通鍵暗号</th><td data-label="例">AES</td><td data-label="影響">比較的小さい。総当たりは速くなるが、鍵の長さで対応できると考えられている</td><td data-label="備え">十分な長さの鍵を使う</td></tr>
+                <tr><th scope="row">ハッシュ関数</th><td data-label="例">SHA-2、SHA-3</td><td data-label="影響">比較的小さい</td><td data-label="備え">十分な長さの出力を使う</td></tr>
+                <tr><th scope="row">耐量子暗号</th><td data-label="例">ML-KEM、ML-DSA、SLH-DSA、HQC</td><td data-label="影響">量子計算機でも解けないと考えられている。格子暗号については2026年11月に、未公開の理論的な結果が報じられた</td><td data-label="備え">従来の暗号と組み合わせて使い、方式を切り替えやすくしておく</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption class="ch-fig-cap-long">NIST の耐量子暗号の標準（2024年）と、移行の指針 NIST IR 8547（2026年）をもとに整理しました。格子暗号の結果とその評価は、ブログ記事「<a href="../../blog/20261201-rsa-rumor/">「RSA 暗号が解かれた」は本当か</a>」で扱っています。</figcaption>
+        </figure>
+        <figure class="ch-evfig" data-fig="plan" aria-labelledby="planTitle">
+          <p class="ch-fig-title" id="planTitle">耐量子暗号への移行は、2030年代半ばに向けて進んでいる</p>
+          <p class="ch-fig-sub">標準化と、米国・日本の移行の予定</p>
+          <ol class="ch-plan">
+            <li class="is-done"><b>2024年8月</b>NIST が最初の耐量子暗号の標準（ML-KEM・ML-DSA・SLH-DSA）を決めた</li>
+            <li class="is-done"><b>2025年3月</b>NIST が、格子とは別の数学にもとづく HQC を予備に選んだ</li>
+            <li class="is-done"><b>2025年11月</b>日本政府が、政府機関などの移行を原則2035年までに目指す中間とりまとめを出した</li>
+            <li class="is-done"><b>2026年10月</b>NIST が、RSA や楕円曲線暗号を2030年より後に非推奨、2035年より後に禁止とする指針を確定した</li>
+            <li><b>2030年末</b>米国連邦政府の重要なシステムで、鍵の共有を耐量子暗号に移す期限</li>
+            <li><b>2031年末</b>同じく、署名を移す期限</li>
+            <li class="is-goal"><b>2035年</b>NIST の指針で RSA・楕円曲線暗号が使えなくなる年。日本政府の移行の目標の年</li>
+          </ol>
+          <figcaption class="ch-fig-cap-long">NIST の標準と指針（NIST IR 8547）、米国の大統領令と行政管理予算局の通知、内閣官房の中間とりまとめをもとにしました。日本の目標は閣議決定ではなく中間とりまとめで、工程表は2026年度に作る予定です。</figcaption>
+        </figure>
+    </div>
+
+    <div id="timeline">
+      <noscript>
+        <div class="wrap ch-noscript">年表の表示には JavaScript を使っています。ブラウザの設定で JavaScript を有効にしてください。</div>
+      </noscript>
+    </div>
+    <div class="wrap ch-empty" id="empty" hidden>
+      <p>条件に合う出来事はありません。</p>
+      <button type="button" class="ch-link-btn" id="emptyReset">条件をクリア</button>
+    </div>
+
+    <section class="section section-alt ch-notes" aria-labelledby="notesH">
+      <div class="wrap">
+        <h2 class="section-title" id="notesH"><span class="en">Notes</span>注記</h2>
+        <ul class="ch-note-list">
+          <li>年は主に、論文や規格の発表、出来事が起きた年です。古い出来事や機密だった研究には諸説があり、項目ごとに出典を付けました。</li>
+          <li>「ヴィジュネル暗号」の実際の考案者はベラーゾ（1553年）、プレイフェア暗号の考案者はホイートストンなど、通説と違うものは説明に書きました。</li>
+          <li>出典のうち一部は、公式ページを直接開けず、検索結果の抜粋や二次情報で確かめています。そうした項目には「二次情報」と表示しました。</li>
+          <li>2026年11月の「RSA-2048 が破られた」といううわさは、<strong>うわさ（未確認）</strong>として載せています。</li>
+          <li>暗号を題材にした小説や映画などの作品を、関係する出来事のカードに添えました。筋の紹介は暗号の扱いまでにとどめています。「史実との関係」には、公式の資料や一次資料で確かめられたことだけを書きました。</li>
+          <li>主な出来事には、仕組みを示す小さな図を添えました。スキュタレー・エニグマ・鍵の使い方の図は模式図で、実物の形や配線を正確に写したものではありません。</li>
+          <li id="asOfNote">2026年12月1日時点の情報です。</li>
+        </ul>
+        <p class="note">誤りに気付かれた方は、X（<a href="https://x.com/xlm_dev" rel="noopener" target="_blank">@xlm_dev</a>）までお知らせください。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>

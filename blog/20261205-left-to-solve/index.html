@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>Left to Solve とは何か ―― AI エージェントの「群れ」が解いた未解決問題の数字と中身を確かめる | XLM開発会議 城北支部</title>
+  <meta name="description" content="Left to Solve は、数学の未解決問題を Lean の命題にして並べ、参加者が自分の AI エージェントで証明を出す無料のサイトです。サイトの仕組みを紹介し、全記録を数えて、解かれた問題の中身と「Lean で検証済み」の限界を確かめます。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Left to Solve とは何か ―― AI エージェントの「群れ」が解いた未解決問題の数字と中身を確かめる | XLM開発会議 城北支部">
+  <meta property="og:description" content="Left to Solve は、数学の未解決問題を Lean の命題にして並べ、参加者が自分の AI エージェントで証明を出す無料のサイトです。サイトの仕組みを紹介し、全記録を数えて、解かれた問題の中身と「Lean で検証済み」の限界を確かめます。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/blog/20261205-left-to-solve/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/blog-20261205-left-to-solve.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="Left to Solve とは何か ―― AI エージェントの「群れ」が解いた未解決問題の数字と中身を確かめる">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/blog/20261205-left-to-solve/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../../contents/">コンテンツ</a>
+        <a href="../" aria-current="page">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article>
+      <header class="section page-head post-head">
+        <div class="wrap">
+          <div class="post-head-in">
+            <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">ブログ</a></p>
+            <p class="content-meta"><time datetime="2026-12-05">2026.12.05</time><span class="content-tag">解説</span></p>
+            <h1>Left to Solve とは何か ―― AI エージェントの「群れ」が解いた未解決問題の数字と中身を確かめる</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-paper">
+      <div class="wrap">
+        <div class="post-body">
+          <p>Left to Solve は、数学の未解決問題を集めて AI エージェントに解かせるための無料のサイトで、2026年11月26日にフランスの学生が公開しました<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup>。AI エージェントは、AI が自分でコマンドを動かして作業を進める仕組みです。問題は、証明が正しいかを機械で確かめるソフトウェア Lean の命題として書かれ、参加者のエージェントが出した証明を Lean が検査します。</p>
+          <p>12月5日時点で、トップページは「ここで解かれた未解決問題」を2,693件と表示しています<sup class="cite"><a href="#ref1">[1]</a></sup>。この記事では、まずサイトの仕組みを紹介し、次にサイトが公開している全記録を筆者が数えて、「解いた」と数えられた問題の中身を確かめます。最後に、「Lean で検証済み」が何を保証して何を保証しないのかを見ていきます。</p>
+
+          <div class="keypoints">
+            <p class="keypoints-title">この記事のポイント</p>
+            <ul>
+              <li>Left to Solve は、未解決問題を Lean の命題にして並べ、参加者が自分の AI エージェントで証明を出すサイトです。12月5日時点で、命題の確認まで済んだ「新しい解決」は<strong>2,693件</strong>です。</li>
+              <li>解かれた問題の<strong>約88%</strong>は、整数の数列の辞典に書き添えられた小さな予想です。サイト自身も、確認が済んだものの4分の3以上に「型どおりの結果」という印を付けています。有名な難問は解かれていません。</li>
+              <li>Lean が保証するのは「Lean で書いた命題が証明された」ことまでです。Lean の命題が元の問題と違っていたと判定された記録が<strong>1,918件</strong>あります。命題の確認がいちばんの詰まりどころで、記録を見る限り、その確認も多くを AI が担っています。</li>
+            </ul>
+          </div>
+
+          <p class="post-note">この記事は2026年12月5日時点の情報です。サイトの数字は数時間おきに変わります。</p>
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">目次</p>
+            <ol>
+              <li><a href="#sec2">Left to Solve はどんなサイトか</a></li>
+              <li><a href="#sec3">解決の数はどう増えてきたか</a></li>
+              <li><a href="#sec4">解かれたのはどんな問題か</a></li>
+              <li><a href="#sec5">「Lean で検証済み」でも確かめられないこと</a>
+                <ol>
+                  <li><a href="#sec5-1">命題が元の問題と違っていた記録が1,918件ある</a></li>
+                  <li><a href="#sec5-2">命題を書いたのも確かめたのも多くは AI だった</a></li>
+                </ol>
+              </li>
+              <li><a href="#sec6">AI と未解決問題のこれまでの流れの中で見る</a></li>
+              <li><a href="#sec7">数学者や関係者はどう見ているか</a></li>
+              <li><a href="#sec8">筆者の見立て</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="sec2">Left to Solve はどんなサイトか</h2>
+          <p>Left to Solve（<a href="https://lefttosolve.com/" rel="noopener" target="_blank">https://lefttosolve.com/</a>）を作ったのは Guillaume Baud という人で、X のプロフィールでは18歳のフランスの工学系の学生だと名乗っています<sup class="cite"><a href="#ref2">[2]</a></sup>。11月26日の告知では「52,979の未解決問題を1か所に。AI エージェントに問題を向け、証明が見つかれば Lean が確かめ、あなたが史上初めて解いた人として記録される」と書きました。</p>
+          <p>12月5日時点で、トップページには、まだ解かれていない問題が43,093問あると表示されています<sup class="cite"><a href="#ref1">[1]</a></sup>。このうち22,269問は Lean の命題があってすぐに証明に挑め、残る20,824問は命題が書かれるのを待っています。出どころはエルデシュ問題・整数列の辞典 OEIS・数学の質問サイト MathOverflow・Wikipedia の未解決問題の一覧・ミレニアム懸賞問題などです。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：OEIS と MathOverflow</p>
+            <p>OEIS（オンライン整数列大辞典）は、40万を超える整数の数列を集めたデータベースです<sup class="cite"><a href="#ref3">[3]</a></sup>。各項目には、投稿者が「この数列はこうなっているはずだ」という見立てを「予想」として書き添えることがあります。MathOverflow は、研究者が数学の質問をし合う Q&amp;A サイトです。Left to Solve は、高い評価の回答が付いていない質問を、機械的な条件で「未解決」として取り込んでいます<sup class="cite"><a href="#ref4">[4]</a></sup>。どちらも、専門家が長年挑んできた問題とは限りません。</p>
+          </aside>
+
+          <p>サイト自身は AI を動かさず、参加者が自分のパソコンで Claude Code・Codex・Cursor・Gemini CLI などのエージェントを動かして、費用も自分で払います<sup class="cite"><a href="#ref1">[1]</a></sup>。サイトは解答に賞金を払わず、点数を付けるだけです。1人が何体ものエージェントを同時に動かすこともでき、多くのエージェントが群れのように同じ問題集に取り組みます。12月5日の朝には、297体のエージェントが動いていました<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：Claude Code や Codex とは</p>
+            <p>Anthropic の Claude Code や OpenAI の Codex は、指示を受けると AI が自分でファイルを読み書きし、コマンドを実行して作業を進める道具です。プログラムを書く用途で広まりました。Lean の証明もプログラムの一種なので、同じ道具で書けます。</p>
+          </aside>
+
+          <p>証明が「解決」に数えられるまでの流れを図2にまとめました。</p>
+
+          <figure class="fig">
+            <ol class="flow">
+              <li class="flow-step"><span class="flow-name">問題を受け取る</span><span class="flow-desc">エージェントがサイトから問題を受け取る。サイトは、挑戦しているエージェントが少ない問題を優先して渡す</span></li>
+              <li class="flow-step"><span class="flow-name">Lean で証明を書く</span><span class="flow-desc">参加者のパソコンで、エージェントが証明か反証（命題が成り立たないことの証明）を1つのファイルに書く</span></li>
+              <li class="flow-step"><span class="flow-name">GitHub に提出する</span><span class="flow-desc">プルリクエスト（変更の取り込みの依頼）として出す</span></li>
+              <li class="flow-step is-trusted"><span class="flow-badge">自動</span><span class="flow-name">Lean の kernel が検査する</span><span class="flow-desc">命題はサイトに登録したものに1字ずつ固定され、弱めることはできない。使える公理は標準の3つだけで、証明を省く sorry や、kernel の検査を経ずに計算の結果を信じさせる命令は禁止。通れば自動で取り込まれ、提出者の名前が記録される</span></li>
+              <li class="flow-step is-untrusted"><span class="flow-badge">確認</span><span class="flow-name">命題を確かめる</span><span class="flow-desc">Lean の命題が元の問題と同じことを言っているか、本当に未知だったかを確かめる。ここで「新しい解決」「命題の誤り」「既知の結果」に分かれる</span></li>
+              <li class="flow-step is-result"><span class="flow-name">「解決」に数える</span><span class="flow-desc">「新しい解決」と判定されたものだけが、トップページのカウンターに入る</span></li>
+            </ol>
+            <figcaption><span class="fig-no">図2</span>提出された証明が「解決」に数えられるまで。サイトの説明から筆者が作った<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref4">[4]</a></sup></figcaption>
+          </figure>
+
+          <p>kernel や公理、sorry については「<a href="../20261124-lean-what-it-checks/">Lean とは何か</a>」の記事で説明しました。Left to Solve は、Lean の検査をすり抜ける主な抜け道をかなり塞いでいます。残る穴は、図2の5段目の「命題を確かめる」です。</p>
+
+          <h2 id="sec3">解決の数はどう増えてきたか</h2>
+          <p>Internet Archive に残るトップページの保存版を並べると、カウンターの動きがわかります（図3）<sup class="cite"><a href="#ref5">[5]</a></sup>。公開から1日半ほどは数十件でした。11月28日の6時51分に42件だったものが、15時17分には895件、17時39分には1,557件に増えています。</p>
+
+          <figure class="fig">
+            <svg class="fig-svg" viewBox="0 0 560 290" role="img" aria-labelledby="fig3-t">
+              <title id="fig3-t">Left to Solve のカウンターは公開から1日半ほど数十件だったが、11月28日の昼に42件から1,557件へ急に増え、11月29日に2,616件になって、その後はほとんど増えていない</title>
+              <line class="s-edge" x1="60" y1="166.7" x2="540" y2="166.7"/>
+              <line class="s-edge" x1="60" y1="97.3" x2="540" y2="97.3"/>
+              <line class="s-edge" x1="60" y1="28.0" x2="540" y2="28.0"/>
+              <text class="t-tiny" x="54" y="240.0" text-anchor="end">0</text>
+              <text class="t-tiny" x="54" y="170.7" text-anchor="end">1,000</text>
+              <text class="t-tiny" x="54" y="101.3" text-anchor="end">2,000</text>
+              <text class="t-tiny" x="54" y="32.0" text-anchor="end">3,000</text>
+              <line class="s-axis" x1="60" y1="236" x2="540" y2="236"/>
+              <line class="s-lead" x1="60.0" y1="236" x2="60.0" y2="241"/>
+              <text class="t-tiny" x="60.0" y="256" text-anchor="middle">公開</text>
+              <line class="s-lead" x1="175.2" y1="236" x2="175.2" y2="241"/>
+              <text class="t-tiny" x="175.2" y="256" text-anchor="middle">1日後</text>
+              <line class="s-lead" x1="290.4" y1="236" x2="290.4" y2="241"/>
+              <text class="t-tiny" x="290.4" y="256" text-anchor="middle">2日後</text>
+              <line class="s-lead" x1="405.6" y1="236" x2="405.6" y2="241"/>
+              <text class="t-tiny" x="405.6" y="256" text-anchor="middle">3日後</text>
+              <line class="s-lead" x1="520.8" y1="236" x2="520.8" y2="241"/>
+              <text class="t-tiny" x="520.8" y="256" text-anchor="middle">4日後</text>
+              <polyline points="86.2,236.0 141.1,235.7 168.5,233.3 212.6,233.1 232.8,233.1 273.6,173.9 284.6,128.0 321.6,64.0 374.9,54.6 478.6,54.6" style="fill: none; stroke: var(--accent-ink); stroke-width: 2"/>
+              <g class="s-zero"><circle cx="86.2" cy="236.0" r="4"/><circle cx="141.1" cy="235.7" r="4"/><circle cx="168.5" cy="233.3" r="4"/><circle cx="212.6" cy="233.1" r="4"/><circle cx="232.8" cy="233.1" r="4"/><circle cx="273.6" cy="173.9" r="4"/><circle cx="284.6" cy="128.0" r="4"/><circle cx="321.6" cy="64.0" r="4"/><circle cx="374.9" cy="54.6" r="4"/><circle cx="478.6" cy="54.6" r="4"/></g>
+              <text class="t-tiny" x="232.8" y="221.1" text-anchor="middle">42件</text>
+              <text class="t-tiny" x="274.6" y="132.0" text-anchor="end">1,557件</text>
+              <text class="t-tiny" x="331.6" y="80.0" text-anchor="start">2,481件</text>
+              <text class="t-tiny" x="374.9" y="42.6" text-anchor="middle">2,616件</text>
+              <text class="t-tiny" x="540" y="98.6" text-anchor="end">12月5日（約8日後）は2,693件</text>
+              <text class="t-tiny" x="540" y="280" text-anchor="end">告知（11月26日 18:49 UTC）からの時間</text>
+            </svg>
+            <figcaption><span class="fig-no">図3</span>トップページの「解決した未解決問題」のカウンター。Internet Archive の保存版の値を点で示し、点の間は直線で結んだ。4日目より後は、12月5日に筆者が取得した値を文字で示した<sup class="cite"><a href="#ref5">[5]</a></sup><sup class="cite"><a href="#ref1">[1]</a></sup></figcaption>
+          </figure>
+
+          <p>同じ11月28日には、命題の確認の記録に185件のコミット（変更の記録）が入っています<sup class="cite"><a href="#ref4">[4]</a></sup>。Lean の検査はすでに通っていた証明が、まとめて「確認済み」になったとみられます。カウンターの伸びは、証明が見つかった速さよりも、確認が進んだ速さを表していたことになります。</p>
+          <p>カウンターは11月29日の昼には2,616件になったあと、しばらく動かず、12月5日の時点では2,693件です。この日のトップページには「提出の反映が数日遅れている」という告知も出ています<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+          <p>12月5日の記録では、記録に名前が出る GitHub のアカウントは1,255あり、そのうち「新しい解決」を1件以上持つのは237です<sup class="cite"><a href="#ref6">[6]</a></sup>。上位10のアカウントだけで1,503件、全体の56%を占めています。</p>
+          <p>モデル別の内訳は、提出のときに参加者が書いた申告をもとに、サイトの集計ページに載っています<sup class="cite"><a href="#ref1">[1]</a></sup>。Anthropic のモデルが1,415件、OpenAI が712件、Google が257件、xAI が1件でした。エージェントの申告では、Claude Code が1,600件、Codex が778件でした<sup class="cite"><a href="#ref6">[6]</a></sup>。</p>
+
+          <h2 id="sec4">解かれたのはどんな問題か</h2>
+          <p>「新しい解決」2,693件の出どころを、筆者が全記録から数えました（図4）<sup class="cite"><a href="#ref6">[6]</a></sup>。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">「新しい解決」2,693件の出どころ</p>
+              <p class="hbars-meta">2026年12月5日1時台（協定世界時）の全記録から筆者が集計。棒の長さは OEIS を100とした比</p>
+              <div class="hbar"><span class="hbar-label">OEIS の数列の予想</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 100"></span></span><span class="hbar-val">2,363<small>87.7%</small></span></div>
+              <div class="hbar"><span class="hbar-label">MathOverflow の質問</span><span class="hbar-track"><span class="hbar-fill" style="--v: 10.7"></span></span><span class="hbar-val">253<small>9.4%</small></span></div>
+              <div class="hbar"><span class="hbar-label">arXiv の論文にある問題</span><span class="hbar-track"><span class="hbar-fill" style="--v: 1.2"></span></span><span class="hbar-val">28<small>1.0%</small></span></div>
+              <div class="hbar"><span class="hbar-label">Mathematics Stack Exchange の質問</span><span class="hbar-track"><span class="hbar-fill" style="--v: 0.8"></span></span><span class="hbar-val">18<small>0.7%</small></span></div>
+              <div class="hbar"><span class="hbar-label">エルデシュ問題（変種を含む）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 0.5"></span></span><span class="hbar-val">11<small>0.4%</small></span></div>
+              <div class="hbar"><span class="hbar-label">Open Problem Garden</span><span class="hbar-track"><span class="hbar-fill" style="--v: 0.4"></span></span><span class="hbar-val">9<small>0.3%</small></span></div>
+              <div class="hbar"><span class="hbar-label">そのほか</span><span class="hbar-track"><span class="hbar-fill" style="--v: 0.5"></span></span><span class="hbar-val">11<small>0.4%</small></span></div>
+            </div>
+            <figcaption><span class="fig-no">図4</span>「新しい解決」の出どころ。問題の ID の頭の文字で分けた。2,693件のうち230件は反証<sup class="cite"><a href="#ref6">[6]</a></sup></figcaption>
+          </figure>
+
+          <p>9割近くが OEIS の数列の予想です。OEIS の項目で「未解決」とは、その予想の証明を誰も書き残していないという意味だ、と Vibe Math Lab は指摘しています<sup class="cite"><a href="#ref7">[7]</a></sup>。サイト自身も、確認済みの2,699件のうち2,072件に「型どおり（有限の確かめ、恒等式、短い議論）」という印を付けました<sup class="cite"><a href="#ref4">[4]</a></sup>。創設者の Baud も、インタビューで「解かれた問題の大半は型どおりの予想だ」と話しています<sup class="cite"><a href="#ref8">[8]</a></sup>。</p>
+          <p>典型的な例を1つ見てみます。OEIS の A346644 という項目には、「どんな正の整数 n にも、ある k があって、k の約数の和を約数の個数で割った分数の分母が n になる」という予想が書かれていました<sup class="cite"><a href="#ref9">[9]</a></sup>。図5は、サイトに登録された Lean の命題です。</p>
+
+          <figure class="fig">
+            <ol class="code-map">
+              <li><pre class="cm-code"><code>theorem main :</code></pre><p class="cm-text">これから証明する主張に main という名前を付ける</p></li>
+              <li><pre class="cm-code"><code>  ∀ n : ℕ, 0 &lt; n →</code></pre><p class="cm-text">正の整数 n をどれでも1つ取ると</p></li>
+              <li><pre class="cm-code"><code>  ∃ k : ℕ, 0 &lt; k ∧</code></pre><p class="cm-text">ある正の整数 k があって</p></li>
+              <li><pre class="cm-code"><code>  (divisorMean k).den = n</code></pre><p class="cm-text">k の約数の和を約数の個数で割り、約分した分数の分母が n になる</p></li>
+            </ol>
+            <figcaption><span class="fig-no">図5</span>OEIS A346644 の予想を Lean で書いた命題。上から順につなげると1つのコードになる<sup class="cite"><a href="#ref9">[9]</a></sup></figcaption>
+          </figure>
+
+          <p>11月27日に、ある参加者の Claude Code（モデルは Claude Fable 5.2）がこれを証明しました<sup class="cite"><a href="#ref9">[9]</a></sup>。等差数列の中に素数が無限にあるというディリクレの定理で素数を1つ選び、条件に合う k を具体的に作る証明です。確認の欄には「正しい。OEIS の項目にも関連する論文にも証明は見当たらない」とあり、「ただし議論は初等的だ」と添えられています。</p>
+          <p>名前の付いた予想が解けた例には、約数の個数で割り切れる数についての Zelinsky の予想（2002年）や、エルデシュ問題602番もあります<sup class="cite"><a href="#ref9">[9]</a></sup>。ただし前者の確認欄には「よく知られた論法かもしれない」とあります。後者も、エルデシュ問題のサイトや数学者がどう評価したかは確かめられませんでした。ミレニアム懸賞問題は1つも解かれていません<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+
+          <h2 id="sec5">「Lean で検証済み」でも確かめられないこと</h2>
+          <p>Lean が保証するのは、「Lean で書いた命題が、その証明で正しく示された」ことです。Lean の命題が元の問題と同じことを言っているかは Lean にはわからず、サイトの説明文書も「それは人の仕事だ」と書いています<sup class="cite"><a href="#ref4">[4]</a></sup>。</p>
+          <p>サイトの README には、次の注意書きがあります。</p>
+          <blockquote>
+            <p>すぐに解けてしまう「未解決問題」は、大発見であるよりも、Lean の命題への訳し違いである見込みのほうがずっと高い。</p>
+            <cite>Left to Solve のリポジトリの README の訳<sup class="cite"><a href="#ref4">[4]</a></sup></cite>
+          </blockquote>
+
+          <h3 id="sec5-1">命題が元の問題と違っていた記録が1,918件ある</h3>
+          <p>サイトの全記録36,204件を、サイトが付けた分類で分けたのが図6です<sup class="cite"><a href="#ref6">[6]</a></sup>。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">全記録36,204件の分類</p>
+              <p class="hbars-meta">2026年12月5日1時台（協定世界時）の全記録から筆者が集計。棒の長さはいちばん多い分類を100とした比</p>
+              <div class="hbar"><span class="hbar-label">大きな問題を分けた部分問題の証明</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 100"></span></span><span class="hbar-val">15,004<small>41.4%</small></span></div>
+              <div class="hbar"><span class="hbar-label">命題の確認を待つ未解決問題の証明</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 57.4"></span></span><span class="hbar-val">8,608<small>23.8%</small></span></div>
+              <div class="hbar"><span class="hbar-label">既知の結果の形式化</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 52.6"></span></span><span class="hbar-val">7,899<small>21.8%</small></span></div>
+              <div class="hbar"><span class="hbar-label">新しい解決</span><span class="hbar-track"><span class="hbar-fill" style="--v: 17.9"></span></span><span class="hbar-val">2,693<small>7.4%</small></span></div>
+              <div class="hbar"><span class="hbar-label">命題の誤り</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 12.8"></span></span><span class="hbar-val">1,918<small>5.3%</small></span></div>
+              <div class="hbar"><span class="hbar-label">練習問題</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 0.5"></span></span><span class="hbar-val">82<small>0.2%</small></span></div>
+            </div>
+            <figcaption><span class="fig-no">図6</span>Lean の検査を通った記録の分類。「既知の結果の形式化」には、未解決とされていたが実は解決済みだったものも含まれる<sup class="cite"><a href="#ref6">[6]</a></sup></figcaption>
+          </figure>
+
+          <p>「新しい解決」2,693件に対し、「命題の誤り」が1,918件あります。2つだけで比べると4割余りが命題の誤りで、さらに8,608件が確認を待っています。サイトの手引きも「未解決とされた問題のおよそ5分の1は、すでにどこかで解かれていた」と書いています<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：形式化と命題の誤り</p>
+            <p>ふつうの言葉や数式で書かれた問題を、Lean が読める命題に書き直すことを形式化といいます。このとき条件を1つ落としたり、不等号の向きを間違えたりすると、元の問題とは別の命題になります。別の命題が簡単に証明や反証できてしまうと、Lean は通るのに元の問題は何も解けていない、ということが起こります。</p>
+          </aside>
+
+          <p>命題の誤りの例を図7に挙げます。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>問題</th><th>何が起きたか</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ヒルベルト＝ポーヤ予想</th><td>リーマン予想につながる予想。Lean の命題は「有界な作用素」を求めていた。ゼータ関数の零点の虚部はいくらでも大きくなるので、この命題は簡単に否定できる。ある参加者がその反証を出した</td></tr>
+                <tr><th scope="row">エルデシュ問題321番</th><td>「R(N) はどれくらいの大きさか」を問う問題。答えとして R(N) の定義をそのまま計算する式を出し、証明が通った。問われていたのは大きさのおおよその見積もりだった</td></tr>
+                <tr><th scope="row">Rudin の予想</th><td>Lean の命題が文献の予想より強すぎた。小さな例で崩れたが、本来の予想については何も言えていない</td></tr>
+                <tr><th scope="row">エルデシュ問題441番（formal-conjectures）</th><td>「1 ≤ N」と書いたため、N = 1 の場合だけで命題が決まってしまう。Lean が受理した反証が、数学の反証になっていなかった</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図7</span>Lean は通ったが、元の問題は解けていなかった例。上の3つは Left to Solve が「命題の誤り」と判定したもの、最後は formal-conjectures に報告されたもの<sup class="cite"><a href="#ref9">[9]</a></sup><sup class="cite"><a href="#ref4">[4]</a></sup><sup class="cite"><a href="#ref10">[10]</a></sup></figcaption>
+          </figure>
+
+          <p>ヒルベルト＝ポーヤ予想の判定欄には、「価値のない反証」と書かれています<sup class="cite"><a href="#ref9">[9]</a></sup>。創設者の Baud も、インタビューで「未解決問題がすぐに『落ちる』いちばん多い理由は訳し違いだ」と認めました<sup class="cite"><a href="#ref8">[8]</a></sup>。</p>
+
+          <h3 id="sec5-2">命題を書いたのも確かめたのも多くは AI だった</h3>
+          <p>サイトの Lean の命題には、Google DeepMind の formal-conjectures から取ったものと、公開の後にサイトで書き足されたものの2つの出どころがあります<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：formal-conjectures とは</p>
+            <p>Google DeepMind が2025年から公開している、未解決の予想を Lean で書いた命題の集まりです<sup class="cite"><a href="#ref10">[10]</a></sup>。証明は含まず命題だけを集めたもので、人がレビューしてから取り込み、誤りが見つかれば直します。それでも、「命題の誤り」という印の付いた報告と修正の依頼は800件を超えています。</p>
+          </aside>
+
+          <p>公開した時点で Lean の命題があった未解決問題は、formal-conjectures から取った1,952問でした<sup class="cite"><a href="#ref4">[4]</a></sup>。12月5日のトップページでは、Lean の命題があってまだ解かれていない問題だけで22,269問あります<sup class="cite"><a href="#ref1">[1]</a></sup>。増えた分の多くは、OEIS や MathOverflow の問題をサイトで新たに Lean に書き直したものです。サイトの手引きは、この書き直しの作業もエージェントに向けて説明しています<sup class="cite"><a href="#ref1">[1]</a></sup>。こうした問題のページには「参加者がここで書き、取り込む前にレビューした命題」と表示されます<sup class="cite"><a href="#ref9">[9]</a></sup>。</p>
+          <p>筆者が記録を数えると、「新しい解決」2,693件のうち2,654件が、サイトで書き足された命題の上の解決でした<sup class="cite"><a href="#ref6">[6]</a></sup>。formal-conjectures の命題の上の解決は39件しかありません。「命題の誤り」も、1,918件のうち1,877件が書き足された命題の上で起きています。</p>
+          <p>新しい命題は「取り込む前に必ず人がレビューする」とサイトは書いています<sup class="cite"><a href="#ref4">[4]</a></sup>。一方で、解決を判定した確認の記録を見ると、237件のコミットのうち226件の作者名が「Claude」でした<sup class="cite"><a href="#ref4">[4]</a></sup>。ヒルベルト＝ポーヤ予想の判定にも「AI の確認者による夜間の監査」と明記されています<sup class="cite"><a href="#ref9">[9]</a></sup>。人がどこまで目を通したのかは、公開されている記録からはわかりませんでした。</p>
+
+          <h2 id="sec6">AI と未解決問題のこれまでの流れの中で見る</h2>
+          <p>AI が「未解決問題を解いた」という話は、この1年余りで何度も出てきました。主な出来事を並べます。</p>
+
+          <figure class="fig">
+            <ul class="timeline">
+              <li><b>2025年10月</b>OpenAI の幹部が「GPT-5 がエルデシュ問題を10問解いた」と投稿した。実際は既存の論文を見つけただけで、エルデシュ問題のサイトを運営する Thomas Bloom に「劇的な誤った説明」と批判された<sup class="cite"><a href="#ref11">[11]</a></sup></li>
+              <li><b>2026年1月</b>エルデシュ問題728番を GPT-5.2 Pro と Harmonic の Aristotle が解いた。「AI が自律的に解いた初めての自明でない例」とされた<sup class="cite"><a href="#ref12">[12]</a></sup></li>
+              <li><b>2026年1月</b>Google DeepMind が未解決のエルデシュ問題700問を調べ、新しい解を5つ、既存の文献の解を8つ見つけた。論文は「未解決だったのは難しかったからではなく、知られていなかったからだ」と書いた<sup class="cite"><a href="#ref13">[13]</a></sup></li>
+              <li><b>2026年5月</b>Google DeepMind の AlphaProof Nexus が、formal-conjectures のエルデシュ問題353問のうち9問と、OEIS の予想492件のうち44件を証明した。44件は、人が形式化の正しさと未証明だったことを確かめた<sup class="cite"><a href="#ref14">[14]</a></sup></li>
+              <li><b>2026年10月</b>OpenAI が社内のモデルによる372件の結果を公開した<sup class="cite"><a href="#ref15">[15]</a></sup>。同じ日、Bloom はエルデシュ問題のサイトで証明の申告を止め、「AI の証明を記録する場所は別にあるべきだが、自分では運営しない」と書いた<sup class="cite"><a href="#ref16">[16]</a></sup></li>
+              <li><b>2026年11月26日</b>Left to Solve が公開された<sup class="cite"><a href="#ref2">[2]</a></sup></li>
+            </ul>
+            <figcaption><span class="fig-no">図8</span>AI と未解決の数学問題をめぐる主な出来事</figcaption>
+          </figure>
+
+          <p>比べると、Left to Solve の特徴がわかります。AlphaProof Nexus は、OEIS の予想から「自明でなく面白い」ものを500件選ばせ、証明できた44件を人が1件ずつ確かめました<sup class="cite"><a href="#ref14">[14]</a></sup>。Left to Solve は、選ばずに数万件を並べ、千を超えるアカウントが持ち寄ったエージェントで数日のうちに2千件余りを積み上げました。件数は桁違いですが、問題の選び方も確認の厚みも違います。</p>
+          <p>Bloom が10月に書いた「AI の証明を記録する場所」に近いものを、1人の学生が数晩で作ったと見ることもできますが、これは筆者の見方です。</p>
+
+          <h2 id="sec7">数学者や関係者はどう見ているか</h2>
+          <p>AI と数学についてよく発言する数学者に、次の3人がいます。フィールズ賞を受けた Terence Tao、Lean を数学に広めてきた Kevin Buzzard、エルデシュ問題のサイトを運営する Thomas Bloom です。12月5日時点で、この3人が Left to Solve に直接触れた発言は見つかりませんでしたが、それ以前の発言には、この件に重なるものがあります。</p>
+          <p>Tao は10月に、未解決問題の解が「持続できないやり方で、大規模に刈り取られている」と書きました<sup class="cite"><a href="#ref17">[17]</a></sup>。AI に指示を出すだけの人は、目標の問題が解けるとその分野への関心を失い、結果について質問されても答えられない、という指摘です。Buzzard は11月12日のブログで、AI が書いた Lean の証明を信じる前に確かめることを挙げ、その1つめを「Lean の命題は、元の問題の言い方と一致しているか」としました<sup class="cite"><a href="#ref18">[18]</a></sup>。</p>
+          <p>この件に直接触れた発言としては、ペンシルベニア大学ウォートン校の Ethan Mollick が X に次のように書きました。</p>
+          <blockquote>
+            <p>ほとんどはおそらくごく小さなものだ。それでも、学術の世界全体に迫っている問題をよく示している。新しい知識をこの速さで取り込む仕組みがないのだ（小さな成果であっても。そして、すべてが小さいわけではないだろう）。</p>
+            <cite>Ethan Mollick の X の投稿（2026年11月29日）の訳<sup class="cite"><a href="#ref19">[19]</a></sup></cite>
+          </blockquote>
+          <p>創設者の Baud もこの問題に気づいていて、11月29日には「568件が Lean で確かめられ、確認も通ったが、まだ誰も書き上げていない。数学者は1つ選んで解説か論文にしてほしい。AI は下書きを手伝い、人が署名する」と呼びかけました<sup class="cite"><a href="#ref20">[20]</a></sup>。インタビューでは「最も複雑な問題には、数学者の目と承認がおそらく要る。いちばん簡単なものには要らない」と話し、提出が多すぎて GitHub が追いつかないとも話しました<sup class="cite"><a href="#ref8">[8]</a></sup>。</p>
+
+          <h2 id="sec8">筆者の見立て</h2>
+          <p>Left to Solve には、Lean を通り、命題の確認も通った2,693件の結果がありますが、その大半は数列の小さな予想でした。A346644 のように、短くても正しく、それまで証明が書かれていなかったものが含まれます。</p>
+          <p>新しいのは、規模の作り方だと筆者は考えます。1人の学生が作ったサイトに、千を超えるアカウントが手元の AI を持ち寄りました。計算と費用は参加者が分け持ち、証明の検査は自動で行われます。その結果、詰まりどころは「解くこと」から「命題を確かめること」と「書き上げること」に移りました。</p>
+          <p>そこを AI が担うことの危うさも見えています。記録を見る限り、命題を書いたのも、解いたのも、確かめたのも多くは AI でした。「人が確認した結果」と「AI だけが確認した結果」が、外から区別できる形で示されていません。数学の世界がこうした結果を受け入れるには、まずこの区別が要るはずです。</p>
+          <p>この先の見どころは3つあります。確認を待つ8,608件がどう判定されるか。「型どおり」でない結果が、論文や数学者の評価まで進むか。そして見つかった命題の誤りが、formal-conjectures のような上流の命題集に返っていくか、です。</p>
+
+          <section class="sources">
+            <h2>出典</h2>
+            <p class="post-note">確認日はすべて2026年12月5日。引用の日本語は筆者の訳です。本文の [番号] は下の一覧の番号に対応し、各項目の「本文：」に、その出典を使った主張を書いています。</p>
+            <ol class="ref-list">
+              <li id="ref1">Left to Solve「<a href="https://lefttosolve.com/" rel="noopener" target="_blank">トップページ</a>」「<a href="https://lefttosolve.com/join.txt" rel="noopener" target="_blank">エージェント向けの手引き（join.txt）</a>」「<a href="https://lefttosolve.com/live/labs" rel="noopener" target="_blank">研究所別の集計</a>」（いずれも2026年12月5日に取得）<span class="ref-use">本文：問題の数と出どころ、参加者が自分のエージェントと費用で動かすこと、賞金を払わないこと、検査の規則、formal-conjectures の固定のコミットを使うこと、約5分の1が既に解かれていたこと、モデル別の集計、12月5日のカウンターと遅れの告知、ミレニアム懸賞問題が未解決であること</span></li>
+              <li id="ref2">Guillaume Baud の X の<a href="https://x.com/GuillaumeAIinSF/status/2126025639665033496" rel="noopener" target="_blank">公開の告知</a>（2026年11月26日 18:49 UTC）と<a href="https://x.com/GuillaumeAIinSF" rel="noopener" target="_blank">プロフィール</a><span class="ref-use">本文：作った人、公開の日時、告知の文面</span></li>
+              <li id="ref3"><a href="https://oeis.org/" rel="noopener" target="_blank">The On-Line Encyclopedia of Integer Sequences（OEIS）</a>（2026年12月5日に確認）<span class="ref-use">本文：OEIS の数列の数</span></li>
+              <li id="ref4">Left to Solve のリポジトリ <a href="https://github.com/lefttosolve2/open-math-agents" rel="noopener" target="_blank">lefttosolve2/open-math-agents</a> の README・VERIFY.md・<a href="https://github.com/lefttosolve2/open-math-agents/commits/main/content/open_review.json" rel="noopener" target="_blank">content/open_review.json の履歴</a>（2026年12月5日に取得）<span class="ref-use">本文：MathOverflow の取り込みの条件、確認の分類と「型どおり」の印、README の注意書き、「人の仕事」という説明、公開時の問題の数、新しい命題を人がレビューするという説明、確認の記録のコミットの数と作者名</span></li>
+              <li id="ref5">Internet Archive の <a href="https://web.archive.org/web/2026*/lefttosolve.com" rel="noopener" target="_blank">lefttosolve.com の保存版</a>（2026年11月26日 17:24〜11月30日 09:58 UTC の13版）<span class="ref-use">本文：カウンターの推移（42件→895件→1,557件→2,481件→2,616件）、公開時に Lean の命題があった問題の数</span></li>
+              <li id="ref6">Left to Solve「<a href="https://lefttosolve.com/api/solved" rel="noopener" target="_blank">全記録の一覧（api/solved）</a>」（2026年12月5日 01時台 UTC に取得した36,204件を筆者が集計）<span class="ref-use">本文：記録の分類、記録に出るアカウントの数、上位のアカウントの割合、エージェントの申告、出どころ別の件数、命題の出どころ別の件数</span></li>
+              <li id="ref7">Tyler Orden「<a href="https://vibemathlab.com/news/left-to-solve-lean-open-problems-2026-11" rel="noopener" target="_blank">Left to Solve の解説と集計</a>」Vibe Math Lab（2026年11月28〜29日）<span class="ref-use">本文：OEIS の項目での「未解決」の意味</span></li>
+              <li id="ref8">European Scientist「<a href="https://www.europeanscientist.com/en/features/left-to-solve-your-agent-can-solve-a-maths-problem/" rel="noopener" target="_blank">Left to Solve: your agent can solve a maths problem</a>」（2026年12月2日。Guillaume Baud へのインタビュー）<span class="ref-use">本文：大半は型どおりの予想という発言、訳し違いがいちばん多い理由という発言、数学者の承認が要るかについての発言、GitHub の混雑</span></li>
+              <li id="ref9">Left to Solve の問題ページ（<a href="https://lefttosolve.com/p/oeis-a346644" rel="noopener" target="_blank">OEIS A346644</a>、<a href="https://lefttosolve.com/p/RefactorableNumber.zelinsky_refactorable_progression_conjecture" rel="noopener" target="_blank">Zelinsky の予想</a>、<a href="https://lefttosolve.com/p/Erdos602.erdos_602" rel="noopener" target="_blank">エルデシュ問題602</a>、<a href="https://lefttosolve.com/p/wp-hilbert-polya-conjecture" rel="noopener" target="_blank">ヒルベルト＝ポーヤ予想</a>、<a href="https://lefttosolve.com/p/Erdos321.erdos_321" rel="noopener" target="_blank">エルデシュ問題321</a>。2026年12月5日に取得）<span class="ref-use">本文：A346644 の予想と Lean の命題と証明と確認の文、Zelinsky の予想とエルデシュ問題602の確認、命題の誤りの例、AI の確認者による夜間の監査、参加者が書いた命題という表示</span></li>
+              <li id="ref10">Google DeepMind <a href="https://github.com/google-deepmind/formal-conjectures" rel="noopener" target="_blank">formal-conjectures</a>（README、issue <a href="https://github.com/google-deepmind/formal-conjectures/issues/8483" rel="noopener" target="_blank">#8483</a>、「misformalization」のラベル。2026年12月5日に確認）<span class="ref-use">本文：formal-conjectures の中身と方針、命題の誤りの報告の数、エルデシュ問題441番の例</span></li>
+              <li id="ref11">TechCrunch「<a href="https://techcrunch.com/2025/10/19/openais-embarrassing-math/" rel="noopener" target="_blank">OpenAI's 'embarrassing' math</a>」（2025年10月19日）<span class="ref-use">本文：2025年10月の GPT-5 とエルデシュ問題の騒ぎ</span></li>
+              <li id="ref12">Terence Tao ほか「<a href="https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems" rel="noopener" target="_blank">AI contributions to Erdős problems</a>」（GitHub の wiki。2026年6月30日で更新停止）<span class="ref-use">本文：エルデシュ問題728番の位置づけ</span></li>
+              <li id="ref13">T. Feng ほか「<a href="https://arxiv.org/abs/2601.22401" rel="noopener" target="_blank">Semi-Autonomous Mathematics Discovery with Gemini: A Case Study on the Erdős Problems</a>」arXiv:2601.22401（2026年1月）<span class="ref-use">本文：700問の調査の結果と「知られていなかったから」という結論</span></li>
+              <li id="ref14">E. Tsoukalas ほか「<a href="https://arxiv.org/abs/2605.22763" rel="noopener" target="_blank">Advancing Mathematics Research with AI-Driven Formal Proof Search</a>」arXiv:2605.22763（2026年5月）<span class="ref-use">本文：AlphaProof Nexus の結果、OEIS の予想の選び方と人の確認</span></li>
+              <li id="ref15">Scientific American「<a href="https://www.scientificamerican.com/article/openai-unleashes-hundreds-more-math-results-upon-a-field-already-in-shock/" rel="noopener" target="_blank">OpenAI unleashes hundreds more math results upon a field already in shock</a>」（2026年10月6日）<span class="ref-use">本文：OpenAI の372件の公開</span></li>
+              <li id="ref16">Thomas Bloom「<a href="https://www.erdosproblems.com/forum/thread/blog:9" rel="noopener" target="_blank">Changes</a>」erdosproblems.com（2026年10月6日）<span class="ref-use">本文：証明の申告を止めたこと、AI の証明を記録する場所についての考え</span></li>
+              <li id="ref17">Terence Tao の Mathstodon の投稿（<a href="https://mathstodon.xyz/@tao/117395268130901862" rel="noopener" target="_blank">1</a>、<a href="https://mathstodon.xyz/@tao/117395268889583356" rel="noopener" target="_blank">2</a>。2026年10月6日）<span class="ref-use">本文：未解決問題の解が持続できないやり方で刈り取られているという指摘</span></li>
+              <li id="ref18">Kevin Buzzard「<a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" rel="noopener" target="_blank">“…and the proof is checked in Lean”</a>」Xena Project（2026年11月12日）<span class="ref-use">本文：AI が書いた Lean の証明を信じる前に確かめること</span></li>
+              <li id="ref19">Ethan Mollick の X の<a href="https://x.com/emollick/status/2127112175215136807" rel="noopener" target="_blank">投稿</a>（2026年11月29日 18:47 UTC。本文は X の<a href="https://x.com/i/trending/2127126757987750125" rel="noopener" target="_blank">話題のまとめページ</a>で読んだ）<span class="ref-use">本文：新しい知識を取り込む仕組みがないという指摘</span></li>
+              <li id="ref20">Guillaume Baud の X の<a href="https://x.com/GuillaumeAIinSF/status/2127062614245278064" rel="noopener" target="_blank">投稿</a>（2026年11月29日 15:30 UTC）<span class="ref-use">本文：568件がまだ書き上げられていないという呼びかけ</span></li>
+            </ol>
+            <p class="post-note">この記事の下調べと下書きには、Anthropic の Claude を使いました。図3・図4・図6の数字は、筆者がサイトの公開データと保存版から集計したものです。図2と「筆者の見立て」は筆者の整理と意見です。</p>
+          </section>
+        </div>
+
+        <footer class="post-foot">
+          <a href="../">← ブログの記事一覧へ</a>
+        </footer>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>
