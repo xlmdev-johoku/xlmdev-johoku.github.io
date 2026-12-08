@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>米国の法律を Lean で書いたら6万5千件の「バグ」が見つかった ―― 証明された誤りと証明されていない誤り | XLM開発会議 城北支部</title>
+  <meta name="description" content="米国の連邦法の約323万の規定を Lean 4 で書いた lean-us-law は、65,288件の不整合を見つけ、うち26,199件を証明したとしています。仕組みを紹介し、証明された誤りと読んで見つけた誤りの違い、数字の動きをリポジトリと公式の条文で確かめます。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="米国の法律を Lean で書いたら6万5千件の「バグ」が見つかった ―― 証明された誤りと証明されていない誤り | XLM開発会議 城北支部">
+  <meta property="og:description" content="米国の連邦法の約323万の規定を Lean 4 で書いた lean-us-law は、65,288件の不整合を見つけ、うち26,199件を証明したとしています。仕組みを紹介し、証明された誤りと読んで見つけた誤りの違い、数字の動きをリポジトリと公式の条文で確かめます。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/blog/20261208-lean-us-law/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/blog-20261208-lean-us-law.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="米国の法律を Lean で書いたら6万5千件の「バグ」が見つかった ―― 証明された誤りと証明されていない誤り">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/blog/20261208-lean-us-law/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../../contents/">コンテンツ</a>
+        <a href="../" aria-current="page">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article>
+      <header class="section page-head post-head">
+        <div class="wrap">
+          <div class="post-head-in">
+            <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">ブログ</a></p>
+            <p class="content-meta"><time datetime="2026-12-08">2026.12.08</time><span class="content-tag">解説</span></p>
+            <h1>米国の法律を Lean で書いたら6万5千件の「バグ」が見つかった ―― 証明された誤りと証明されていない誤り</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-paper">
+      <div class="wrap">
+        <div class="post-body">
+          <p>米国の連邦法を、証明が正しいかを機械で確かめるソフトウェア Lean で書き直し、法律の中の「バグ」を洗い出すプロジェクト lean-us-law が、2026年12月5日に公開されました<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup>。作ったのは、法律家向けの業務ソフトを作る Lexifina という会社です。公開されたリポジトリには、合衆国憲法・連邦法典・連邦規則集などの約323万の規定が Lean のデータとして入っており、見つかった不整合は65,288件、そのうち26,199件は Lean で証明済みとされています<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+          <p>「法律に型と静的解析を入れた」とも言える取り組みで、数字の大きさも目を引きます。ただし、6万5千件のすべてが Lean で証明されたわけではありません。この記事ではプロジェクトの仕組みを紹介し、どの数字が何を意味するのか、「証明された誤り」と「読んで見つけた誤り」がどう違うのかを、リポジトリと公式の条文で確かめます。</p>
+
+          <div class="keypoints">
+            <p class="keypoints-title">この記事のポイント</p>
+            <ul>
+              <li>lean-us-law は、米国の連邦法の約323万の規定と、条文どうしの参照の約122万件を Lean のデータにしました。参照がすべて実在し、効力のある規定を指していることを、Lean の kernel（証明を最後に検査する中核部分）が確かめています。</li>
+              <li>見つかった65,288件のうち、Lean で証明されたのは<strong>26,199件</strong>です。その9割以上は「存在しない条文を参照している」「廃止された条文を参照している」といった参照の誤りでした。「両立しない義務」「成り立たない条件」「循環する定義」などの<strong>論理の誤り1,516件は、1件も証明されていません</strong>。文章を読んで見つけ、2回目の読みで確かめたものです。</li>
+              <li>証明は「読み取った法律のデータ」について成り立つもので、読み取りが正しいことまでは保証しません。実際に、証明済みとされた誤りのうち45件が、読み取りの誤りによるものだったとして直されています。件数も公開から3日で3万件台から6万件台へ動いており、まだ途中経過の数字です。</li>
+            </ul>
+          </div>
+
+          <p class="post-note">この記事は2026年12月8日時点の情報です。リポジトリの数字は毎日のように変わっています。</p>
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">目次</p>
+            <ol>
+              <li><a href="#sec2">lean-us-law は何を Lean で書いたのか</a></li>
+              <li><a href="#sec3">法律を Lean のデータにするとはどういうことか</a></li>
+              <li><a href="#sec4">6万5千件の誤りの中身</a></li>
+              <li><a href="#sec5">証明された誤りとは何か</a></li>
+              <li><a href="#sec6">読んで見つけた論理の誤り</a></li>
+              <li><a href="#sec7">数字は公開後も大きく動いている</a></li>
+              <li><a href="#sec8">法案を成立前に検査する試み</a></li>
+              <li><a href="#sec9">法律を機械で扱うこれまでの取り組み</a></li>
+              <li><a href="#sec10">公開後の反応</a></li>
+              <li><a href="#sec11">日本ではどうか</a></li>
+              <li><a href="#sec12">筆者の見立て</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="sec2">lean-us-law は何を Lean で書いたのか</h2>
+          <p>lean-us-law（<a href="https://github.com/lexifina/lean-us-law" rel="noopener" target="_blank">https://github.com/lexifina/lean-us-law</a>）は、「いま効力のある米国の連邦法」を Lean 4 で書いたものです<sup class="cite"><a href="#ref1">[1]</a></sup>。リポジトリは誰でも自由に使えるパブリックドメイン（CC0）として公開されています。対象の内訳を図1にまとめました。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">lean-us-law が Lean で書いた規定の数（効力のあるもの）</p>
+              <p class="hbars-meta">規定は、条（section）とその下の項・号などの区分を数えたもの。棒の長さは連邦規則集を100とした比。万の単位の値は四捨五入</p>
+              <div class="hbar"><span class="hbar-label">連邦規則集（CFR）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 100"></span></span><span class="hbar-val">210.4万</span></div>
+              <div class="hbar"><span class="hbar-label">連邦法典（U.S. Code）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 36.0"></span></span><span class="hbar-val">75.8万</span></div>
+              <div class="hbar"><span class="hbar-label">法典に入っていない法律</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 9.5"></span></span><span class="hbar-val">20.0万</span></div>
+              <div class="hbar"><span class="hbar-label">行政機関の解釈指針</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 6.0"></span></span><span class="hbar-val">12.7万</span></div>
+              <div class="hbar"><span class="hbar-label">大統領令・布告など</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 1.9"></span></span><span class="hbar-val">4.0万</span></div>
+              <div class="hbar"><span class="hbar-label">連邦最高裁の判決の判示</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 0.3"></span></span><span class="hbar-val">6,557</span></div>
+              <div class="hbar"><span class="hbar-label">合衆国憲法</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 0.01"></span></span><span class="hbar-val">147</span></div>
+            </div>
+            <figcaption><span class="fig-no">図1</span>lean-us-law の対象。合計3,235,128。連邦法典は2026年11月23日の法律まで、連邦規則集は2026年12月3日時点の版<sup class="cite"><a href="#ref1">[1]</a></sup></figcaption>
+          </figure>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：連邦法典と連邦規則集</p>
+            <p>米国の連邦議会が作った法律は、分野ごとに「編（title）」に分けて連邦法典（United States Code）にまとめられます。編集するのは下院の法律改訂顧問室です<sup class="cite"><a href="#ref4">[4]</a></sup>。行政機関が法律にもとづいて作る細かな規則は、連邦規則集（Code of Federal Regulations）にまとめられます。日本でいえば、法律と、政令・省令の関係に近いものです。lean-us-law の規定の3分の2は、連邦規則集のものです。</p>
+          </aside>
+
+          <p>どれも政府が公開している公式のデータから作られています。連邦法典と連邦規則集は公式の XML、大統領令は官報（Federal Register）の API、最高裁の判決は最高裁のサイトから取り込みました<sup class="cite"><a href="#ref5">[5]</a></sup>。法律として書かれた内容をもとに、廃止された条文は「参照が失敗することを示すため」だけに残し、禁酒法を定めた修正第18条のように効力を失った規定には印を付けています<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+
+          <h2 id="sec3">法律を Lean のデータにするとはどういうことか</h2>
+          <p>Lean はもともと数学の証明を書くための言語です。Lean で書いた主張は、kernel と呼ばれる小さな中核部分が1歩ずつ検査し、通ったものだけが「証明された」ことになります。この仕組みは、以前の記事「<a href="../20261124-lean-what-it-checks/">Lean とは何か ―― 「Lean で検証済み」は何を確かめているのか</a>」で紹介しました。</p>
+          <p>lean-us-law は、法律を4つの層に分けて Lean のデータにしています<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+
+          <figure class="fig">
+            <ol class="flow">
+              <li class="flow-step is-trusted"><span class="flow-badge">証明</span><span class="flow-name">構造</span><span class="flow-desc">条・項・号などのすべての区分と、それぞれが効力を持つか（廃止・欠番・移動など）を Lean の値にする</span></li>
+              <li class="flow-step is-trusted"><span class="flow-badge">証明</span><span class="flow-name">参照</span><span class="flow-desc">条文の言葉から読み取った「○条を参照」をすべて Lean の値にし、どれも実在して効力のある規定を指すことを kernel が確かめる</span></li>
+              <li class="flow-step is-untrusted"><span class="flow-badge">一部</span><span class="flow-name">誤り</span><span class="flow-desc">参照の失敗、番号の重複、公式の編集者が付けた「原文のまま」の注記、読んで見つけた論理の誤りなどを1件ずつ値にする</span></li>
+              <li class="flow-step is-untrusted"><span class="flow-badge">読み</span><span class="flow-name">ルール</span><span class="flow-desc">各条が定める義務・禁止・許可・権限・権利・例外・定義・罰則などを、元の言葉を引用した「型付きのルール」にする</span></li>
+            </ol>
+            <figcaption><span class="fig-no">図2</span>lean-us-law の4つの層。「証明」は kernel が検査する部分、「読み」は文章を読んで書いた部分。README の説明から筆者が作った<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref6">[6]</a></sup></figcaption>
+          </figure>
+
+          <p>中核（kernel）の定義は6つのファイルにまとまっていて、ここだけが人の手で書かれています<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref6">[6]</a></sup>。残りはすべて、公式のデータから道具が自動で生成したものです。たとえば「条」は次のような値になります。</p>
+
+          <figure class="fig">
+            <ol class="code-map">
+              <li><pre class="cm-code"><code>inductive Status where</code></pre><p class="cm-text">規定の状態を表す型を定義する</p></li>
+              <li><pre class="cm-code"><code>  | inForce | repealed | omitted | transferred</code></pre><p class="cm-text">効力あり・廃止・削除・移動</p></li>
+              <li><pre class="cm-code"><code>  | renumbered | reserved | vacant | unknown</code></pre><p class="cm-text">番号変更・欠番として保留・空き・不明</p></li>
+              <li><pre class="cm-code"><code>structure Sec where</code></pre><p class="cm-text">1つの「条」を表す型を定義する</p></li>
+              <li><pre class="cm-code"><code>  id : String</code></pre><p class="cm-text">条の番号（例：42 U.S.C. 7671b）</p></li>
+              <li><pre class="cm-code"><code>  status : Status</code></pre><p class="cm-text">条そのものの状態</p></li>
+              <li><pre class="cm-code"><code>  subs : List (String × Status)</code></pre><p class="cm-text">下にある項・号の一覧。"b/1/A" は (b)(1)(A) を表し、それぞれに状態が付く</p></li>
+            </ol>
+            <figcaption><span class="fig-no">図3</span>lean-us-law の中核にある「条」の定義（UsLaw/Kernel/Basic.lean の一部）。上から順につなげると1つのコードになる<sup class="cite"><a href="#ref6">[6]</a></sup></figcaption>
+          </figure>
+
+          <p>こうして値にしておくと、「42 U.S.C. 7671b(f) が参照している規定は存在するか」という問いが、データの一覧に対する計算の問いになります。lean-us-law は、参照の一覧ごとに「この一覧のどの参照も、存在して効力のある規定を指す」という定理を付け、kernel に検査させています。こうして確かめられた参照は1,215,935件あります<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：decide で証明するとは</p>
+            <p>lean-us-law の定理は、ほぼすべて <code>decide</code> という方法で閉じられています<sup class="cite"><a href="#ref3">[3]</a></sup>。「この一覧に、この番号はあるか」のように、有限のデータを調べれば答えが出る主張を、kernel 自身に計算させて確かめるやり方です。計算を kernel の外の速い仕組みに任せる <code>native_decide</code> は、信頼できる部分を広げてしまうので使っていません。証明を省く <code>sorry</code> も、標準以外の公理もありません。全体を組み立てるには、約30GB のメモリが要るとされています<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+          </aside>
+
+          <h2 id="sec4">6万5千件の誤りの中身</h2>
+          <p>見つかった誤りは、5つの「家族」に分けられています<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref3">[3]</a></sup>。参照・番号・言葉・論理の誤りと、古くなった規定です。それぞれの件数と、そのうち Lean で証明された件数を図4に並べました。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">誤りの家族ごとの件数と、Lean で証明された件数</p>
+              <p class="hbars-meta">2026年12月7日21時（協定世界時）の版。棒の長さは参照の誤りを100とした比</p>
+              <div class="hbar"><span class="hbar-label">参照の誤り</span><span class="hbar-track"><span class="hbar-fill" style="--v: 100"></span></span><span class="hbar-val">33,991<small>証明 24,475</small></span></div>
+              <div class="hbar"><span class="hbar-label">言葉の誤り</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 64.1"></span></span><span class="hbar-val">21,777<small>証明 1,532</small></span></div>
+              <div class="hbar"><span class="hbar-label">古くなった規定</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 22.6"></span></span><span class="hbar-val">7,693<small>証明 0</small></span></div>
+              <div class="hbar"><span class="hbar-label">論理の誤り</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 4.5"></span></span><span class="hbar-val">1,516<small>証明 0</small></span></div>
+              <div class="hbar"><span class="hbar-label">番号の誤り</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 0.9"></span></span><span class="hbar-val">311<small>証明 192</small></span></div>
+            </div>
+            <figcaption><span class="fig-no">図4</span>65,288件の内訳。言葉の誤りで証明されたのは、かっこの数が合わないなどの記号の誤りだけ<sup class="cite"><a href="#ref3">[3]</a></sup></figcaption>
+          </figure>
+
+          <p>それぞれの誤りがどう見つかったかは、3つに分けて記録されています<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>見つけ方</th><th>件数</th><th>中身</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">証明</th><td>26,199</td><td>公式の構造から Lean の kernel が検査した定理。「参照している条が、その編の目次にない」など</td></tr>
+                <tr><th scope="row">機械的な検査</th><td>7,577</td><td>構造を調べるプログラム、公式の編集者が付けた「原文のまま」の注記、公式の表から見つけたもの。証明はしていない</td></tr>
+                <tr><th scope="row">読み</th><td>31,512</td><td>文章を読んで見つけ、2回目の読みで確かめられたものだけを残した。証明済みにはしない</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図5</span>65,288件の見つけ方の内訳<sup class="cite"><a href="#ref1">[1]</a></sup></figcaption>
+          </figure>
+
+          <p>つまり、6万5千件のうち半分近くは「読み」によるもので、Lean の証明は付いていません。冒頭の「両立しない義務、成り立たない条件、循環する定義」は、どれも論理の誤りの家族に入ります。論理の誤り1,516件のうち1,514件は読みで、2件は公式の注記によるもので、証明されたものはありません<sup class="cite"><a href="#ref7">[7]</a></sup>。</p>
+
+          <h2 id="sec5">証明された誤りとは何か</h2>
+          <p>証明された26,199件の内訳は、存在しない規定への参照が14,925件、廃止・欠番・移動した規定への参照が9,281件、参照先が明らかに意図と違うものが269件です<sup class="cite"><a href="#ref3">[3]</a></sup>。ほかに、かっこの数が合わないなどの記号の誤りが1,532件、同じ番号の重複が163件、番号の飛びが29件あります。</p>
+          <p>「存在しない」の証明は、こう組み立てられています<sup class="cite"><a href="#ref6">[6]</a></sup>。各編のすべての条の番号を並べた目次を Lean の値として持ち、その目次が構造のデータと過不足なく一致することを、まず kernel が確かめます。そのうえで「この番号は目次のどこにもない」ことを計算で示します。目次から条が1つ抜けていたり余分にあったりすれば、組み立ての時点でエラーになる仕組みです。</p>
+          <p>Lexifina のブログは、こうした誤りの出どころも追っています<sup class="cite"><a href="#ref2">[2]</a></sup>。2014年に国立公園の法律が連邦法典の第16編から新しい第54編へ番号を変えて移されましたが、今も286の参照が古い番号を指しています。参照先がのちの法律で消されたり移されたりして壊れた参照は5,934件ありました。「技術的な修正」をうたう法律44本も、170件の誤りを持ち込んでいたといいます。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：「原文のまま」の注記</p>
+            <p>連邦法典を編集する法律改訂顧問室は、議会が作った法律の文言に明らかな誤りがあっても、勝手には直しません。代わりに「So in original（原文のまま）」という注記を付けて残します<sup class="cite"><a href="#ref4">[4]</a></sup>。法律の文言を直せるのは議会だけだからです。lean-us-law は、この注記も誤りの出どころの1つとして数えています<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+          </aside>
+
+          <p>ただし、証明が保証する範囲には限りがあります。中核のファイルには、こう書かれています<sup class="cite"><a href="#ref6">[6]</a></sup>。「誤りの証明書は、公式の構造から誤りを証明する。しかし、パーサー（文章を読み取るプログラム）が言葉を正しく読んだことは証明しない」。証明は「読み取ったデータの上で、参照先が目次にない」ことを示すもので、読み取りそのものが間違っていれば、証明は正しくても結論は誤りになります。</p>
+          <p>実際にそれが起きています。12月7日の更新記録によると、証明済みの誤りを人が手で確かめたところ、45件が間違いでした<sup class="cite"><a href="#ref3">[3]</a></sup>。いずれも、連邦規則集の段落の位置をパーサーが取り違えたことによるもので、前の段落に続けて印刷された段落や、表の中に並んだ段落を「存在しない」と判定していました。このうち28件は取り下げられ、17件は別の種類の誤りとして数え直されています。これを受けて、連邦規則集の番号の誤りは、読み取った構造ではなく段落の言葉そのものから証明する方式に改められました。</p>
+
+          <h2 id="sec6">読んで見つけた論理の誤り</h2>
+          <p>論理の誤りは「意図どおりに読んだとき、法律が機能するか」を問うものです<sup class="cite"><a href="#ref1">[1]</a></sup>。2つのルールが両立しない、条件がけっして満たされない、定義が自分自身に依存して意味が決まらない、などの6種類に分けられています。Lexifina のブログが代表例として挙げた3件を、筆者が公式の連邦規則集（eCFR）の本文で確かめました（図6）<sup class="cite"><a href="#ref8">[8]</a></sup>。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>規定</th><th>何がおかしいか</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">21 CFR 520.441<br><small>家畜用の抗生物質</small></th><td>同じ製造者番号（069254）について、すぐ前の文では「投与から5日以内は食用に処理しない」、次の文では「24時間以内は食用に処理しない」と書かれている。どちらに従えばよいか決まらない（両立しないルール）</td></tr>
+                <tr><th scope="row">42 CFR 410.79(i)<br><small>メディケアの糖尿病予防</small></th><td>「延長された特例の期間」が、続けて2回定義されている。1回目は2024年から2029年までの6年間、2回目は2024年から2027年までの4年間（食い違う定義）</td></tr>
+                <tr><th scope="row">26 CFR 1.6038-2(a)(3)<br><small>外国法人の情報申告</small></th><td>「1982年12月31日以後に終わり、かつ1963年12月31日より前に終わる課税年度」と書かれている。そんな年度はない。1983年の誤記と見られる（成り立たない条件）</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図6</span>読みで見つかった論理の誤りの例。3件とも、2026年12月3日時点の eCFR の本文に記載を確かめた<sup class="cite"><a href="#ref2">[2]</a></sup><sup class="cite"><a href="#ref8">[8]</a></sup></figcaption>
+          </figure>
+
+          <p>これらは Lean の証明ではなく、文章の「読み」から見つかりました。各条を読んで誤りを報告し、別の2回目の読みが公式の本文と照らして認めたものだけを残す、という手順です<sup class="cite"><a href="#ref1">[1]</a></sup>。定義の食い違いは、同じ言葉のすべての定義を総当たりで比べて候補を出しています。読みの結果は、元の言葉をそのまま引用して Lean のファイルに記録されるので、誰でも公式の本文と見比べられます。</p>
+          <p>では、誰が読んだのでしょうか。連邦法の部分について、README・報告書・ブログは、読んだのが人か AI かを書いていません。各条の読みの生データも、リポジトリには入っていません<sup class="cite"><a href="#ref5">[5]</a></sup>。ただ、同じリポジトリのゲーデルの部分には「機械学習による形式化器（machine-learned formaliser）」が憲法を読んだとあります<sup class="cite"><a href="#ref9">[9]</a></sup>。Lexifina が11月に公開した米国税法の形式化の記事でも、確認は AI エージェントが行い、「弁護士や公認会計士は確認していない」と書いています<sup class="cite"><a href="#ref10">[10]</a></sup>。連邦法の読みにも言語モデルが使われた可能性は高いと筆者は見ていますが、確かめられてはいません。</p>
+          <p>README は限界も書いています<sup class="cite"><a href="#ref1">[1]</a></sup>。読みは1つの条ずつ行われたので、「定義がない」とされた言葉が同じ章の別の場所で定義されている場合や、食い違うように見える定義が実は狭い範囲にしか適用されない場合を見落とすことがあります。12月7日には論理の誤りがすべて読み直され、範囲が重なっていなかった定義の食い違い66件などが取り下げられました<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+
+          <h2 id="sec7">数字は公開後も大きく動いている</h2>
+          <p>リポジトリの報告書（REPORT.md）は更新のたびに書き換えられています。その変更履歴をたどると、誤りの件数は図7のように動いてきました<sup class="cite"><a href="#ref11">[11]</a></sup>。</p>
+
+          <figure class="fig">
+            <svg class="fig-svg" viewBox="0 0 560 290" role="img" aria-labelledby="fig7-t">
+              <title id="fig7-t">誤りの総数は12月5日の最初の版で33,676件、同じ日のうちに58,773件、12月7日に67,422件まで増えたあと65,288件になった。証明された件数は23,085件から26,387件に増え、26,199件になった</title>
+              <line class="s-edge" x1="64" y1="176.6" x2="410" y2="176.6"/>
+              <line class="s-edge" x1="64" y1="117.1" x2="410" y2="117.1"/>
+              <line class="s-edge" x1="64" y1="57.7" x2="410" y2="57.7"/>
+              <text class="t-tiny" x="58" y="240.0" text-anchor="end">0</text>
+              <text class="t-tiny" x="58" y="180.6" text-anchor="end">20,000</text>
+              <text class="t-tiny" x="58" y="121.1" text-anchor="end">40,000</text>
+              <text class="t-tiny" x="58" y="61.7" text-anchor="end">60,000</text>
+              <line class="s-axis" x1="64" y1="236" x2="410" y2="236"/>
+              <line class="s-lead" x1="64.0" y1="236" x2="64.0" y2="241"/>
+              <text class="t-tiny" x="64.0" y="256" text-anchor="middle">12月5日</text>
+              <line class="s-lead" x1="179.3" y1="236" x2="179.3" y2="241"/>
+              <text class="t-tiny" x="179.3" y="256" text-anchor="middle">12月6日</text>
+              <line class="s-lead" x1="294.7" y1="236" x2="294.7" y2="241"/>
+              <text class="t-tiny" x="294.7" y="256" text-anchor="middle">12月7日</text>
+              <line class="s-lead" x1="410.0" y1="236" x2="410.0" y2="241"/>
+              <text class="t-tiny" x="410.0" y="256" text-anchor="middle">12月8日</text>
+              <polyline points="79.5,135.9 92.3,61.4 139.0,60.9 189.8,43.4 252.9,43.9 254.3,43.9 259.9,43.9 268.8,44.0 299.9,35.7 362.3,42.2 399.3,42.0" style="fill: none; stroke: var(--accent-ink); stroke-width: 2; stroke-linejoin: round"/>
+              <g class="s-zero"><circle cx="79.5" cy="135.9" r="3.5"/><circle cx="92.3" cy="61.4" r="3.5"/><circle cx="139.0" cy="60.9" r="3.5"/><circle cx="189.8" cy="43.4" r="3.5"/><circle cx="252.9" cy="43.9" r="3.5"/><circle cx="254.3" cy="43.9" r="3.5"/><circle cx="259.9" cy="43.9" r="3.5"/><circle cx="268.8" cy="44.0" r="3.5"/><circle cx="299.9" cy="35.7" r="3.5"/><circle cx="362.3" cy="42.2" r="3.5"/><circle cx="399.3" cy="42.0" r="3.5"/></g>
+              <polyline points="79.5,167.4 92.3,167.4 139.0,165.9 189.8,157.6 252.9,158.1 254.3,158.1 259.9,158.1 268.8,158.2 299.9,158.2 362.3,158.2 399.3,158.2" style="fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 5 4; stroke-linejoin: round"/>
+              <g class="s-zero"><circle cx="79.5" cy="167.4" r="3.5"/><circle cx="92.3" cy="167.4" r="3.5"/><circle cx="139.0" cy="165.9" r="3.5"/><circle cx="189.8" cy="157.6" r="3.5"/><circle cx="252.9" cy="158.1" r="3.5"/><circle cx="254.3" cy="158.1" r="3.5"/><circle cx="259.9" cy="158.1" r="3.5"/><circle cx="268.8" cy="158.2" r="3.5"/><circle cx="299.9" cy="158.2" r="3.5"/><circle cx="362.3" cy="158.2" r="3.5"/><circle cx="399.3" cy="158.2" r="3.5"/></g>
+              <text class="t-tiny" x="87.5" y="139.9">33,676件</text>
+              <text class="t-tiny" x="299.9" y="25.7" text-anchor="middle">67,422件</text>
+              <text class="t-main" x="407.3" y="46.0">総数 65,288</text>
+              <text class="t-main" x="407.3" y="162.2">証明済み 26,199</text>
+              <text class="t-tiny" x="410" y="280" text-anchor="end">REPORT.md の版が作られた日時（協定世界時）</text>
+            </svg>
+            <figcaption><span class="fig-no">図7</span>報告書に載った誤りの総数と、証明された件数の推移。REPORT.md の11回の版から筆者が拾った<sup class="cite"><a href="#ref11">[11]</a></sup></figcaption>
+          </figure>
+
+          <p>12月5日の最初の版では、誤りは33,676件でした。同じ日のうちに58,773件に増え、12月7日には読み直しで2,885件が加わって67,422件になりました<sup class="cite"><a href="#ref3">[3]</a></sup><sup class="cite"><a href="#ref11">[11]</a></sup>。その半日後には、同じ誤りを2回数えていた1,876件などが取り除かれて65,231件に減り、現在の65,288件になっています。証明された件数も、26,387件から26,186件へ減ったあと、26,199件に戻りました。</p>
+          <p>減った分の多くは、読み取りの誤りや重複が見つかって直されたものです。更新記録には、大統領令の失効の読み違えで190件の証明済みの誤りが取り消されたことや、分数の分子を脚注の記号と取り違えていたことなども、具体的に書かれています<sup class="cite"><a href="#ref3">[3]</a></sup>。直したことを隠さずに書いている点は誠実ですが、65,288件という数字が「確定した成果」ではなく、作業の途中経過であることも示しています。</p>
+
+          <h2 id="sec8">法案を成立前に検査する試み</h2>
+          <p>Lexifina は、同じ検査を成立前の法案に使う例も見せています<sup class="cite"><a href="#ref2">[2]</a></sup>。プログラムを動かす前に誤りを探す道具になぞらえて、「lint（リント）」と呼んでいます。題材は、社会保障の障害給付の5か月の待機期間を2030年までになくす H.R. 930（Stop the Wait Act of 2025）です。</p>
+          <p>法案の改正の指示を人が Lean で書き、改正後の条文に当てはめて検査したところ、9件の指摘が出て、7つの誤りにまとまりました。改正で消える小項目を、残る文がまだ参照している。すでにある小項目 (o) と同じ記号の (o) を追加しようとしている。「Section 226 the Social Security Act」と「of」が抜けている、などです。7つを直した版では、指摘は0件になりました。</p>
+          <p>ただし、7つのうち1つ（2029年の申請に、1か月の待機と待機なしの両方が当てはまる）は読みで見つけたもので、ブログも「証明されていない」と断っています<sup class="cite"><a href="#ref2">[2]</a></sup>。また、改正の指示を Lean に書き直す作業は人の手で行われています。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：ゲーデルの「抜け穴」</p>
+            <p>リポジトリには、もう1つの試みがあります<sup class="cite"><a href="#ref9">[9]</a></sup>。数学者ゲーデルは1947年、米国の市民権を得る審問の前に「合衆国憲法には、合法的に独裁へ移る道がある」と友人に話し、その中身を書き残しませんでした。lean-us-law は、1947年12月5日時点の憲法を Lean で書き、憲法の改正手続きを定める第5条を使って第5条自身を改正すれば、2回の改正で大統領に全権を移せることを定理にしています。ただし、これは「法の文言の上では可能」という主張です。同じ資料は、AI に当時の政治状況を判定させた結果として、実際に起きる見込みはごく小さいとしています。</p>
+          </aside>
+
+          <h2 id="sec9">法律を機械で扱うこれまでの取り組み</h2>
+          <p>法律を機械で扱える形にする試みは、lean-us-law が初めてではありません（図8）。</p>
+
+          <figure class="fig">
+            <ul class="timeline">
+              <li><b>2013年</b>税と社会給付のルールをコードで書くオープンソースの道具 OpenFisca の開発が始まった<sup class="cite"><a href="#ref12">[12]</a></sup></li>
+              <li><b>2017年</b>イリノイ大学の Sarah Lawsky が、米国の税法の条文を「デフォルト論理」という論理で書き表す論文を発表した<sup class="cite"><a href="#ref13">[13]</a></sup></li>
+              <li><b>2020年</b>OECD の公共部門のイノベーション部門が報告書「Cracking the Code」で、法律を人と機械の両方が読める形で作る「Rules as Code」を紹介した<sup class="cite"><a href="#ref14">[14]</a></sup></li>
+              <li><b>2021年</b>フランスの研究機関 Inria などが、法令の条文をそのままコードに訳すための言語 Catala を発表した<sup class="cite"><a href="#ref15">[15]</a></sup>。法規範を XML で表す標準 LegalRuleML も、標準化団体 OASIS の標準になった<sup class="cite"><a href="#ref16">[16]</a></sup></li>
+              <li><b>2025年12月</b>米国の内国歳入法典を Lean 4 で書く個人のプロジェクト us-tax-code-lean が公開された<sup class="cite"><a href="#ref17">[17]</a></sup></li>
+              <li><b>2026年11月</b>Lexifina が米国の税法と判例を Lean で書いた結果を公開した<sup class="cite"><a href="#ref10">[10]</a></sup></li>
+              <li><b>2026年12月5日</b>lean-us-law が公開された<sup class="cite"><a href="#ref1">[1]</a></sup></li>
+            </ul>
+            <figcaption><span class="fig-no">図8</span>法律を機械で扱える形にする主な取り組み</figcaption>
+          </figure>
+
+          <p>これまでの多くは、税額や給付額のように「条文に従って計算する」部分を、分野を絞ってコードにするものでした。lean-us-law は向きが違います。条文の中身を計算できる形にするより先に、連邦法全体の構造と参照を Lean の値にし、壊れたところを網羅的に探しています。</p>
+
+          <h2 id="sec10">公開後の反応</h2>
+          <p>Hacker News では、Lexifina のブログの投稿に38点が付き、7件のコメントが付きました（12月8日時点）<sup class="cite"><a href="#ref18">[18]</a></sup>。「Lean で法律の端のケースを大規模に探す、とても面白い使い方だ」という好意的な声がある一方、文章が AI で書かれたように読めることや、詳細が少ないことへの不満が目立ちました。「法律をどうやって Lean に訳したのか。手で、のはずはない。AI を使ったのなら、その訳が正しいことをどう確かめたのか」という問いも出ています。</p>
+          <p>具体的な検討は、法の計算的な研究を続けてきた Michael Bommarito がブログに書いています<sup class="cite"><a href="#ref19">[19]</a></sup>。彼の見立ては「検査済みの条文構造と参照の索引に、LLM を使って起草の誤りを探す工程を組み合わせたもの。どちらも有用だが、連邦法を実行できるルールにしたわけではない」というものです。義務や例外の中身は文字列として持たれているだけなので、金額の上限を書き換えても、場所と参照さえそのままなら Lean は何も言わずに通る、とも指摘しています。結びは「ビルドが通ったことが証明するのは、コードが自分自身と食い違っていないことだけだ」でした。</p>
+          <p>一方で Bommarito は、指摘のいくつかは官報と照らしても成り立つと認めています。図6の「1982年以後かつ1963年より前」は、1985年7月24日の官報に載った規則の原文の時点からある「1983」の誤植だといいます。eCFR は公式の官報そのものではないので、原文まで遡って確かめることが大事だとも書いています。Lean のコミュニティの目立った反応や、日本語の報道は、筆者が調べた範囲では見つかりませんでした。</p>
+
+          <h2 id="sec11">日本ではどうか</h2>
+          <p>6万5千件と聞くと、米国は判例を重んじる国なので法律が整っていないのでは、と考えたくなります。しかし lean-us-law の対象の大半は、議会が作った法律と行政機関が作った規則です。判例は連邦最高裁の判示6,557件だけでした（図1）<sup class="cite"><a href="#ref1">[1]</a></sup>。見つかった誤りも、参照・番号・句読点・古い記述といった「書かれた法律の手入れ」の問題で、英米法か大陸法かとはほとんど関係がありません。</p>
+          <p>件数が大きくなったいちばんの理由は、対象が大きいことだと筆者は考えています。65,288件は、約323万の規定の2%ほどです。成立した文の誤りを直さずに注記して残す米国の慣行<sup class="cite"><a href="#ref4">[4]</a></sup>や、1つの移動から286件の古い参照が残るような数え方も、件数を押し上げています<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+          <p>日本の法令にも誤りは出ます。2021年の通常国会では、政府が提出した法案に合計181件の誤りが見つかりました。改正の条文そのもの（改め文）の誤りが14件、新旧対照表などの参考資料の誤りが167件です<sup class="cite"><a href="#ref20">[20]</a></sup>。</p>
+          <p>日本の法改正の多くは、「第○条中『A』を『B』に改める」という差分の形で書かれます。条を1つ挿入すると後ろの番号がずれるので、それを参照するほかの条文も直す必要があります（ハネ改正）。この直し忘れは実際に起きています。2018年の公職選挙法の改正では、項の繰り下げに合わせて罰則の中の「第六項」を直さなかったため、電子メールの表示義務に違反しても罰則が当たらない状態になりました<sup class="cite"><a href="#ref21">[21]</a></sup>。条文が直されたのは3年後の2021年です<sup class="cite"><a href="#ref22">[22]</a></sup>。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>取り組み</th><th>中身</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">lawean<br><small>個人の OSS（2026年9月〜）</small></th><td>e-Gov の法令 XML を読み、改め文を差分として当てて検査する。改正後の条文が e-Gov の版と一致するかを Lean で、ルールの矛盾を自動証明の道具 Z3 で調べる。実際の改正24件が検査を通り、上の公職選挙法の直し忘れも実物の改め文で再現した<sup class="cite"><a href="#ref22">[22]</a></sup></td></tr>
+                <tr><th scope="row">freee の税法の形式化<br><small>企業（2026年11月）</small></th><td>所得税・法人税・地方税・消費税などの条文を Lean で書き、自社製品の税の計算とすべての入力で一致するかを確かめる。目的は製品の検証で、法令の誤り探しではない<sup class="cite"><a href="#ref23">[23]</a></sup></td></tr>
+                <tr><th scope="row">法制事務のデジタル化<br><small>デジタル庁</small></th><td>法案作成の支援システムや法令データを整えている。2025年度には、条文からアナログ規制を見つける点検ツールなど、生成 AI を使う4つのツールを検証した。形式的な証明ではなく作業の支援<sup class="cite"><a href="#ref24">[24]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図9</span>日本で法令を機械で検査する主な取り組み</figcaption>
+          </figure>
+
+          <p>日本の法令全体を Lean で書き、lean-us-law のように誤りを洗い出した例は、筆者が調べた範囲では見つかりませんでした。e-Gov では法令が XML で公開されているので、材料はそろっています。lawean は改正の当て方を、lean-us-law は参照の構造を確かめています。両方を合わせたような日本法版が出てくれば、日本の法令でどれだけの誤りが見つかるかがわかるはずです。</p>
+          <h2 id="sec12">筆者の見立て</h2>
+          <p>lean-us-law の新しさは、規模と分け方にあると筆者は考えます。1つは、300万を超える規定と120万を超える参照を、すべて Lean の値にして kernel に検査させたことです。もう1つは、機械で証明できること（参照の実在や番号の重複）と、読まなければわからないこと（ルールが両立するか）を、件数の段階から分けて記録していることです。</p>
+          <p>LLM の信頼性を考える材料としても、この分け方は参考になります。言葉の意味を読む作業は間違いを含みうるので、その結果を「読み」として印を付け、元の言葉を引用して残す。そのうえで、計算で確かめられる部分だけを小さな kernel に任せる。信頼できる部分と、そうでない部分の境目がはっきりしています。</p>
+          <p>一方で、見出しの数字の受け取り方には注意が要ります。「6万5千件のバグ、うち2万6千件は形式的に証明」と聞くと、論理の矛盾が2万件以上も証明されたように聞こえますが、証明されたのは主に参照と番号の誤りです。論理の誤りは読みによるもので、件数も読み直しのたびに大きく変わっています。証明済みの誤りも、読み取りが正しいという前提の上に立っており、その前提が崩れた例がすでに45件ありました。</p>
+          <p>この先の見どころは3つあります。法律家が個々の指摘をどう評価するか。議会や行政機関が、指摘された誤りを実際に直すか。そして、法案の段階で誤りを見つける使い方が、立法の現場に入っていくかです。</p>
+
+          <section class="sources">
+            <h2>出典</h2>
+            <p class="post-note">確認日は特に書いたもの以外は2026年12月8日。引用の日本語は筆者の訳です。本文の [番号] は下の一覧の番号に対応し、各項目の「本文：」に、その出典を使った主張を書いています。</p>
+            <ol class="ref-list">
+              <li id="ref1">Lexifina <a href="https://github.com/lexifina/lean-us-law" rel="noopener" target="_blank">lexifina/lean-us-law</a> の <a href="https://github.com/lexifina/lean-us-law/blob/main/README.md" rel="noopener" target="_blank">README</a>（2026年12月8日に取得）<span class="ref-use">本文：公開の日、対象の規定の数と版、効力のない規定の扱い、4つの層、5つの家族、3つの見つけ方と件数、kernel 以外は自動で生成されること、組み立てに要るメモリ、限界の説明、ライセンス</span></li>
+              <li id="ref2">Alan Yahya「<a href="https://lexifina.com/blog/logical-errors-in-us-law" rel="noopener" target="_blank">Formally detecting logical errors in US law</a>」Lexifina のブログ（2026年12月5日）<span class="ref-use">本文：公開の告知、誤りの出どころ（第16編から第54編への移動、のちの法律で壊れた参照、技術的修正の法律）、代表例、法案 H.R. 930 の検査</span></li>
+              <li id="ref3">lean-us-law の <a href="https://github.com/lexifina/lean-us-law/blob/main/REPORT.md" rel="noopener" target="_blank">REPORT.md</a>（2026年12月7日21時 UTC の版）<span class="ref-use">本文：65,288件と26,199件、参照1,215,935件、家族と種類ごとの件数と証明の数、decide で閉じていること、12月6〜7日の変更の記録（45件の誤った証明、大統領令の読み違え、分数、論理の誤りの読み直し、重複の取り下げ）</span></li>
+              <li id="ref4">Office of the Law Revision Counsel「<a href="https://uscode.house.gov/about_code.xhtml" rel="noopener" target="_blank">About the United States Code</a>」と「<a href="https://uscode.house.gov/detailed_guide.xhtml" rel="noopener" target="_blank">Detailed Guide to the Code Content and Features</a>」（2026年12月8日に確認）<span class="ref-use">本文：連邦法典の編集者と編の構成、「So in original」の注記</span></li>
+              <li id="ref5">lean-us-law の <a href="https://github.com/lexifina/lean-us-law/blob/main/REPRODUCE.md" rel="noopener" target="_blank">REPRODUCE.md</a>（2026年12月8日に取得）<span class="ref-use">本文：取り込んだ公式のデータの出どころ、各条の読みがリポジトリに含まれていないこと</span></li>
+              <li id="ref6">lean-us-law の <a href="https://github.com/lexifina/lean-us-law/tree/main/UsLaw/Kernel" rel="noopener" target="_blank">UsLaw/Kernel</a>（Basic.lean・Index.lean・Fault.lean。2026年12月8日に取得）<span class="ref-use">本文：条と状態の定義、目次の検査と「存在しない」の証明の組み立て、証明が保証することとしないことの説明</span></li>
+              <li id="ref7">lean-us-law の <a href="https://github.com/lexifina/lean-us-law/tree/main/results" rel="noopener" target="_blank">results</a>（logical.csv・proved.csv・SCHEMA.md。2026年12月8日に取得）<span class="ref-use">本文：論理の誤りの見つけ方の内訳、代表例の記録</span></li>
+              <li id="ref8">eCFR（連邦規則集の公式の電子版）の <a href="https://www.ecfr.gov/current/title-21/section-520.441" rel="noopener" target="_blank">21 CFR 520.441</a>、<a href="https://www.ecfr.gov/current/title-42/section-410.79" rel="noopener" target="_blank">42 CFR 410.79</a>、<a href="https://www.ecfr.gov/current/title-26/section-1.6038-2" rel="noopener" target="_blank">26 CFR 1.6038-2</a>（2026年12月3日時点の版を API で取得して筆者が確認）<span class="ref-use">本文：図6の3件の条文</span></li>
+              <li id="ref9">lean-us-law の <a href="https://github.com/lexifina/lean-us-law/blob/main/Godel/README.md" rel="noopener" target="_blank">Godel/README.md</a>（2026年12月8日に取得）<span class="ref-use">本文：ゲーデルの抜け穴の形式化、定理の内容、AI による判定</span></li>
+              <li id="ref10">Lexifina のブログ「<a href="https://lexifina.com/blog/formalizing-the-us-tax-code" rel="noopener" target="_blank">Formalizing the US tax code</a>」（2026年11月10日）と「<a href="https://lexifina.com/blog/formalizing-all-us-case-law-in-lean" rel="noopener" target="_blank">Formalizing all US case law in Lean</a>」（2026年11月13日）<span class="ref-use">本文：AI エージェントによる確認と、弁護士や公認会計士が確認していないこと、税法と判例の形式化</span></li>
+              <li id="ref11">lean-us-law の <a href="https://github.com/lexifina/lean-us-law/commits/main/REPORT.md" rel="noopener" target="_blank">REPORT.md の変更履歴</a>（11版。2026年12月8日に取得して筆者が数字を拾った）<span class="ref-use">本文：誤りの総数と証明された件数の推移</span></li>
+              <li id="ref12">OpenFisca の<a href="https://openfisca.org/en/" rel="noopener" target="_blank">公式サイト</a>と <a href="https://github.com/openfisca/openfisca-core" rel="noopener" target="_blank">openfisca-core</a>（2013年に作成されたリポジトリ）<span class="ref-use">本文：OpenFisca の中身と始まった年</span></li>
+              <li id="ref13">Sarah B. Lawsky「<a href="https://scholarship.law.ufl.edu/ftr/vol21/iss1/2/" rel="noopener" target="_blank">A Logic for Statutes</a>」Florida Tax Review 21巻（2017年）<span class="ref-use">本文：米国の税法をデフォルト論理で書き表す研究</span></li>
+              <li id="ref14">J. Mohun・A. Roberts「<a href="https://oecd-opsi.org/publications/cracking-the-code/" rel="noopener" target="_blank">Cracking the Code: Rulemaking for humans and machines</a>」OECD Working Papers on Public Governance No. 42（2020年）<span class="ref-use">本文：Rules as Code の紹介</span></li>
+              <li id="ref15">D. Merigoux・N. Chataing・J. Protzenko「<a href="https://arxiv.org/abs/2103.03198" rel="noopener" target="_blank">Catala: A Programming Language for the Law</a>」ICFP 2021（arXiv:2103.03198）<span class="ref-use">本文：Catala の発表</span></li>
+              <li id="ref16">OASIS「<a href="https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/legalruleml-core-spec-v1.0.html" rel="noopener" target="_blank">LegalRuleML Core Specification Version 1.0</a>」（2021年8月30日）<span class="ref-use">本文：LegalRuleML の標準化</span></li>
+              <li id="ref17"><a href="https://github.com/kavanaghpatrick/us-tax-code-lean" rel="noopener" target="_blank">kavanaghpatrick/us-tax-code-lean</a>（2025年12月11日に作成されたリポジトリ）<span class="ref-use">本文：内国歳入法典を Lean 4 で書く個人のプロジェクト</span></li>
+              <li id="ref18">Hacker News「<a href="https://news.ycombinator.com/item?id=50802410" rel="noopener" target="_blank">Formally detecting logical errors in US law</a>」（2026年12月7日 23:54 UTC の投稿。2026年12月8日に確認）<span class="ref-use">本文：点数とコメント数、好意的な声、AI で書かれた文章への不満、訳の正しさを問うコメント</span></li>
+              <li id="ref19">Michael J. Bommarito II「<a href="https://michaelbommarito.com/blog/compiling-the-law/" rel="noopener" target="_blank">what it would mean to compile the law</a>」（2026年12月7日）<span class="ref-use">本文：lean-us-law の評価、中身が文字列であることの指摘、結びの言葉、1985年の原文からある誤植</span></li>
+              <li id="ref20">内閣官房 法案誤り等再発防止プロジェクトチーム「<a href="https://www.cas.go.jp/jp/seisaku/houan_ayamaribousi_pt/pdf/torimatome_gaiyo210629.pdf" rel="noopener" target="_blank">取りまとめ 概要</a>」（2021年6月29日）<span class="ref-use">本文：第204回通常国会の閣法の誤り181件と内訳</span></li>
+              <li id="ref21">衆議院「<a href="https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/a204120.htm" rel="noopener" target="_blank">法改正時のミスにより既存の条項と罰則が対応しない状態等が生じていることに関する質問主意書</a>」（2021年4月28日提出）と<a href="https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b204120.htm" rel="noopener" target="_blank">答弁書</a><span class="ref-use">本文：2018年の公職選挙法の改正で罰則の「第六項」が直されなかったこと</span></li>
+              <li id="ref22"><a href="https://github.com/bokuweb/lawean" rel="noopener" target="_blank">bokuweb/lawean</a>（2026年9月20日に作成されたリポジトリ）の README と docs/12-cases.md<span class="ref-use">本文：改め文の検査、Lean と Z3 の使い方、実際の改正24件、公職選挙法の直し忘れの再現と2021年の訂正</span></li>
+              <li id="ref23">freee Developers Hub「<a href="https://developers.freee.co.jp/entry/lean-formal-verification-tax-law-qa" rel="noopener" target="_blank">Lean で税法を定理証明し、本番の税計算を全入力で QA する</a>」（2026年11月4日）<span class="ref-use">本文：税法の条文を Lean で書き製品の計算と全入力で突き合わせること</span></li>
+              <li id="ref24">デジタル庁「<a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/7f49ac76-91f1-44ba-91bd-2114973fcc61/c5908a63/20260528_policies_legal-practice_outline_01.pdf" rel="noopener" target="_blank">令和7年度「法制事務における生成AIの活用等に関する技術検証」報告</a>」（2026年5月）<span class="ref-use">本文：法制事務のデジタル化と生成 AI を使う4つのツール</span></li>
+            </ol>
+            <p class="post-note">この記事の下調べと下書きには、Anthropic の Claude を使いました。図1・図4・図5の数字はリポジトリの報告書から、図7の数字は報告書の変更履歴から筆者が拾ったものです。図2は筆者の整理、「筆者の見立て」は筆者の意見です。</p>
+          </section>
+        </div>
+
+        <footer class="post-foot">
+          <a href="../">← ブログの記事一覧へ</a>
+        </footer>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>

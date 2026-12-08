@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>フィジカル AI はどのように産業化されるか | XLM開発会議 城北支部</title>
+  <meta name="description" content="人型ロボットなどのフィジカル AI は、2026年に資金と最初の量産ラインが先に立ち上がりました。新しい産業が育つ8つの経路の型に当てはめ、いま拡大の速さを決めている遅い経路（部品、稼働と回収、安全規格、人材）と、日本の立ち位置を整理します。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="フィジカル AI はどのように産業化されるか | XLM開発会議 城北支部">
+  <meta property="og:description" content="人型ロボットなどのフィジカル AI は、2026年に資金と最初の量産ラインが先に立ち上がりました。新しい産業が育つ8つの経路の型に当てはめ、いま拡大の速さを決めている遅い経路（部品、稼働と回収、安全規格、人材）と、日本の立ち位置を整理します。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/blog/20261129-physical-ai/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/blog-20261129-physical-ai.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="フィジカル AI はどのように産業化されるか">
+  <meta property="article:published_time" content="2026-11-29">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/blog/20261129-physical-ai/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../../contents/">コンテンツ</a>
+        <a href="../" aria-current="page">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article>
+      <header class="section page-head post-head">
+        <div class="wrap">
+          <div class="post-head-in">
+            <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">ブログ</a></p>
+            <p class="content-meta"><time datetime="2026-11-29">2026.11.29</time><span class="content-tag">考察</span></p>
+            <h1>フィジカル AI はどのように産業化されるか</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-paper">
+      <div class="wrap">
+        <div class="post-body">
+          <p>前の記事「<a href="../20261129-industry-stages/">新しい産業はどんな段階を踏んで育つのか</a>」では、新しい産業が「萌芽→形成→離陸→普及→成熟」の5つの段階を進み、その途中で8つの経路がそれぞれ関門を越えることを整理しました。いちばん遅い経路が、産業全体の速さを決めます。</p>
+          <p>この記事では、その型をフィジカル AI に当てはめます。フィジカル AI は、人型ロボットのように体を持ち、現実の世界で動く AI のことです。2026年は投資と量産のニュースが相次ぎました。では、産業としてはいまどこにいて、何が拡大の速さを決めているのでしょうか。</p>
+
+          <div class="keypoints">
+            <p class="keypoints-title">この記事のポイント</p>
+            <ul>
+              <li>2026年は<strong>資金と最初の量産ラインが先に立ち上がった</strong>年だった。人型ロボットの出荷は急増したが、実務で稼いでいる機体はまだ一部にとどまる。</li>
+              <li>拡大の速さを決めているのは資金ではない。<strong>関節の部品と磁石、連続稼働と投資回収、人と同じ空間で働くための安全規格、現場の人材</strong>という遅い経路である。</li>
+              <li>日本は減速機やセンサーなどの部品と、現場への組み込みに強みがある。供給網が二つに割れつつあるなかで、<strong>「部品の国」から「実装の国」へ移れるか</strong>が問われる。</li>
+            </ul>
+          </div>
+
+          <p class="post-note">この記事は2026年11月29日時点の情報です。出荷台数や市場の予測は調査会社ごとに定義と数値が違い、企業の生産計画は会社の説明です。投資の判断を目的としたものではありません。</p>
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">目次</p>
+            <ol>
+              <li><a href="#sec1">台数は急増したが働いている機体はまだ一部</a></li>
+              <li><a href="#sec2">8つの経路はどこまで来たか</a></li>
+              <li><a href="#sec3">経路ごとの現在地</a>
+                <ol>
+                  <li><a href="#sec3-1">技術・製品：形がまだ1つに定まらない</a></li>
+                  <li><a href="#sec3-2">販売市場と需要：「退屈な仕事」を1シフト止まらずにこなせるか</a></li>
+                  <li><a href="#sec3-3">資金：研究向けのお金は余り工場と導入の長期資金が足りない</a></li>
+                  <li><a href="#sec3-4">生産設備：年1万台級のラインは動いた次の壁は設計の固定</a></li>
+                  <li><a href="#sec3-5">部品の供給網：最大の律速は関節</a></li>
+                  <li><a href="#sec3-6">人材：足りないのは教える人と直す人とつなぐ人</a></li>
+                  <li><a href="#sec3-7">データ：現場で動かすほど賢くなる循環を誰が先に回すか</a></li>
+                  <li><a href="#sec3-8">制度と規格：人と同じ空間で働くためのルールはまだ途中</a></li>
+                </ol>
+              </li>
+              <li><a href="#sec4">各国の進め方は分かれている</a></li>
+              <li><a href="#sec5">日本は「部品の国」から「実装の国」へ移れるか</a></li>
+              <li><a href="#sec6">これからの分岐点</a></li>
+              <li><a href="#sec7">いちばん遅い経路が速さを決める</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="sec1">台数は急増したが働いている機体はまだ一部</h2>
+          <p>人型ロボットの出荷は、ここ2年で急に増えました。調査会社によって数字に幅がありますが、2025年は1.3万〜1.8万台、2026年は上期だけで約1.9万台です<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup>。上期の首位は中国の AgiBot（約8,400台）、2位は Unitree（約5,900台）で、出荷の9割超を中国のメーカーが占めました<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">人型ロボットの世界出荷台数</p>
+              <p class="hbars-meta">2025年は Omdia、2026年は Smart Analytics Global（SAG）。2026年通期は SAG の予測</p>
+              <div class="hbar"><span class="hbar-label">2025年</span><span class="hbar-track"><span class="hbar-fill" style="--v: 22.2"></span></span><span class="hbar-val">13,318台</span></div>
+              <div class="hbar"><span class="hbar-label">2026年上期</span><span class="hbar-track"><span class="hbar-fill" style="--v: 31.8"></span></span><span class="hbar-val">約1.9万台</span></div>
+              <div class="hbar"><span class="hbar-label">2026年通期（予測）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 100"></span></span><span class="hbar-val">約6万台</span></div>
+            </div>
+            <figcaption><span class="fig-no">図1</span>人型ロボットの世界出荷台数。IDC は2025年を約1.8万台と推計しており、調査会社で差がある</figcaption>
+          </figure>
+
+          <p>ただし、売れた台数と働いている台数は別物です。北京にある人型ロボットの訓練拠点の責任者は、2026年上期に中国で出荷された機体のうち、工場のラインで実務をこなせるのは5%未満だと述べています<sup class="cite"><a href="#ref3">[3]</a></sup>。研究・教育・展示向けがまだ多いためです。McKinsey は、人型ロボットへの参入を表明した約50社のうち、大規模な実証や商用の手前まで進んだのは10社に満たないと見ています<sup class="cite"><a href="#ref4">[4]</a></sup>。</p>
+          <p>実際に現場で動いている例もあります。Agility Robotics の Digit は物流の現場で10万個を超えるコンテナを運び、Figure の機体は BMW の米国工場で10時間のシフトを回しました<sup class="cite"><a href="#ref5">[5]</a></sup>。それでも全体として見れば、2026〜2028年は「実証から本番の運用へ移れるか」がふるいにかけられる期間です。調査会社の Gartner は、2028年までに人型ロボットの実証を越えて先へ進める企業は100社に満たず、製造やサプライチェーンで本番の運用に入るのは20社に満たないと予測しています<sup class="cite"><a href="#ref6">[6]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">用語：出荷・受注・稼働</p>
+            <p>出荷は工場から出た台数、受注は注文を受けた台数、稼働は現場で実際に仕事をしている台数です。ニュースでは受注や出荷が大きく報じられますが、産業として育っているかを見るには、稼働時間や人の手を借りずに作業を終えた割合のような、運用の指標を見る必要があります。</p>
+          </aside>
+
+          <h2 id="sec2">8つの経路はどこまで来たか</h2>
+          <p>前の記事の8つの経路ごとに、フィジカル AI（特に人型ロボット）がどの段階の需要に応えられる状態にあるかを、筆者の評価で並べたのが図2です。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">経路ごとの到達度（筆者の評価）</p>
+              <ul class="hbars-legend"><li>先に進んでいる経路</li><li style="--sw: var(--hot-ink)">律速になっている経路</li></ul>
+              <div class="hbar"><span class="hbar-label">資金</span><span class="hbar-track"><span class="hbar-fill" style="--v: 72"></span></span><span class="hbar-val">離陸期</span></div>
+              <div class="hbar"><span class="hbar-label">生産設備</span><span class="hbar-track"><span class="hbar-fill" style="--v: 52"></span></span><span class="hbar-val">離陸期の入口</span></div>
+              <div class="hbar"><span class="hbar-label">データ・知識</span><span class="hbar-track"><span class="hbar-fill" style="--v: 42"></span></span><span class="hbar-val">形成期</span></div>
+              <div class="hbar"><span class="hbar-label">技術・製品</span><span class="hbar-track"><span class="hbar-fill" style="--v: 40"></span></span><span class="hbar-val">形成期</span></div>
+              <div class="hbar"><span class="hbar-label">部品の供給網</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 34"></span></span><span class="hbar-val">形成期</span></div>
+              <div class="hbar"><span class="hbar-label">人材</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 31"></span></span><span class="hbar-val">形成期</span></div>
+              <div class="hbar"><span class="hbar-label">販売市場・需要（稼働と回収）</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 28"></span></span><span class="hbar-val">形成期</span></div>
+              <div class="hbar"><span class="hbar-label">制度・標準・安全</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 24"></span></span><span class="hbar-val">形成期</span></div>
+            </div>
+            <figcaption><span class="fig-no">図2</span>フィジカル AI の8つの経路の到達度（2026年11月時点、筆者の評価）。棒の長さは、実証から本格普及までのどこまで来ているかの目安。根拠の数字は以下の各節にある</figcaption>
+          </figure>
+
+          <p>資金がいちばん先に進み、生産設備が続いています。一方で、部品・人材・需要（稼働と投資の回収）・制度の4つの経路は、まだ形成期の途中です。前の記事の型でいえば、産業全体はこの4つの速さでしか進みません。以下、経路ごとに見ていきます。</p>
+
+          <h2 id="sec3">経路ごとの現在地</h2>
+
+          <h3 id="sec3-1">技術・製品：形がまだ1つに定まらない</h3>
+          <p>二足歩行の人型、車輪で走る上半身型、腕だけの型など、形はまだ分かれたままです。人型を掲げていた企業の一部が車輪型や据え置き型に転じる動きもあり、二足歩行は必要な現場に限ればよいという考え方も出てきました。前の記事でいうドミナントデザインはまだ決まっていません。Tesla や Figure は量産に向けた設計に移り始めましたが、設計の一部はまだ変わり続けています。</p>
+
+          <h3 id="sec3-2">販売市場と需要：「退屈な仕事」を1シフト止まらずにこなせるか</h3>
+          <p>顧客が買うのは人型の見た目ではなく、処理量・稼働時間・安全・保守のしやすさ、そして納得できる投資の回収です。McKinsey は商用化に向けて4つの関門を同時に越える必要があるとし、1つでも欠けると実証から抜け出せないと述べています<sup class="cite"><a href="#ref4">[4]</a></sup>。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>関門</th><th>現状</th><th>必要な水準</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">稼働時間</th><td data-label="現状">1回の充電で2〜4時間</td><td data-label="必要な水準">8〜12時間のシフトを、ほとんど止まらずにこなす</td></tr>
+                <tr><th scope="row">コスト</th><td data-label="現状">試作機は1台15万〜50万ドル</td><td data-label="必要な水準">主要な産業向けに2万〜5万ドル（約10分の1）</td></tr>
+                <tr><th scope="row">安全</th><td data-label="現状">既存の規格はアーム型や協働ロボット向け</td><td data-label="必要な水準">柵なしで人と同じ空間で働ける</td></tr>
+                <tr><th scope="row">器用さ</th><td data-label="現状">整った環境での反復作業が中心</td><td data-label="必要な水準">想定外の物や配置にも対応できる</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図3</span>商用化に向けた4つの関門（McKinsey の整理をもとに作成）</figcaption>
+          </figure>
+
+          <p>稼働時間がどれほど効くかを、仮定の数字で計算してみます。機体5万ドルを5年で償却し（年1万ドル）、保守・ソフト・電力に年5,000ドルかかるとします。作業の速さは人の半分と仮定し、人の作業1時間あたりに換算した費用を比べます。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">人の作業1時間あたりに換算した機体の費用（仮定の計算）</p>
+              <p class="hbars-meta">年間費用1.5万ドル、作業の速さは人の半分と仮定</p>
+              <div class="hbar"><span class="hbar-label">1日16時間・年300日（交換式の電池で2交代）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 15"></span></span><span class="hbar-val">約6ドル</span></div>
+              <div class="hbar"><span class="hbar-label">1日3時間・年250日（電池の制約で単発の運用）</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 100"></span></span><span class="hbar-val">約40ドル</span></div>
+            </div>
+            <figcaption><span class="fig-no">図4</span>稼働時間による費用の違い（筆者の仮定にもとづく計算）。同じ機体でも、短い時間しか動かせなければ人件費より高くつく</figcaption>
+          </figure>
+
+          <p>価格を下げるのと同じくらい、止まらずに動き続けることが回収の鍵になります。最初の用途は、コンテナの移動や部材の搬送のような決まった経路の反復作業から始め、当面は人と分けた区画で運用するのが現実的です。顧客が初期費用なしで試せる月額課金（RaaS）や稼働保証つきの契約も、需要の経路を開く手段です。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">用語：RaaS</p>
+            <p>Robot as a Service の略で、ロボットを買い取らずに月額などで利用する契約です。顧客は初期投資を抑えて試せて、提供する側は稼働のデータを得られます。前の記事で見た、ミシンの割賦販売や自動車ローンと同じく、買い手向けの金融の一種です。</p>
+          </aside>
+
+          <h3 id="sec3-3">資金：研究向けのお金は余り工場と導入の長期資金が足りない</h3>
+          <p>資金はいちばん先に進んでいる経路です。ロボットや自動運転を含むフィジカル AI の企業へのベンチャー投資は、2026年上期に474億ドルに達しました。ただしその約3分の1は、Waymo の1件（160億ドル）です<sup class="cite"><a href="#ref7">[7]</a></sup>。人型ロボットの新興企業に限ると、2026年は11月下旬の時点で119億ドルに達し、2025年通年の2倍を超えました。その約6割を中国企業が集め、米国の企業は12%でした<sup class="cite"><a href="#ref8">[8]</a></sup>。出口も開き始め、Unitree は2026年8月に上海の科創板に上場して約61億元を調達しました<sup class="cite"><a href="#ref9">[9]</a></sup>。</p>
+          <p>ただし、いまある資金の大半はリスクを取る株式の資金で、研究と試作に向いています。工場の設備、部品メーカーの増産、顧客の導入費用は、本来もっと安い長期の資金で賄う領域です。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>段階</th><th>必要な投資</th><th>主な資金の出し手</th><th>現状</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">研究・試作</th><td data-label="必要な投資">基盤モデル、試作機、データ収集</td><td data-label="出し手">ベンチャーキャピタル、大手テックの戦略投資</td><td data-label="現状">潤沢。評価額が先行し過熱気味</td></tr>
+                <tr><th scope="row">量産ライン</th><td data-label="必要な投資">工場、治具、検査・耐久試験の設備</td><td data-label="出し手">事業会社の設備投資、政策金融、社債</td><td data-label="現状">親会社を持つ企業以外は手薄</td></tr>
+                <tr><th scope="row">部品の増産</th><td data-label="必要な投資">ねじ・減速機・磁石・センサーの専用ライン</td><td data-label="出し手">完成機メーカーとの長期の購買契約、前払い、政府の補助</td><td data-label="現状">需要の見通しが不確かで、投資が遅れがち</td></tr>
+                <tr><th scope="row">顧客の導入</th><td data-label="必要な投資">機体、現場への組み込み、安全対策</td><td data-label="出し手">リース、月額課金、導入の補助金</td><td data-label="現状">稼働の実績が少なく、与信が組みにくい</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図5</span>段階ごとに必要な資金と、その現状（筆者の整理）</figcaption>
+          </figure>
+
+          <p>過熱の兆しもあります。中国の国家発展改革委員会は2025年11月、人型ロボットの企業が150社を超え、似た製品が乱立してバブルの恐れがあると警告しました<sup class="cite"><a href="#ref10">[10]</a></sup>。前の記事の型でいえば、熱狂が崩れる転換点が近いことを示す兆しとも読めます。次に必要なのは、株式の資金から設備投資・借入・リースへの切り替えです。</p>
+
+          <h3 id="sec3-4">生産設備：年1万台級のラインは動いた次の壁は設計の固定</h3>
+          <p>2026年は、各社が試作の工房から量産のラインへ移った年です。ただし、計画の能力と実際の生産の速さには大きな差があります。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>企業</th><th>拠点・体制</th><th>2026年の状況</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Tesla（Optimus）</th><td data-label="拠点">米フリーモント工場</td><td data-label="状況">2026年10月の決算説明で、初期生産を始めたと表明した。外部の企業への納入は2027年末ごろという見通しが報じられている<sup class="cite"><a href="#ref11">[11]</a></sup></td></tr>
+                <tr><th scope="row">Figure（Figure 03）</th><td data-label="拠点">自社工場 BotQ</td><td data-label="状況">生産の速さを120日足らずで1日1台から1時間1台に上げ、2026年7月に Figure 03 の1,000台目を作った（会社の発表）<sup class="cite"><a href="#ref12">[12]</a></sup></td></tr>
+                <tr><th scope="row">AgiBot</th><td data-label="拠点">上海</td><td data-label="状況">2026年上期の出荷で世界首位<sup class="cite"><a href="#ref1">[1]</a></sup></td></tr>
+                <tr><th scope="row">Unitree</th><td data-label="拠点">杭州</td><td data-label="状況">2026年上期に約5,900台を出荷。上場で調達した資金で能力を増やす<sup class="cite"><a href="#ref1">[1]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図6</span>主な企業の量産の状況</figcaption>
+          </figure>
+
+          <p>量産が難しいのは、部品の点数が多く、そのどれもが量産の経験を持たないからです。前の記事で見たとおり、学習曲線が効くのは同じ設計を繰り返し作るときです。設計を固め、量産しやすい形に作り替え、関節を共通のモジュールにすることが、部品メーカーの投資の前提になります。組立だけでなく、耐久試験・校正・出荷検査といった品質の工程も、台数と同時に必要です。</p>
+
+          <h3 id="sec3-5">部品の供給網：最大の律速は関節</h3>
+          <p>人型ロボットの原価の過半は「頭脳」ではなく「体」にあります。関節を動かすアクチュエータが原価の40〜60%を占め、AI を動かす計算機は10〜15%にすぎません<sup class="cite"><a href="#ref13">[13]</a></sup>。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>部品</th><th>原価に占める割合</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">アクチュエータ（関節）</th><td data-label="割合"><strong>40〜60%</strong></td></tr>
+                <tr><th scope="row">センサー・知覚</th><td data-label="割合">10〜20%</td></tr>
+                <tr><th scope="row">計算機・制御</th><td data-label="割合">10〜15%</td></tr>
+                <tr><th scope="row">構造部材</th><td data-label="割合">5〜10%</td></tr>
+                <tr><th scope="row">電池</th><td data-label="割合">5〜10%</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図7</span>人型ロボットの部品原価の構成（McKinsey の推計）</figcaption>
+          </figure>
+
+          <aside class="column column-sm">
+            <p class="column-title">用語：アクチュエータ・ローラースクリュー・波動歯車減速機</p>
+            <ul>
+              <li><strong>アクチュエータ</strong>：関節を動かす部品のまとまり。モーター・減速機や直動のねじ・角度のセンサー・力のセンサー・軸受を重ねたもの。</li>
+              <li><strong>遊星ローラースクリュー</strong>：モーターの回転を、まっすぐの動きに変える精密なねじ。脚などの関節に使う。</li>
+              <li><strong>波動歯車減速機</strong>：薄い歯車をたわませて、大きな減速を小さな体積で実現する部品。腕などの回転する関節に使う。</li>
+            </ul>
+          </aside>
+
+          <p>McKinsey は、遊星ローラースクリューを最も深刻なボトルネックと評価しています。供給者が少なく、納期が長く、代わりの部品が乏しいためです<sup class="cite"><a href="#ref13">[13]</a></sup>。波動歯車減速機では、日本のハーモニック・ドライブ・システムズが世界の半分を超えるシェアを持ちます。関節のモーターに使う永久磁石は、加工の約9割を中国が握ります<sup class="cite"><a href="#ref13">[13]</a></sup>。</p>
+          <p>この集中が、地政学と結びついています。</p>
+          <ul class="timeline">
+            <li><b>2025年4月</b>中国が、中・重希土類7元素と関連する磁石を輸出の許可制にした<sup class="cite"><a href="#ref14">[14]</a></sup>。</li>
+            <li><b>2025年10〜11月</b>中国が規制の対象の拡大を発表し、米中の合意を受けて1年間停止した<sup class="cite"><a href="#ref14">[14]</a></sup>。</li>
+            <li><b>2026年7月</b>米国の FCC が、外国製（生産国は問わない）の人型・四足ロボットの新しい機種を認証の禁止の対象に加えた<sup class="cite"><a href="#ref15">[15]</a></sup>。</li>
+            <li><b>2026年11月</b>中国が拡大規制の停止を2027年1月10日まで延長した。4月の7元素の規制は続いている<sup class="cite"><a href="#ref14">[14]</a></sup>。</li>
+          </ul>
+          <p>その結果、供給網は、低コストの中国中心の網と、割高でも中国を経由しない網の2本立てに向かっています。McKinsey が引く Morgan Stanley の試算では、Tesla の Optimus の部品原価は約4.6万ドルですが、中国のサプライヤーを使わなければ約13.1万ドル（約2.8倍）に膨らみます<sup class="cite"><a href="#ref13">[13]</a></sup>。日本の減速機・軸受・モーター・センサーのメーカーには、この「中国を経由しない網」の担い手としての需要が向かいます。</p>
+          <p>部品の経路を進めるには、前の記事でいう「数量の約束」が要ります。McKinsey は、予測できる複数年の需要・安定した機体の設計・共通化された接続部分の3つがそろって初めて、部品の工業化が進むとしています。そして現状は、どれもそろっていないと見ています<sup class="cite"><a href="#ref13">[13]</a></sup>。</p>
+
+          <h3 id="sec3-6">人材：足りないのは教える人と直す人とつなぐ人</h3>
+          <p>フィジカル AI が期待される大きな理由は人手不足です。ただ、ロボットの導入は人手不足を消すのではなく、必要な仕事の中身を移します。機体を開発する人や量産する人に加えて、ロボットに動作を教える人、現場に組み込む人、毎日動かし続ける人が新たに大勢必要になります。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>職種</th><th>主な仕事</th><th>育成の経路</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">データ収集のオペレーター</th><td data-label="仕事">遠隔操作で動作を実演し、記録する</td><td data-label="育成">中国は公営のデータ収集の拠点で雇用し、2026年9月にはデータ収集と訓練を担う新しい職業を定めた</td></tr>
+                <tr><th scope="row">導入エンジニア・システムインテグレーター</th><td data-label="仕事">現場の分析、ラインへの組み込み、リスクの評価</td><td data-label="育成">既存の工場自動化の担い手の拡張</td></tr>
+                <tr><th scope="row">保守・修理の技術者</th><td data-label="仕事">点検、部品の交換、校正、ソフトの更新</td><td data-label="育成">産業用ロボットの保守の担い手の拡張</td></tr>
+                <tr><th scope="row">フリート運用・遠隔監視</th><td data-label="仕事">多数の機体の監視、障害対応、更新の配信</td><td data-label="育成">IT の運用の人材の転用</td></tr>
+                <tr><th scope="row">安全・認証</th><td data-label="仕事">規格への適合、責任の分担</td><td data-label="育成">規格づくりへの参加、認証機関の育成</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図8</span>新たに必要になる主な職種（筆者の整理）</figcaption>
+          </figure>
+
+          <p>前の記事の型でいえば、職種の定義と資格は離陸期に入る目印です。中国がロボットの応用の新しい職業を定めたことは、その入口に立ったことを示します。いまいる現場の作業者が、ロボットに仕事を教え、見守る役割へ移ることが、最も現実的な人材の供給源になるでしょう。</p>
+
+          <h3 id="sec3-7">データ：現場で動かすほど賢くなる循環を誰が先に回すか</h3>
+          <p>言語モデルはインターネット上の膨大な文章で学べましたが、ロボットの「動作」にはそれに相当する蓄積がありません。データの集め方は大きく3つあります。</p>
+          <ul>
+            <li><strong>実機の遠隔操作</strong>：質は最も高いが、人と機体の時間を使うので高くつく。</li>
+            <li><strong>人の動画</strong>：大量で安いが、ロボットの関節の動きとは直接には対応しない。</li>
+            <li><strong>シミュレーションと世界モデル</strong>：量はいくらでも作れるが、現実との差が残る。</li>
+          </ul>
+          <p>中国は、データを集める拠点を公共のインフラとして全国に整え、性能を比べる評価の業界標準も2026年6月に施行しました。日本では AI ロボット協会（AIRoA）が、共通の機体で大規模な動作データを集める計画を進め、2026年7月に5,000時間分のデータセットを公開しました<sup class="cite"><a href="#ref16">[16]</a></sup>。導入台数が増えるほどデータが増え、できる作業が広がり、さらに台数が増えるという循環に、誰が先に入るかの競争です。</p>
+
+          <h3 id="sec3-8">制度と規格：人と同じ空間で働くためのルールはまだ途中</h3>
+          <p>前の記事で見たとおり、規格と保険が整うと、適用できる現場が一気に広がります。フィジカル AI の規格は、まさにその途中にあります。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>規格・制度</th><th>現状</th><th>産業化への意味</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ISO 10218-1/-2:2025（産業用ロボットの安全）</th><td data-label="現状">改訂済み。「協働ロボット」ではなく「協働する使い方（アプリケーション）」として安全を評価する考え方に整理された</td><td data-label="意味">現場ごとの使い方に合わせた評価が欠かせない</td></tr>
+                <tr><th scope="row">ISO 25785-1（動的に安定する産業用の移動ロボット）</th><td data-label="現状">二足・四足などを対象にした初の安全規格。策定の途中で、発行の時期は解説によって分かれる<sup class="cite"><a href="#ref17">[17]</a></sup></td><td data-label="意味">発行までは、人と分けた区画での運用が中心</td></tr>
+                <tr><th scope="row">EU 機械規則</th><td data-label="現状">2027年1月20日から適用<sup class="cite"><a href="#ref18">[18]</a></sup></td><td data-label="意味">自律して動く機械や AI のリスクを扱う</td></tr>
+                <tr><th scope="row">米 FCC の認証禁止</th><td data-label="現状">外国製の人型・四足ロボットの新機種が対象（2026年7月）。生産国は問わない<sup class="cite"><a href="#ref15">[15]</a></sup></td><td data-label="意味">米国の市場に新機種を出すには、日本製や欧州製でも条件つきの承認が要る</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図9</span>主な規格と制度の現状</figcaption>
+          </figure>
+
+          <p>規格は先に書いた側に有利になります。試験と認証の受け皿、稼働のデータにもとづく保険、機体メーカー・AI の提供者・現場に組み込む事業者・利用者の責任を切り分ける契約のひな形も、これから整える必要があります。</p>
+
+          <h2 id="sec4">各国の進め方は分かれている</h2>
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>地域</th><th>強み</th><th>弱み・制約</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">米国</th><td data-label="強み">AI のモデル、半導体、巨額の民間資本</td><td data-label="弱み">関節の部品と磁石の中国への依存、量産の経験の不足</td></tr>
+                <tr><th scope="row">中国</th><td data-label="強み">電気自動車で育った部品の集積、量産、低価格</td><td data-label="弱み">似た製品の乱立、実務に耐える機体はまだ少ない</td></tr>
+                <tr><th scope="row">日本</th><td data-label="強み">精密な減速機・サーボ・センサー、産業用ロボット、現場の品質</td><td data-label="弱み">人型の完成機とサービスロボット、ベンチャー投資と AI のモデルの規模</td></tr>
+                <tr><th scope="row">欧州</th><td data-label="強み">自動車部品の大手、安全規格の設計力</td><td data-label="弱み">資金の規模、規制の多層化</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図10</span>地域ごとの強みと弱み（筆者の整理）。米国は頭脳、中国は量産、日本は部品と現場、欧州はルールと部品に強い</figcaption>
+          </figure>
+
+          <h2 id="sec5">日本は「部品の国」から「実装の国」へ移れるか</h2>
+          <p>政府は2026年3月に「AI ロボティクス戦略」をまとめ、2040年に60兆円規模と見込む世界の市場のうち、3割超にあたる20兆円を獲得する目標を掲げました<sup class="cite"><a href="#ref19">[19]</a></sup>。日本の強みと弱みを並べると、図11のようになります。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>日本が持っているもの</th><th>日本に足りないもの</th></tr></thead>
+              <tbody>
+                <tr><td data-label="持っているもの">精密な減速機・サーボモーター・軸受・センサーといった「筋肉」の部品</td><td data-label="足りないもの">人型の完成機を年数万台の規模で作る量産の実績</td></tr>
+                <tr><td data-label="持っているもの">産業用ロボットの市場で約66%のシェアと、導入・運用のノウハウ<sup class="cite"><a href="#ref20">[20]</a></sup></td><td data-label="足りないもの">サービスロボットの市場での存在感（シェアは約12%）<sup class="cite"><a href="#ref20">[20]</a></sup></td></tr>
+                <tr><td data-label="持っているもの">品質と安全を重んじる設計思想と、製造現場の質の高いデータ</td><td data-label="足りないもの">基盤モデルを鍛えるだけの動作データと計算資源</td></tr>
+                <tr><td data-label="持っているもの">自動車・電機で鍛えた量産の生産技術</td><td data-label="足りないもの">研究の段階を支えるベンチャー投資の厚み</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図11</span>日本の強みと弱み（筆者の整理）</figcaption>
+          </figure>
+
+          <p>筆者の見方では、完成機で米中と正面から競うだけが道ではありません。8つの経路のうち、日本の企業や技術者が強みを生かしやすい層があります。</p>
+          <ul>
+            <li><strong>部品と材料</strong>：中国を経由しない供給網の担い手として、減速機・ねじ・センサー、重希土類を減らした磁石やモーター。</li>
+            <li><strong>現場への実装（システムインテグレーション）</strong>：多品種少量の製造・造船・建設・警備・介護など、日本に特有の現場への組み込みと安全の評価。</li>
+            <li><strong>データの収集・整備・評価</strong>：現場のデータの構造化、注釈づけ（アノテーション）、評価のベンチマークの受託。</li>
+            <li><strong>フリート運用</strong>：多数の機体の監視・ログの収集・無線でのソフトの更新・障害対応・セキュリティ。クラウドの運用の知見がそのまま生きる層。</li>
+            <li><strong>買い手向けの金融と保険</strong>：リース、月額課金、稼働の保証、稼働のデータにもとづく保険。</li>
+            <li><strong>保守サービスの網</strong>：点検・修理・交換部品の全国の網。台数が増えるほど継続的な収入になる。</li>
+          </ul>
+
+          <h2 id="sec6">これからの分岐点</h2>
+          <p>2027年前後に、いくつかの期限と予定が重なります。</p>
+          <ul class="timeline">
+            <li><b>2027年1月10日</b>中国の希土類の拡大規制の停止期限。再延長か発動かで、中国の外での磁石の調達の緊急度が変わる<sup class="cite"><a href="#ref14">[14]</a></sup>。</li>
+            <li><b>2027年1月20日</b>EU 機械規則の適用開始<sup class="cite"><a href="#ref18">[18]</a></sup>。</li>
+            <li><b>2027年末ごろ</b>Tesla が Optimus を外部の企業へ納入し始めるという見通しが報じられている<sup class="cite"><a href="#ref11">[11]</a></sup>。</li>
+            <li><b>2030年</b>SAG は人型ロボットの年間出荷を50万台と予測している<sup class="cite"><a href="#ref1">[1]</a></sup>。</li>
+          </ul>
+          <p>見ておくべきリスクもあります。評価額は実績より先行しており、資金の引き揚げが起きれば中小の新興企業の統合や撤退が進みます。希土類の規制や米国の認証の禁止は、供給網の二重化によるコストの上昇を招きます。人と同じ空間での重大な事故は、規制の強化と導入の停滞につながりえます。そして受注・出荷・稼働は別物なので、稼働時間や人の手を借りずに作業を終えた割合といった運用の指標で判断する必要があります。</p>
+
+          <h2 id="sec7">いちばん遅い経路が速さを決める</h2>
+          <p>前の記事の型に当てはめると、フィジカル AI の産業化は、資金を積むことよりも、いくつかの関門を順につなげられるかにかかっています。狭い用途での回収の実績、設計の固定と数量の約束、部品の増産、長期の資金への切り替え、規格と保険、現場のデータの循環の6つです。2026〜2028年は、その最初の3つが試される期間です。</p>
+          <p>前の記事では、AI が直接速められるのは主に技術とデータの経路で、需要・制度・人材は社会の側の時間で進むと書きました。フィジカル AI はその典型です。AI のモデルがどれだけ賢くなっても、それだけでは産業は広がりません。関節の部品が増産され、安全規格が発行され、現場で機体を直せる人が育つ必要があります。いちばん遅い経路に目を向けることが、フィジカル AI の行方を読む手がかりになります。</p>
+
+          <section class="sources">
+            <h2>出典</h2>
+            <p class="post-note">確認日はすべて2026年11月29日。引用の日本語は筆者の訳です。本文の [番号] は下の一覧の番号に対応し、各項目の「本文：」に、その出典を使った主張を書いています。</p>
+            <ol class="ref-list">
+              <li id="ref1">China Daily HK「<a href="https://www.chinadailyhk.com/article/637755" rel="noopener" target="_blank">2026年上期の人型ロボットの出荷についての記事</a>」、TechNode「<a href="https://technode.com/2026/08/11/chinese-makers-accounted-for-more-than-97-of-global-humanoid-robot-shipments-in-h1-2026/" rel="noopener" target="_blank">Chinese makers accounted for more than 97% of global humanoid robot shipments in H1 2026</a>」（いずれも Smart Analytics Global の調査を伝える）、The Edge Malaysia「<a href="https://theedgemalaysia.com/node/813911" rel="noopener" target="_blank">SAG の予測を伝える記事</a>」<span class="ref-use">本文：2026年上期の出荷と企業別の台数、中国の比率、2026年通期と2030年の予測（図1）</span></li>
+              <li id="ref2">AgiBot「<a href="https://agibot.com/article/231/detail/33.html" rel="noopener" target="_blank">Omdia の調査結果についての発表</a>」（2026年1月8日）<span class="ref-use">本文：2025年の出荷（図1）</span></li>
+              <li id="ref3">The Standard「<a href="https://www.thestandard.com.hk/china/article/340377/Chinas-embodied-AI-boom-fuels-demand-for-human-collected-training-data" rel="noopener" target="_blank">China's embodied AI boom fuels demand for human-collected training data</a>」（2026年8月19日）<span class="ref-use">本文：実務をこなせる機体は5%未満という訓練拠点の責任者の発言</span></li>
+              <li id="ref4">McKinsey「<a href="https://www.mckinsey.com/industries/industrials/our-insights/humanoid-robots-crossing-the-chasm-from-concept-to-commercial-reality" rel="noopener" target="_blank">Humanoid robots: Crossing the chasm from concept to commercial reality</a>」（2025年10月）<span class="ref-use">本文：約50社のうち10社未満、4つの関門（図3）</span></li>
+              <li id="ref5">Figure「<a href="https://figure.ai/news/production-at-bmw" rel="noopener" target="_blank">BMW の工場での稼働についての発表</a>」<span class="ref-use">本文：BMW の米国工場での10時間のシフト</span></li>
+              <li id="ref6">Gartner「<a href="https://www.gartner.com/en/newsroom/press-releases/2026-01-21-gartner-predicts-fewer-than-20-companies-will-scale-humanoid-robots-for-manufacturing-and-supply-chain-to-production-stage-by-2028" rel="noopener" target="_blank">Gartner Predicts Fewer Than 20 Companies Will Scale Humanoid Robots for Manufacturing and Supply Chain to Production Stage by 2028</a>」（2026年1月21日）<span class="ref-use">本文：2028年までの予測</span></li>
+              <li id="ref7">Crunchbase News「<a href="https://news.crunchbase.com/venture/physical-ai-funding-startups-robotics-aerospace-h1-2026/" rel="noopener" target="_blank">フィジカル AI への投資の集計</a>」（2026年8月18日）<span class="ref-use">本文：2026年上期の474億ドルと Waymo の160億ドル</span></li>
+              <li id="ref8">Dealroom「<a href="https://dealroom.co/charts/humanoid-robotics.html" rel="noopener" target="_blank">Humanoid robotics</a>」<span class="ref-use">本文：人型ロボットの新興企業への投資、国別の比率</span></li>
+              <li id="ref9">上海証券取引所「<a href="https://english.sse.com.cn/news/newsrelease/voice/c/c_20260811_10828578.shtml" rel="noopener" target="_blank">Unitree の上場についての発表</a>」、Caixin Global「<a href="https://www.caixinglobal.com/2026-08-19/chinese-robot-maker-unitree-soars-629-in-shanghai-debut-102475578.html" rel="noopener" target="_blank">上場初日の記事</a>」<span class="ref-use">本文：Unitree の上場と調達額</span></li>
+              <li id="ref10">South China Morning Post「<a href="https://www.scmp.com/economy/china-economy/article/3334440/chinas-top-economic-planning-agency-warns-rise-too-many-robots" rel="noopener" target="_blank">China's top economic planning agency warns of rise of too many robots</a>」（2025年11月）<span class="ref-use">本文：国家発展改革委員会のバブルへの警告</span></li>
+              <li id="ref11">TechCrunch「<a href="https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/" rel="noopener" target="_blank">Tesla の Optimus の生産開始を伝える記事</a>」（2026年10月21日）、Not a Tesla App「<a href="https://www.notateslaapp.com/news/4866/tesla-optimus-delivery-late-2027-hands-ai-problems" rel="noopener" target="_blank">外部への納入の見通しを伝える記事</a>」<span class="ref-use">本文：Tesla の初期生産と外部への納入の見通し</span></li>
+              <li id="ref12">Figure「<a href="https://www.figure.ai/news/ramping-figure-03-production" rel="noopener" target="_blank">Figure 03 の量産の立ち上げについての発表</a>」<span class="ref-use">本文：生産の速さと1,000台目（図6）</span></li>
+              <li id="ref13">McKinsey「<a href="https://www.mckinsey.com/industries/industrials-and-electronics/our-insights/turning-humanoid-supply-chain-constraints-into-billion-dollar-wins" rel="noopener" target="_blank">Turning humanoid supply chain constraints into billion-dollar wins</a>」<span class="ref-use">本文：部品原価の構成（図7）、ローラースクリュー、磁石の加工、Optimus の部品原価（Morgan Stanley の試算の引用）、部品の工業化の3つの条件</span></li>
+              <li id="ref14">中国商務部「<a href="https://english.mofcom.gov.cn/Policies/Gazette/art/2025/art_d56e4094f28b41a69d58840b63217ad6.html" rel="noopener" target="_blank">希土類の輸出管理についての公告</a>」、中国稀土学会による<a href="https://www.cs-re.org.cn/policy/a4681.html" rel="noopener" target="_blank">2026年第58号公告の転載</a><span class="ref-use">本文：希土類の輸出規制の経緯と停止の延長</span></li>
+              <li id="ref15">FCC「<a href="https://docs.fcc.gov/public/attachments/DOC-423682A1.pdf" rel="noopener" target="_blank">Covered List の更新についての文書</a>」（2026年7月）<span class="ref-use">本文：外国製の人型・四足ロボットの新機種の認証の禁止（図9）</span></li>
+              <li id="ref16">AI ロボット協会「<a href="https://huggingface.co/datasets/airoa-org/airoa-moma-5k" rel="noopener" target="_blank">AIRoA MoMa 5k</a>」（Hugging Face、2026年7月）<span class="ref-use">本文：AIRoA の動作データセット</span></li>
+              <li id="ref17">ISO「<a href="https://www.iso.org/standard/91469.html" rel="noopener" target="_blank">ISO 25785-1</a>」<span class="ref-use">本文：動的に安定する移動ロボットの安全規格の策定状況（図9）</span></li>
+              <li id="ref18">EU「<a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj" rel="noopener" target="_blank">Regulation (EU) 2023/1230 on machinery</a>」<span class="ref-use">本文：EU 機械規則の適用開始（図9）</span></li>
+              <li id="ref19">ITmedia「<a href="https://www.itmedia.co.jp/enterprise/spv/2603/16/news036.html" rel="noopener" target="_blank">AI ロボティクス戦略についての記事</a>」（2026年3月）、自由民主党「<a href="https://www.jimin.jp/policy/policy-related/strategic-investment-growth/robotics-strategy-pt-proposal.html" rel="noopener" target="_blank">ロボティクス戦略 PT 提言</a>」<span class="ref-use">本文：AI ロボティクス戦略の目標</span></li>
+              <li id="ref20">経済産業省「<a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_robotics_strategy/pdf/001_03_00.pdf" rel="noopener" target="_blank">AI ロボティクス戦略検討会議の資料</a>」<span class="ref-use">本文：日本の産業用ロボットとサービスロボットの市場シェア（図11）</span></li>
+            </ol>
+            <p class="post-note">この記事の下調べと下書きには、Anthropic の Claude を使いました。8つの経路の区切り方は前の記事にもとづく筆者の整理です。図2・図4・図5・図8・図10・図11と日本の参入余地は、筆者の評価・仮定・見方です。</p>
+          </section>
+        </div>
+
+        <footer class="post-foot">
+          <a href="../">← ブログの記事一覧へ</a>
+        </footer>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>
