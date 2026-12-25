@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>「RSA 暗号が解かれた」は本当か ―― うわさの真偽と、解かれたら何が起こるか | XLM開発会議 城北支部</title>
+  <meta name="description" content="2026年11月に広まった「AI 研究所が RSA-2048 を破った」といううわさを、一次情報で時系列に確かめます。12月1日時点で破られた証拠はありません。仮に RSA が解かれた場合に何が起こるかを、破られ方と使われ方で場合分けして考えます。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="「RSA 暗号が解かれた」は本当か ―― うわさの真偽と、解かれたら何が起こるか | XLM開発会議 城北支部">
+  <meta property="og:description" content="2026年11月に広まった「AI 研究所が RSA-2048 を破った」といううわさを、一次情報で時系列に確かめます。12月1日時点で破られた証拠はありません。仮に RSA が解かれた場合に何が起こるかを、破られ方と使われ方で場合分けして考えます。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/blog/20261201-rsa-rumor/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/blog-20261201-rsa-rumor.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="「RSA 暗号が解かれた」は本当か ―― うわさの真偽と、解かれたら何が起こるか">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/blog/20261201-rsa-rumor/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../../contents/">コンテンツ</a>
+        <a href="../" aria-current="page">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article>
+      <header class="section page-head post-head">
+        <div class="wrap">
+          <div class="post-head-in">
+            <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">ブログ</a></p>
+            <p class="content-meta"><time datetime="2026-12-01">2026.12.01</time><span class="content-tag">解説</span></p>
+            <h1>「RSA 暗号が解かれた」は本当か ―― うわさの真偽と、解かれたら何が起こるか</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-paper">
+      <div class="wrap">
+        <div class="post-body">
+          <p>2026年11月の終わりに、「ある AI 研究所が RSA 暗号を破った」といううわさが広まりました。Elon Musk が「何人かから聞いた」と反応し、日本でも平将明・元デジタル相が政府に備えを求めたと報じられました<sup class="cite"><a href="#ref1">[1]</a></sup>。RSA は、Web の証明書や電子署名を支えてきた公開鍵暗号です。本当に破られたのなら一大事です。</p>
+          <p>この記事では、まず何が起きたのかを時系列で整理し、「解かれた」と言えるだけの証拠があるかを確かめます。そのうえで、仮に RSA が解かれたら何が起こるのかを、破られ方ごとに分けて考えます。暗号の長い歴史は、コンテンツ「<a href="../../contents/crypto-history/">暗号方式の歴史</a>」にまとめました。</p>
+
+          <div class="keypoints">
+            <p class="keypoints-title">この記事のポイント</p>
+            <ul>
+              <li>2026年12月1日時点で、<strong>RSA-2048 が破られた証拠はない</strong>。分解した素因数も、論文も、第三者による再現も、当事者の発表も出ていない。</li>
+              <li>うわさのあいだに出てきた結果は3つあり、どれも「RSA が解かれた」ではない。素因数分解の<strong>理論上の計算量の改善</strong>、<strong>小さい桁の分解記録</strong>、そして RSA ではなく<strong>格子暗号</strong>についての未公開の量子アルゴリズムである。</li>
+              <li>仮に解かれた場合の影響は、<strong>破られ方</strong>（新しい解き方か、量子計算機か）と<strong>使われ方</strong>（通信の鍵交換か、署名か）で大きく変わる。備えとして、耐量子暗号への移行がすでに始まっている。</li>
+            </ul>
+          </div>
+
+          <p class="post-note">この記事は2026年12月1日時点の情報です。X の投稿は、報道に引用されたものを確認しました。</p>
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">目次</p>
+            <ol>
+              <li><a href="#sec1">何が起きたのか</a></li>
+              <li><a href="#sec2">「解かれた」と言うために必要な証拠はそろっているか</a></li>
+              <li><a href="#sec3">うわさのあいだに出てきた3つの結果</a>
+                <ol>
+                  <li><a href="#sec3-1">Google の論文は素因数分解の理論上の上限を改善した</a></li>
+                  <li><a href="#sec3-2">RSA の分解記録は更新されたが2048ビットには遠い</a></li>
+                  <li><a href="#sec3-3">近く出るとされる結果は RSA ではなく格子暗号</a></li>
+                </ol>
+              </li>
+              <li><a href="#sec4">RSA-2048 までの距離は量子計算機の側で縮んでいる</a></li>
+              <li><a href="#sec5">もし RSA が解かれたら何が起こるか</a>
+                <ol>
+                  <li><a href="#sec5-1">RSA はいま主に「署名」に使われている</a></li>
+                  <li><a href="#sec5-2">破られ方で影響は大きく変わる</a></li>
+                </ol>
+              </li>
+              <li><a href="#sec6">過去に暗号が破られたときに何が起きたか</a></li>
+              <li><a href="#sec7">備えはどこまで進んでいるか</a></li>
+              <li><a href="#sec8">「解かれた」というニュースを見たときに確かめること</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="sec1">何が起きたのか</h2>
+          <p>うわさは、数日のあいだにいくつもの出来事が重なって広がりました。</p>
+          <ul class="timeline">
+            <li><b>11月24日</b>量子計算の研究者スコット・アーロンソン（Scott Aaronson）が、自分のブログのコメント欄に「1つか2つの研究所が、素因数分解を効率よく解く方法を手にしているといううわさを何度も聞いた。どこまで信じてよいかはわからない」と書いた。のちに「うわさはうわさにすぎない」と書き足している<sup class="cite"><a href="#ref2">[2]</a></sup>。</li>
+            <li><b>11月25日</b>Google Research が、AI エージェント「Cogentic」が書いた数学の論文6本を公開した。その1本は、素因数分解の計算量について理論上の上限を改善したと主張している<sup class="cite"><a href="#ref3">[3]</a></sup>。</li>
+            <li><b>11月26日</b>科学誌 Nature がうわさを報じ、「確認できなかった」と書いた<sup class="cite"><a href="#ref4">[4]</a></sup>。</li>
+            <li><b>11月29日</b>暗号研究者21人のグループ「Cryptography Incident Review Group（CIRG）」のサイトが注目された。Musk が X で「何人かから聞いた」と返信し、平氏が政府に対応の準備を求めた<sup class="cite"><a href="#ref5">[5]</a></sup><sup class="cite"><a href="#ref1">[1]</a></sup>。</li>
+            <li><b>11月30日</b>暗号研究者のナディム・コベイシ（Nadim Kobeissi）らが、近く出るとされる論文の題名のハッシュ値を投稿した。題名は格子暗号についての量子アルゴリズムのもので、RSA とは関係がないとみられる。Reuters は、Anthropic が耐量子暗号の安全性について近く発表すると報じた<sup class="cite"><a href="#ref6">[6]</a></sup><sup class="cite"><a href="#ref7">[7]</a></sup>。</li>
+          </ul>
+          <p>CIRG は、暗号が破られたときの公表の仕方や、影響を受ける人への伝え方について助言することを目的にしたグループです。メンバーは個人の資格で参加しており、特定の企業のグループではありません。12月1日時点で、最初の声明はまだ出ていません<sup class="cite"><a href="#ref5">[5]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">用語：RSA 暗号と RSA-2048</p>
+            <p>RSA は1977年に発表された公開鍵暗号です。大きな2つの素数を掛け合わせるのは簡単でも、その積から元の素数を見つける素因数分解は非常に難しい、という性質を安全性の根拠にしています。RSA-2048 は、鍵の大きさ（法の長さ）が2048ビット、10進数で617桁の RSA のことで、いま広く使われている大きさです。</p>
+          </aside>
+
+          <h2 id="sec2">「解かれた」と言うために必要な証拠はそろっているか</h2>
+          <p>暗号が「解かれた」と言うには、ふつう次のような証拠が求められます。12月1日時点の状況と並べたのが図1です。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>証拠</th><th>意味</th><th>12月1日時点</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">分解した素因数の公開</th><td data-label="意味">公開されている RSA-2048 の数を分解し、2つの素因数を示す。掛け算すればだれでも確かめられる</td><td data-label="12月1日時点"><span class="st st-ng">ない</span></td></tr>
+                <tr><th scope="row">手法の論文</th><td data-label="意味">どんな方法で解いたのかを書いた論文</td><td data-label="12月1日時点"><span class="st st-ng">ない</span>（RSA について）</td></tr>
+                <tr><th scope="row">第三者による再現</th><td data-label="意味">ほかの研究者が同じ方法で解けることを確かめる</td><td data-label="12月1日時点"><span class="st st-ng">ない</span></td></tr>
+                <tr><th scope="row">当事者の発表</th><td data-label="意味">解いたとされる研究所自身の発表</td><td data-label="12月1日時点"><span class="st st-ng">ない</span>（うわさは研究所の名前も挙げていない）</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図1</span>「RSA-2048 が解かれた」と言うために必要な証拠と、2026年12月1日時点の状況</figcaption>
+          </figure>
+
+          <p>とくに1つ目は決定的です。RSA の公開チャレンジの数は、だれでも見られる形で公開されています。本当に解けたのなら、2つの素因数を示すだけで、世界中の人が数秒の掛け算で確かめられます。それが出ていない以上、「解かれた」とは言えません。</p>
+
+          <h2 id="sec3">うわさのあいだに出てきた3つの結果</h2>
+          <p>うわさと同じ時期に、本物の研究成果もいくつか出ていました。どれも話題になりましたが、どれも「RSA-2048 が解かれた」ことを意味しません。</p>
+
+          <h3 id="sec3-1">Google の論文は素因数分解の理論上の上限を改善した</h3>
+          <p>Google Research が公開した論文は、仮定を置かずに証明できる素因数分解の計算量の上限を、従来より小さくしたと主張しています<sup class="cite"><a href="#ref3">[3]</a></sup>。数学としては大きな成果になりえます。ただし、上限の式に含まれる定数が非常に大きく、実際に数を分解する速さは変わりません。アーロンソンも、理論上の大きな成果だが暗号の実用には意味がない、と評しています<sup class="cite"><a href="#ref2">[2]</a></sup>。論文の正しさは、まだ第三者に検証されていません。</p>
+
+          <h3 id="sec3-2">RSA の分解記録は更新されたが2048ビットには遠い</h3>
+          <p>2026年9月には、Anthropic のエンジニアのスティーブ・ワイス（Steve Weis）が Claude の手を借りて、896ビットの RSA-896 を分解しました。Claude が既存の分解ソフトを GPU で動くように移し、最大2,048台の GPU で約10日かかったといいます。本人は、手法そのものを意味のある形で速めたわけではなく、使われている RSA-2048 の鍵の安全性には影響しないと書いています<sup class="cite"><a href="#ref8">[8]</a></sup>。同じ9月には、別の企業も AI のエージェントを使って RSA-260 を分解したと報告しています。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">公開された RSA の分解記録（ビット数）と RSA-2048</p>
+              <p class="hbars-meta">棒の長さは2048ビットを100としたときの大きさ</p>
+              <div class="hbar"><span class="hbar-label">RSA-768（2009年）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 37.5"></span></span><span class="hbar-val">768</span></div>
+              <div class="hbar"><span class="hbar-label">RSA-250（2020年）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 40.5"></span></span><span class="hbar-val">829</span></div>
+              <div class="hbar"><span class="hbar-label">RSA-896（2026年9月）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 43.8"></span></span><span class="hbar-val">896</span></div>
+              <div class="hbar"><span class="hbar-label">RSA-2048（未分解）</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 100"></span></span><span class="hbar-val">2048</span></div>
+            </div>
+            <figcaption><span class="fig-no">図2</span>RSA の公開の分解記録と RSA-2048 の大きさ。ビット数は2倍強の差だが、必要な計算量は桁違いに大きくなる。分解記録の推移はコンテンツ「暗号方式の歴史」にも載せた</figcaption>
+          </figure>
+
+          <p>ビット数で見ると2倍強の差ですが、計算量の差はそれどころではありません。素因数分解に最も強いとされる「数体ふるい法」の計算量は、ビット数が増えると急激に大きくなります。RSA-250 の分解には、計算機の1コアで約2,700年分の計算が必要でした<sup class="cite"><a href="#ref9">[9]</a></sup>。2048ビットを同じ方法で分解するのは、現実的ではありません。</p>
+
+          <h3 id="sec3-3">近く出るとされる結果は RSA ではなく格子暗号</h3>
+          <p>11月30日に投稿された論文の題名のハッシュ値と、推測された題名が一致したことから、近く出るとされる結果の中身が見えてきました。題名は、格子と呼ばれる構造についての量子アルゴリズムを示すものです<sup class="cite"><a href="#ref7">[7]</a></sup>。アーロンソンは、この結果が正しければ、耐量子暗号の ML-KEM の土台にある Ring-LWE や Module-LWE という問題が、量子計算機に対して難しいとは言えなくなると書きました。一方で、量子計算機が必要で定数も大きく、ML-KEM はほかの方式と組み合わせて使われているので、差し迫った危険ではないとしています<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+          <p>Reuters は、Anthropic がこの件について発表を予定していると報じました<sup class="cite"><a href="#ref6">[6]</a></sup>。ただし12月1日時点で、Anthropic の公式サイトに論文も発表も出ていません。中身の正しさも、まだ確かめようがありません。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">用語：耐量子暗号と格子暗号</p>
+            <p>耐量子暗号は、量子計算機でも解けないと考えられている問題を安全性の根拠にした暗号です。米国の NIST は2024年8月に最初の3つの標準を決めました<sup class="cite"><a href="#ref10">[10]</a></sup>。そのうち鍵の共有に使う ML-KEM と署名に使う ML-DSA は、格子と呼ばれる点の並びの上の問題を土台にしており、格子暗号と呼ばれます。</p>
+          </aside>
+
+          <h2 id="sec4">RSA-2048 までの距離は量子計算機の側で縮んでいる</h2>
+          <p>古典の計算機では遠い RSA-2048 ですが、量子計算機を使う Shor のアルゴリズムなら、効率よく素因数分解できることが1994年から知られています。問題は、どれだけ大きな量子計算機が要るかです。その見積もりは、ここ数年で大きく下がりました。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>見積もり</th><th>必要な量子ビット</th><th>かかる時間</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Gidney・Ekerå（2019年）</th><td data-label="量子ビット">約2,000万（ノイズのある物理量子ビット）</td><td data-label="時間">約8時間</td></tr>
+                <tr><th scope="row">Gidney（2025年）</th><td data-label="量子ビット">100万未満</td><td data-label="時間">1週間未満</td></tr>
+                <tr><th scope="row">2026年の報告</th><td data-label="量子ビット">10万未満</td><td data-label="時間">—</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図3</span>量子計算機で RSA-2048 を分解するのに必要な規模の見積もり<sup class="cite"><a href="#ref11">[11]</a></sup>。いずれも見積もりで、これだけの規模の量子計算機はまだ存在しない</figcaption>
+          </figure>
+
+          <p>量子計算機が実現すれば、RSA だけでなく、いま広く使われている楕円曲線暗号も同じアルゴリズムで解かれます<sup class="cite"><a href="#ref12">[12]</a></sup>。だからこそ各国は、量子計算機が実際に現れる前に、耐量子暗号へ移る準備を進めています。今回のうわさは根拠を欠いていましたが、「いつか公開鍵暗号を入れ替えなければならない」こと自体は、うわさとは関係なく確かです。</p>
+
+          <h2 id="sec5">もし RSA が解かれたら何が起こるか</h2>
+          <p>では、仮に RSA が解かれたら何が起こるのでしょうか。答えは、どのように解かれたかと、RSA が何に使われているかで変わります。</p>
+
+          <h3 id="sec5-1">RSA はいま主に「署名」に使われている</h3>
+          <p>RSA には、データを暗号化する使い方と、署名する使い方があります。Web の通信（HTTPS）で使われる TLS は、2018年の TLS 1.3 で RSA による鍵交換を廃止しました。通信のたびに使い捨ての鍵を作る方式だけが残り、過去の通信を守る「前方秘匿性」が必ず付くようになっています<sup class="cite"><a href="#ref13">[13]</a></sup>。いま RSA が主に使われているのは、Web サイトの証明書やソフトウェアの更新、インターネットの住所録（DNS）の正しさを保証する署名です。</p>
+          <p>その信頼の起点では、まだ RSA が多数派です。Firefox などが使う Mozilla の信頼された認証局のルート証明書のうち、TLS 用の112本のうち73本が RSA でした<sup class="cite"><a href="#ref14">[14]</a></sup>。DNS の正しさを保証する DNSSEC のいちばん上の鍵も RSA です<sup class="cite"><a href="#ref15">[15]</a></sup>。日本のマイナンバーカードの電子証明書も、2048ビットの RSA を使っています<sup class="cite"><a href="#ref16">[16]</a></sup>。なお、ビットコインの署名は楕円曲線暗号で、RSA ではありません。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">用語：前方秘匿性と「今集めて後で解読」</p>
+            <ul>
+              <li><strong>前方秘匿性</strong>：通信ごとに使い捨ての鍵を作ることで、長く使う鍵があとで漏れても、過去の通信を読まれないようにする性質。</li>
+              <li><strong>今集めて後で解読（harvest now, decrypt later）</strong>：いま暗号化された通信を盗んで保存しておき、将来暗号が解けるようになってから読む攻撃。</li>
+            </ul>
+          </aside>
+
+          <h3 id="sec5-2">破られ方で影響は大きく変わる</h3>
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>破られ方</th><th>読まれるもの</th><th>なりすまされるもの</th><th>守りの手段</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A. 新しい解き方で RSA だけが破られる</th><td data-label="読まれるもの">RSA で鍵交換した古い通信、RSA で暗号化して保存したデータ。使い捨ての鍵を使う TLS 1.3 の通信は守られる</td><td data-label="なりすまし">RSA の証明書・コード署名・DNSSEC・電子証明書</td><td data-label="守り">楕円曲線暗号や耐量子暗号の署名へ入れ替え、RSA の証明書を失効させる</td></tr>
+                <tr><th scope="row">B. 量子計算機で破られる</th><td data-label="読まれるもの">RSA と楕円曲線で守った過去の通信のほとんど。前方秘匿性も効かない（耐量子暗号と組み合わせた通信は守られる）</td><td data-label="なりすまし">RSA と楕円曲線のすべての署名</td><td data-label="守り">耐量子暗号への全面的な移行</td></tr>
+                <tr><th scope="row">C. 耐量子暗号の格子暗号に弱点が見つかる</th><td data-label="読まれるもの">格子暗号だけで守った通信。いま主流の、楕円曲線と組み合わせた方式なら、楕円曲線の部分が残る</td><td data-label="なりすまし">格子暗号の署名（まだあまり使われていない）</td><td data-label="守り">ほかの数学にもとづく予備の方式へ切り替える</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図4</span>破られ方ごとの影響（筆者の整理）。A は「特定の鍵を巨額の計算で1本破れる」のか「だれでも安く破れる」のかでも、影響の大きさが違う</figcaption>
+          </figure>
+
+          <p>A の場合、被害の中心は「読まれる」ことより「なりすまされる」ことです。RSA で署名された証明書を偽造できれば、本物そっくりの Web サイトや、本物に見えるソフトウェアの更新を作れてしまいます。ただし署名の偽造は、証明書を失効させて新しい方式に入れ替えれば止められます。過去にさかのぼって被害が広がるわけではありません。</p>
+          <p>B の場合が最も深刻です。量子計算機は RSA と楕円曲線の両方を解き、使い捨ての鍵のやり取りそのものも解いてしまいます。いま盗まれて保存されている通信が、あとからまとめて読まれるおそれがあります。各国が耐量子暗号への移行を急ぐのは、この「今集めて後で解読」に備えるためです。一方で米国の NIST は、署名はこの攻撃の対象にならないと整理しています<sup class="cite"><a href="#ref12">[12]</a></sup>。</p>
+          <p>C は、今回うわさの元になった結果がもし正しく、しかも実用的になった場合に当たります。いま広く使われている耐量子の鍵交換は、楕円曲線暗号と ML-KEM を組み合わせた方式です。そのため、格子暗号の部分が破られても楕円曲線の部分が残ります。NIST は、格子とは別の数学にもとづく予備の方式も選んでいます<sup class="cite"><a href="#ref17">[17]</a></sup>。</p>
+
+          <h2 id="sec6">過去に暗号が破られたときに何が起きたか</h2>
+          <p>暗号の弱点が見つかったことは、これまでにも何度もあります。そのたびに、攻撃が実際に使われ、移行が進んできました。</p>
+          <ul class="timeline">
+            <li><b>1998年</b>共通鍵暗号の DES：電子フロンティア財団が25万ドル足らずで専用の解読機「Deep Crack」を作り、56時間で鍵を見つけた。DES の鍵の短さが実際に示され、後継の AES への移行が進んだ<sup class="cite"><a href="#ref18">[18]</a></sup>。</li>
+            <li><b>2012年</b>ハッシュ関数の MD5：スパイウェア「Flame」が、MD5 の弱点を使って Microsoft の証明書を偽造し、Windows Update になりすましていたことが見つかった<sup class="cite"><a href="#ref19">[19]</a></sup>。</li>
+            <li><b>2017年</b>ハッシュ関数の SHA-1：Google と CWI が、同じハッシュ値を持つ2つの異なる PDF を実際に作ってみせた（SHAttered）。ブラウザはすでに SHA-1 の証明書を受け付けないよう移行していた<sup class="cite"><a href="#ref20">[20]</a></sup>。</li>
+          </ul>
+          <p>MD5 の例が示すように、弱点が知られてから実際の攻撃に使われるまでのあいだに移行が終わっていないと、署名の偽造が現実の被害になります。逆に SHA-1 の例では、実際に破られた時点で移行がほぼ済んでいました。NIST は、過去の暗号の移行には10〜20年かかったとしています<sup class="cite"><a href="#ref12">[12]</a></sup>。</p>
+
+          <h2 id="sec7">備えはどこまで進んでいるか</h2>
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>時期</th><th>出来事</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">2024年8月</th><td data-label="出来事">NIST が最初の耐量子暗号の標準（ML-KEM・ML-DSA・SLH-DSA）を決めた<sup class="cite"><a href="#ref10">[10]</a></sup></td></tr>
+                <tr><th scope="row">2025年3月</th><td data-label="出来事">NIST が、格子とは別の数学にもとづく鍵の共有の方式 HQC を予備として選んだ<sup class="cite"><a href="#ref17">[17]</a></sup></td></tr>
+                <tr><th scope="row">2025年10月</th><td data-label="出来事">Cloudflare では、人が使う通信の半分超が耐量子の鍵交換で守られるようになった<sup class="cite"><a href="#ref21">[21]</a></sup></td></tr>
+                <tr><th scope="row">2025年11月</th><td data-label="出来事">日本政府が、政府機関などの耐量子暗号への移行を原則2035年までに目指す中間とりまとめを出した<sup class="cite"><a href="#ref22">[22]</a></sup></td></tr>
+                <tr><th scope="row">2026年10月</th><td data-label="出来事">NIST が、RSA や楕円曲線暗号を2030年より後に非推奨、2035年より後に使用禁止とする指針を確定した<sup class="cite"><a href="#ref12">[12]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図5</span>耐量子暗号への移行の主な出来事</figcaption>
+          </figure>
+          <p>鍵の共有の耐量子化は、ブラウザと大手の通信事業者を中心にかなり進みました。遅れているのは署名です。2025年10月の時点で、耐量子暗号で署名された証明書は、公開された Web ではまだ使われていませんでした<sup class="cite"><a href="#ref21">[21]</a></sup>。マイナンバーカードのように、ハードウェアに鍵を埋め込んだものの入れ替えには何年もかかります。暗号の方式を後から切り替えやすくしておく設計（クリプト・アジリティ）が重視されているのは、そのためです。</p>
+
+          <h2 id="sec8">「解かれた」というニュースを見たときに確かめること</h2>
+          <p>今回のうわさは、根拠のない話が、本物の研究成果と同じ時期に重なって大きく広がった例でした。同じようなニュースを見たときは、次の点を確かめると落ち着いて判断できます。</p>
+          <ol>
+            <li><strong>何が解かれたのか</strong>：RSA なのか、楕円曲線暗号なのか、格子暗号なのか。題名や見出しの「暗号」がどれを指すのか。</li>
+            <li><strong>証拠は何か</strong>：分解した素因数や論文が公開されているか。当事者が発表しているか。</li>
+            <li><strong>理論か実用か</strong>：計算量の上限が下がったという理論の成果なのか、実際の鍵が解けたのか。</li>
+            <li><strong>量子計算機が要るのか</strong>：要るなら、その規模の量子計算機はまだない。</li>
+            <li><strong>何に使われている暗号か</strong>：通信の鍵交換か、署名か。それによって、急いで何をすべきかが変わる。</li>
+          </ol>
+          <p>RSA が「いま」解かれたわけではありません。それでも、公開鍵暗号を入れ替える日が来ることは、各国の計画にすでに書き込まれています。今回の騒ぎは、その準備がどこまで進んでいるかを見直すよいきっかけになりそうです。</p>
+
+          <section class="sources">
+            <h2>出典</h2>
+            <p class="post-note">確認日はすべて2026年12月1日。引用の日本語は筆者の訳です。本文の [番号] は下の一覧の番号に対応し、各項目の「本文：」に、その出典を使った主張を書いています。</p>
+            <ol class="ref-list">
+              <li id="ref1">ITmedia NEWS「<a href="https://www.itmedia.co.jp/news/article/2611/30/2000003559/" rel="noopener" target="_blank">「RSA暗号がAIに破られた」うわさ拡散 平将明・元デジタル相、政府に「対応の準備を」</a>」（2026年11月30日）<span class="ref-use">本文：うわさの広がり、Musk の反応、平氏の発言</span></li>
+              <li id="ref2">S. Aaronson「Shtetl-Optimized」の記事：<a href="https://scottaaronson.blog/?p=10362" rel="noopener" target="_blank">2026年11月24日（コメント #23）</a>、<a href="https://scottaaronson.blog/?p=10379" rel="noopener" target="_blank">11月25日（コメント #27）</a>、<a href="https://scottaaronson.blog/?p=10405" rel="noopener" target="_blank">11月30日「Now It Can Be Told」</a><span class="ref-use">本文：うわさの発端のコメント、Google の論文の評価、格子の結果の見立て</span></li>
+              <li id="ref3">Google Research「<a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers" rel="noopener" target="_blank">Cogentic Research Papers</a>」（2026年11月25日公開）<span class="ref-use">本文：Google の AI エージェントによる素因数分解の計算量の論文</span></li>
+              <li id="ref4">Nature「<a href="https://www.nature.com/articles/d41586-026-03875-6" rel="noopener" target="_blank">Has AI just cracked Internet encryption?</a>」（2026年11月26日）<span class="ref-use">本文：うわさは確認できなかったという報道</span></li>
+              <li id="ref5">Cryptography Incident Review Group「<a href="https://cirg.org/" rel="noopener" target="_blank">cirg.org</a>」<span class="ref-use">本文：CIRG の目的・メンバー・声明の状況</span></li>
+              <li id="ref6">Reuters「<a href="https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/" rel="noopener" target="_blank">Anthropic plans announcement around security of post-quantum encryption, sources say</a>」（2026年11月30日）<span class="ref-use">本文：Anthropic の発表の予定</span></li>
+              <li id="ref7">OfficeChai「<a href="https://officechai.com/ai/anthropics-upcoming-cryptanalysis-paper-targets-lattices-not-rsa-hashes-from-nadim-kobeissi-and-charles-hoskinson-point-to-quantum-algorithm-result/" rel="noopener" target="_blank">論文の題名のハッシュ値についての記事</a>」（ハッシュ値の転記。題名との一致は筆者側で再計算した）<span class="ref-use">本文：論文の題名が格子暗号のもので RSA と関係がないこと</span></li>
+              <li id="ref8">S. A. Weis「<a href="https://saweis.net/posts/rsa-896.html" rel="noopener" target="_blank">RSA-896</a>」（2026年9月）<span class="ref-use">本文：RSA-896 の分解とその説明</span></li>
+              <li id="ref9">P. Zimmermann「<a href="https://members.loria.fr/PZimmermann/records/factor.html" rel="noopener" target="_blank">Factorization records</a>」<span class="ref-use">本文：RSA-250 の分解に要した計算量</span></li>
+              <li id="ref10">NIST「<a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" rel="noopener" target="_blank">NIST Releases First 3 Finalized Post-Quantum Encryption Standards</a>」（2024年8月13日）<span class="ref-use">本文：最初の耐量子暗号の標準</span></li>
+              <li id="ref11">C. Gidney, M. Ekerå「<a href="https://arxiv.org/abs/1905.09749" rel="noopener" target="_blank">How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits</a>」2019、C. Gidney「<a href="https://arxiv.org/abs/2505.15917" rel="noopener" target="_blank">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>」2025、<a href="https://arxiv.org/abs/2602.11457" rel="noopener" target="_blank">arXiv:2602.11457</a>（2026年）<span class="ref-use">本文：量子計算機に必要な規模の見積もり（図3）</span></li>
+              <li id="ref12">NIST IR 8547「<a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener" target="_blank">Transition to Post-Quantum Cryptography Standards</a>」（2026年10月27日、最終版）<span class="ref-use">本文：RSA・楕円曲線暗号の廃止の予定、署名と「今集めて後で解読」、移行にかかる年数</span></li>
+              <li id="ref13">IETF「<a href="https://www.rfc-editor.org/rfc/rfc8446" rel="noopener" target="_blank">RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3</a>」（2018年）<span class="ref-use">本文：TLS 1.3 が RSA による鍵交換を廃止したこと</span></li>
+              <li id="ref14">CCADB「<a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportPEMCSV" rel="noopener" target="_blank">Mozilla Included CA Certificate Report</a>」（2026年12月1日取得、筆者が集計）<span class="ref-use">本文：Mozilla の TLS 用ルート証明書の RSA の本数</span></li>
+              <li id="ref15">IANA「<a href="https://data.iana.org/root-anchors/root-anchors.xml" rel="noopener" target="_blank">DNSSEC Trust Anchors</a>」<span class="ref-use">本文：DNSSEC のルートの鍵が RSA であること</span></li>
+              <li id="ref16">地方公共団体情報システム機構「<a href="https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/042/079/sign_cps.pdf" rel="noopener" target="_blank">署名用認証局運用規程</a>」（第2.1版、2021年）<span class="ref-use">本文：マイナンバーカードの電子証明書の RSA 2048ビット</span></li>
+              <li id="ref17">NIST「<a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener" target="_blank">NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption</a>」（2025年3月11日）<span class="ref-use">本文：格子とは別の数学にもとづく予備の方式</span></li>
+              <li id="ref18">EFF「<a href="https://www.eff.org/press/releases/eff-des-cracker-machine-brings-honesty-crypto-debate" rel="noopener" target="_blank">EFF DES Cracker Machine Brings Honesty to Crypto Debate</a>」（1998年7月）<span class="ref-use">本文：DES の解読</span></li>
+              <li id="ref19">Microsoft「<a href="https://learn.microsoft.com/en-us/security-updates/securityadvisories/2012/2718704" rel="noopener" target="_blank">Security Advisory 2718704</a>」（2012年）、CWI「<a href="https://www.cwi.nl/en/news/2012/cwi-cryptanalist-discovers-new-cryptographic-attack-variant-in-flame-spy-malware/" rel="noopener" target="_blank">Flame の MD5 衝突攻撃についての発表</a>」<span class="ref-use">本文：Flame による証明書の偽造</span></li>
+              <li id="ref20">CWI・Google「<a href="https://shattered.io/" rel="noopener" target="_blank">SHAttered</a>」（2017年）<span class="ref-use">本文：SHA-1 の衝突</span></li>
+              <li id="ref21">Cloudflare「<a href="https://blog.cloudflare.com/pq-2025" rel="noopener" target="_blank">State of the post-quantum Internet in 2025</a>」（2025年10月）<span class="ref-use">本文：耐量子の鍵交換の割合と、耐量子の証明書がまだ使われていないこと</span></li>
+              <li id="ref22">内閣官房「<a href="https://www.cas.go.jp/jp/seisaku/pqc/pdf/report_202511.pdf" rel="noopener" target="_blank">耐量子計算機暗号への移行に関する中間とりまとめ</a>」（2025年11月）<span class="ref-use">本文：日本政府の移行の目標</span></li>
+            </ol>
+            <p class="post-note">この記事の下調べと下書きには、Anthropic の Claude を使いました。うわさの中心の1つは Anthropic で、RSA-896 を分解した Steve Weis は Anthropic のエンジニアです。Google（Cogentic）と Anthropic の件は同じ物差しで扱うよう努めました。図4は筆者の整理です。</p>
+          </section>
+        </div>
+
+        <footer class="post-foot">
+          <a href="../">← ブログの記事一覧へ</a>
+        </footer>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>

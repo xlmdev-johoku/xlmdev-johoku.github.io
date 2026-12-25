@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>「若返りの飲み薬」の研究で AI は何をしているのか ―― 650億個の仮想分子の探索と確かめられていること | XLM開発会議 城北支部</title>
+  <meta name="description" content="ハーバード大学の David Sinclair 教授が進める全身の若返りをめざす飲み薬の研究で、AI は何に使われているのか。650億個の仮想分子の探索、160年という比較の出どころ、今の薬と AI が探す後継の違いを、対談の文字起こしと論文で確かめます。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="「若返りの飲み薬」の研究で AI は何をしているのか ―― 650億個の仮想分子の探索と確かめられていること | XLM開発会議 城北支部">
+  <meta property="og:description" content="ハーバード大学の David Sinclair 教授が進める全身の若返りをめざす飲み薬の研究で、AI は何に使われているのか。650億個の仮想分子の探索、160年という比較の出どころ、今の薬と AI が探す後継の違いを、対談の文字起こしと論文で確かめます。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/blog/20261225-sinclair-ai/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/blog-20261225-sinclair-ai.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="「若返りの飲み薬」の研究で AI は何をしているのか ―― 650億個の仮想分子の探索と確かめられていること">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/blog/20261225-sinclair-ai/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../../contents/">コンテンツ</a>
+        <a href="../" aria-current="page">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article>
+      <header class="section page-head post-head">
+        <div class="wrap">
+          <div class="post-head-in">
+            <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">ブログ</a></p>
+            <p class="content-meta"><time datetime="2026-12-25">2026.12.25</time><span class="content-tag">解説</span></p>
+            <h1>「若返りの飲み薬」の研究で AI は何をしているのか ―― 650億個の仮想分子の探索と確かめられていること</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-paper">
+      <div class="wrap">
+        <div class="post-body">
+          <p>ハーバード大学の David Sinclair（デビッド・シンクレア）教授は2026年12月7日、ドバイで開かれた GITEX Summit で講演し、全身の若返りをめざす飲み薬の研究を紹介しました。トルコの国営通信社であるアナドル通信と、チェコのメディア CzechCrunch が講演の内容を伝えています。教授は、AI で650億個を超える仮想の分子を調べ、2022年なら160年かかった作業を数週間に縮めたと説明しました<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+          <p>この説明だけを読むと、AI が若返りの薬を見つけたように聞こえます。しかし本人の過去の対談と論文をたどると、AI が担っている仕事はもう少し限られていて、マウスで試している薬と AI が探している薬は別のものだとわかります。この記事では、AI が何をしていて、どこまで確かめられているのかを整理します。</p>
+
+          <div class="keypoints">
+            <p class="keypoints-title">この記事のポイント</p>
+            <ul>
+              <li>AI の使い道は主に2つです。コンピューターの中で膨大な分子から<strong>候補を絞ること</strong>と、細胞の画像から<strong>若返ったかどうかを見分けること</strong>です。</li>
+              <li>マウスで試している飲み薬「SL-100」は3種類の分子を混ぜたものです。AI が探しているのは、それを<strong>1つの分子に置き換える後継</strong>です。後継の候補が細胞やマウスで効いたという報告は見つかりませんでした。</li>
+              <li>650億個という数や費用は本人の説明に基づくもので、探索の論文は見つかりませんでした。「160年」は、教授が<strong>AI のサイトに尋ねて得た推定</strong>です。</li>
+            </ul>
+          </div>
+
+          <p class="post-note">この記事は2026年12月25日時点の情報です。医療上の助言を目的としたものではありません。</p>
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">目次</p>
+            <ol>
+              <li><a href="#sec1">若返りの飲み薬とはどんな研究なのか</a></li>
+              <li><a href="#sec2">AI は何に使われているのか</a></li>
+              <li><a href="#sec3">今の飲み薬は AI が見つけたものなのか</a></li>
+              <li><a href="#sec4">650億個や160年という数字をどう読めばよいのか</a></li>
+              <li><a href="#sec5">計算で選んだ分子はどれくらい当たるのか</a></li>
+              <li><a href="#sec6">ほかの老化の研究では AI がどこまで進んでいるのか</a></li>
+              <li><a href="#sec7">筆者の見立て</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="sec1">若返りの飲み薬とはどんな研究なのか</h2>
+          <p>Sinclair は、老化の原因を「どの遺伝子を働かせるかを決める仕組みの乱れ」だと考えています。DNA の情報そのものは残っているので、乱れを元に戻せば細胞は若さを取り戻せる、という仮説です<sup class="cite"><a href="#ref1">[1]</a></sup>。この仮説に基づく研究には、遺伝子を使うものと薬を使うものがあります。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>名前</th><th>中身</th><th>対象</th><th>今の段階</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ER-100</th><td>3つの遺伝子（OSK）を目に注射する遺伝子治療</td><td>緑内障などの目の病気</td><td>人での第1相試験。安全性を見るのが目的で、予定は18人<sup class="cite"><a href="#ref3">[3]</a></sup></td></tr>
+                <tr><th scope="row">SL-100</th><td>3種類の分子を混ぜた飲み薬。成分は非公開</td><td>全身</td><td>マウスなどでの実験。結果は未発表で、登録された人での試験はない<sup class="cite"><a href="#ref4">[4]</a></sup></td></tr>
+                <tr><th scope="row">SL-100 の後継</th><td>3種類の働きを1つで担う分子</td><td>全身</td><td>AI を使って探している途中<sup class="cite"><a href="#ref5">[5]</a></sup><sup class="cite"><a href="#ref6">[6]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図1</span>Sinclair が関わる3つの研究。ER-100 は同氏が共同創業した Life Biosciences が開発している</figcaption>
+          </figure>
+
+          <p>人への投与が始まっているのは目の遺伝子治療だけで、全身向けの飲み薬ではありません。遺伝子を全身の細胞に届けるのは難しいため、Sinclair は飲み薬で同じ効果を出そうとしています<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：細胞の「初期化」と若返り</p>
+            <p>山中伸弥教授らは、4つの遺伝子を働かせると大人の細胞が何にでもなれる iPS 細胞に戻ることを示しました。OSK はそのうちの3つ（OCT4・SOX2・KLF4）です。完全に戻すと皮膚や神経といった細胞の役割まで失われるので、途中で止めて若さだけを取り戻そうとするのが「部分的な初期化」の考え方です。</p>
+          </aside>
+
+          <h2 id="sec2">AI は何に使われているのか</h2>
+          <p>AI の使い方がいちばん具体的に語られているのは、2026年4月と8月の2本の対談です。非公式の文字起こしで確かめると、AI は候補の分子を絞る段階と、効果を判定する段階の両方に出てきます<sup class="cite"><a href="#ref7">[7]</a></sup><sup class="cite"><a href="#ref8">[8]</a></sup>。</p>
+
+          <figure class="fig">
+            <ol class="flow">
+              <li class="flow-step">
+                <span class="flow-name">標的のタンパク質の形を用意する</span>
+                <span class="flow-desc">Google DeepMind などの研究で予測できるようになった、タンパク質の立体構造を使う</span>
+              </li>
+              <li class="flow-step is-trusted">
+                <span class="flow-badge">計算と AI</span>
+                <span class="flow-name">仮想の分子を当てはめて絞る</span>
+                <span class="flow-desc">分子を実際には作らず、標的にはまりそうかをコンピューターで計算する。残った大量の候補から有望なものをさらに選ぶ</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-name">選んだ分子を手に入れて人の細胞に加える</span>
+                <span class="flow-desc">8月の対談では、残った200個を翌週から細胞で試すと話していた</span>
+              </li>
+              <li class="flow-step is-trusted">
+                <span class="flow-badge">AI</span>
+                <span class="flow-name">細胞が若返ったかを画像で見分ける</span>
+                <span class="flow-desc">若い人と高齢の人の細胞の画像で訓練したモデルが、92歳の人の細胞が20歳の細胞に近づいたかを判定する</span>
+              </li>
+              <li class="flow-step is-untrusted">
+                <span class="flow-name">マウスなどの動物で試す</span>
+                <span class="flow-desc">後継の候補がここまで進んだという報告は見つからなかった</span>
+              </li>
+            </ol>
+            <figcaption><span class="fig-no">図2</span>1つの分子を探す手順。2本の対談での説明を筆者がまとめた<sup class="cite"><a href="#ref7">[7]</a></sup><sup class="cite"><a href="#ref8">[8]</a></sup></figcaption>
+          </figure>
+
+          <h3 id="sec2-1">膨大な分子から候補を絞る</h3>
+          <p>1つ目は、標的のタンパク質に分子がはまるかを計算で調べる virtual screening（仮想スクリーニング）です。分子を1つずつ合成して試すと時間がかかるので、先に計算でふるいにかけます。Sinclair は、米国の St. Jude 小児研究病院のグループと組んでいると話しています<sup class="cite"><a href="#ref8">[8]</a></sup>。</p>
+          <p>ただし、この工程がすべて AI というわけではありません。Sinclair 自身が4月の対談で「一部は AI で、一部は力ずくの計算、ただの数学だ」と説明しています<sup class="cite"><a href="#ref7">[7]</a></sup>。MIT Technology Review も6月に、研究室は試験中の飲み薬を改良するために AI を使い始めたところだと伝えています<sup class="cite"><a href="#ref9">[9]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：docking とは</p>
+            <p>薬の多くは、体の中のタンパク質のくぼみにはまって働きを変えます。docking は、分子をさまざまな向きで標的のくぼみに置いてみて、形や電気的な性質が合うかを点数にする計算です。鍵穴に合いそうな鍵を画面の中で選ぶ作業にたとえられます。点数は目安なので、本当にはまるかどうかは実験で確かめます。</p>
+          </aside>
+
+          <h3 id="sec2-2">細胞が若返ったかを見分ける</h3>
+          <p>2つ目は、細胞の画像から老若を見分けるモデルです。Sinclair は、数百万個の細胞を使って研究室で一から訓練し、3年半から4年ほど取り組んできたと話しています<sup class="cite"><a href="#ref7">[7]</a></sup>。候補が多いほど効果を測る手間が増えるので、見るだけで判定できれば実験が速くなります。このモデルの精度を示す論文は、今回の調査では見つかりませんでした。</p>
+          <p>年齢を測る AI には、論文の草稿が公開されている例が別にあります。Sinclair も著者に入っている2025年9月の査読前の論文で、複数の AI エージェントに解析を任せ、遺伝子の働き方から年齢を推定するモデルを作ったものです。約5万7千件の試料で訓練し、誤差は平均で約4.3歳でした<sup class="cite"><a href="#ref10">[10]</a></sup>。</p>
+
+          <h2 id="sec3">今の飲み薬は AI が見つけたものなのか</h2>
+          <p>アナドル通信は、AI による探索が「すでに飲み薬を生み出し」、早く老化するマウスの動く力を1か月で回復させたと書いています<sup class="cite"><a href="#ref1">[1]</a></sup>。しかし本人の対談での説明は、これと合いません。</p>
+          <p>4月の対談で Sinclair は、マウスを若返らせるときは3種類の化学物質を混ぜて飲ませていると述べ、AI で探しているのは「今ある3つの仕事をする1つの化学物質」だと説明しました<sup class="cite"><a href="#ref7">[7]</a></sup>。8月にも「効く混合物はあるが、1つの分子がほしい」と話しています<sup class="cite"><a href="#ref8">[8]</a></sup>。11月の対談の要約では、3種類の組み合わせは約3年かけて見つけたもので、AI の探索はその標的がわかったあとの作業とされています<sup class="cite"><a href="#ref5">[5]</a></sup>。CzechCrunch も、講演で紹介された混合物を、研究チームが3年前に発表した研究とつなげて説明しています<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+
+          <figure class="fig">
+            <ul class="timeline">
+              <li><b>2023年7月</b>薬の組み合わせで細胞を若返らせる論文を発表。人の細胞で80通りの組み合わせを試した<sup class="cite"><a href="#ref11">[11]</a></sup></li>
+              <li><b>2026年4月</b>3種類の混合物をマウスに飲ませていると説明。それに代わる1つの分子を探し、約80億個を調べたと話す<sup class="cite"><a href="#ref7">[7]</a></sup></li>
+              <li><b>2026年8月</b>探索の対象は1兆個になったと説明。200個に絞り、翌週から細胞で試すと話す<sup class="cite"><a href="#ref8">[8]</a></sup></li>
+              <li><b>2026年10月</b>研究室の大学院生が SL-100 の未発表の結果を研究集会で紹介<sup class="cite"><a href="#ref4">[4]</a></sup></li>
+              <li><b>2026年11月</b>約600億個を調べて、混合物を置き換える1つの分子を探していると説明<sup class="cite"><a href="#ref5">[5]</a></sup></li>
+              <li><b>2026年12月</b>GITEX Summit で650億個を超える分子を調べたと講演<sup class="cite"><a href="#ref1">[1]</a></sup></li>
+            </ul>
+            <figcaption><span class="fig-no">図3</span>薬の組み合わせの研究と AI による探索の経緯</figcaption>
+          </figure>
+
+          <p>報道は、もとからある混合物と AI による後継探しを1つの話にまとめてしまったと見るのが自然です。3種類の分子を選ぶときに AI をまったく使わなかったとまでは言えませんが、使ったという説明も見つかりませんでした。</p>
+          <p>研究の出発点である2023年の論文も、選び方は AI によるものではありません。細胞を初期化することがすでに知られていた化学物質を集め、80通りの混合物を人の細胞で試して、有望な6つを選んでいます<sup class="cite"><a href="#ref11">[11]</a></sup>。論文は AI を、これから探索を広げるための手段として挙げるにとどまります。</p>
+
+          <h2 id="sec4">650億個や160年という数字をどう読めばよいのか</h2>
+          <p>探索の規模や費用は、話す時期と伝える媒体によって大きく違います。元になる論文や資料は公開されていないので、どれが正しいかは外から確かめられません。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>時期と出どころ</th><th>調べた分子の数</th><th>期間と費用</th><th>実験に回す候補</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">4月の対談<sup class="cite"><a href="#ref7">[7]</a></sup></th><td>約80億個</td><td>記載なし</td><td>記載なし</td></tr>
+                <tr><th scope="row">8月の対談<sup class="cite"><a href="#ref8">[8]</a></sup></th><td>1兆個（以前は100億個）</td><td>2か月ほど</td><td>200個</td></tr>
+                <tr><th scope="row">11月の対談の要約<sup class="cite"><a href="#ref5">[5]</a></sup></th><td>約600億個</td><td>記載なし</td><td>記載なし</td></tr>
+                <tr><th scope="row">12月の講演（アナドル通信）<sup class="cite"><a href="#ref1">[1]</a></sup></th><td>650億個超</td><td>数週間、10万ドル</td><td>1,000個</td></tr>
+                <tr><th scope="row">12月の講演（CzechCrunch）<sup class="cite"><a href="#ref2">[2]</a></sup></th><td>650億個超</td><td>数週間、約5万ドル</td><td>記載なし</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図4</span>AI による探索について語られた数字の違い。複数回の探索を別々に語っている可能性もある</figcaption>
+          </figure>
+
+          <h3 id="sec4-1">160年は AI に尋ねた推定</h3>
+          <p>「160年を数週間に」という比較の出どころは、4月の対談でわかります。</p>
+
+          <blockquote>
+            <p>AI のサイトの1つに「AI がなかったころの普通の世界なら、これにどれくらいかかったと思うか」と尋ねました。私のチームなら約160年かかっただろう、という推定でした。</p>
+            <cite>David Sinclair、Impact Theory の対談（2026年4月）の文字起こしの筆者の訳<sup class="cite"><a href="#ref7">[7]</a></sup></cite>
+          </blockquote>
+
+          <p>このとき話題にしていたのは約80億個の探索でしたが、対象が650億個になった12月の講演でも同じ160年が使われています。実際の作業時間を測って比べた数字ではなく、AI の効果を表す目安としても頼りになりません。</p>
+
+          <h3 id="sec4-2">数百億個の規模は計算としては可能</h3>
+          <p>一方で、数百億個という規模そのものは現実離れしていません。St. Jude の Christoph Gorgulla らは2026年9月、690億個の分子を収めたライブラリーを使える AdaptiveFlow を Nature Biotechnology に発表しました<sup class="cite"><a href="#ref12">[12]</a></sup>。病院の発表は、従来の方法より計算の費用を1,000分の1に減らせるとしています<sup class="cite"><a href="#ref13">[13]</a></sup>。</p>
+          <p>AdaptiveFlow は、全部の分子を同じ手間で計算するわけではありません。分子の性質で全体を区切り、有望な区画を優先して調べます<sup class="cite"><a href="#ref12">[12]</a></sup>。Sinclair がこの道具を使ったと書いた資料は見つかりませんでしたが、もし似た方法なら「650億個を調べた」は「650億個を1つずつ詳しく計算した」という意味ではないことになります。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：10万ドルで足りるのかを見積もる</p>
+            <p>2023年の論文では、45億個の docking がクラウドで約1週間、約2万5千ドルで済んでいます<sup class="cite"><a href="#ref14">[14]</a></sup>。単純に比例させると、650億個の総当たりは標的1つあたり約36万ドルです（筆者の計算）。有望な区画に絞る方法を使えば、数週間で10万ドルという説明は計算の面では無理のない水準です。ただし、これは実際に行われたことの証明にはなりません。</p>
+          </aside>
+
+          <h2 id="sec5">計算で選んだ分子はどれくらい当たるのか</h2>
+          <p>規模が大きくても、計算で選んだ分子が効くとは限りません。目安になるのが、2019年に Nature に載った大規模な docking の論文です。選んだ分子を実際に作って試したところ、標的に働いたものは次の割合でした<sup class="cite"><a href="#ref15">[15]</a></sup>。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">docking で選んで合成した分子のうち標的に働いた割合</p>
+              <p class="hbars-meta">棒の長さは割合（100%を右端とした）</p>
+              <div class="hbar"><span class="hbar-label">細菌の酵素 AmpC（44個を合成）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 11"></span></span><span class="hbar-val">11%</span></div>
+              <div class="hbar"><span class="hbar-label">ドーパミン D4 受容体（点数が上位の分子）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 24"></span></span><span class="hbar-val">24%</span></div>
+              <div class="hbar"><span class="hbar-label">ドーパミン D4 受容体（点数が下位の分子）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 0"></span></span><span class="hbar-val">0%</span></div>
+            </div>
+            <figcaption><span class="fig-no">図5</span>2019年の論文での当たりの割合。D4 受容体は549個を合成して試し、点数と当たりやすさの関係を推定した値<sup class="cite"><a href="#ref15">[15]</a></sup></figcaption>
+          </figure>
+
+          <p>計算には候補を濃縮する力がありますが、上位でも多くは外れます。しかも、ここでの「当たり」は標的のタンパク質に働いたという意味です。若返りの薬になるには、その先に細胞での効果・体への吸収・副作用・長く使ったときの安全性という関門があります。</p>
+          <p>Sinclair の探索には、もう1つ難しさがあります。普通は1つの働きを持つ分子を探すところを、1つの分子に3つか4つの働きを持たせようとしている点です<sup class="cite"><a href="#ref8">[8]</a></sup>。どのタンパク質を標的にしているのかも公開されていません。</p>
+
+          <h3 id="sec5-1">混合物のほうも全身での効果は確かめられていない</h3>
+          <p>SL-100 のマウスの結果も、まだ外部の検証を受けていません。10月の発表を紹介した記事によると、早く老化するマウスの寿命は平均で25%以上延びたものの、統計的に意味のある差ではありませんでした<sup class="cite"><a href="#ref4">[4]</a></sup>。11月の対談の要約にある「35%」という数字は、これより大きくなっています<sup class="cite"><a href="#ref5">[5]</a></sup>。</p>
+          <p>別の研究では、似た考え方の7種類の混合物を中年のマウスに与えています。安全な低用量では肝臓と腎臓の推定年齢が変わらず、高用量では体重が急に減って安楽死が必要になりました<sup class="cite"><a href="#ref16">[16]</a></sup>。SL-100 とは違う混合物ですが、細胞での結果が全身でそのまま再現するとは限らないことを示しています。MIT Technology Review も、薬で動物の全身を若返らせる試みはまだうまくいっていないという、ほかの研究チームの見方を伝えています<sup class="cite"><a href="#ref9">[9]</a></sup>。</p>
+
+          <h2 id="sec6">ほかの老化の研究では AI がどこまで進んでいるのか</h2>
+          <p>AI を使った老化や加齢に伴う病気の研究には、結果が論文などで公開されている例もあります。並べると、AI の貢献がどの段階まで確かめられているかの違いが見えます。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>研究</th><th>AI の役割</th><th>確かめた段階</th><th>結果</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">老化した細胞を除く薬の探索（2023年）<sup class="cite"><a href="#ref17">[17]</a></sup></th><td>2,352個の実験結果で訓練し、80万個を超える分子の効果を予測</td><td><span class="st st-mid">マウス</span></td><td>選んだ化合物の1つが、高齢のマウスの腎臓で老化した細胞を減らした</td></tr>
+                <tr><th scope="row">OpenAI と Retro Biosciences（2025年）<sup class="cite"><a href="#ref18">[18]</a></sup></th><td>細胞の初期化に使うタンパク質を設計し直す</td><td><span class="st st-mid">細胞</span></td><td>初期化の目印の量が、もとのタンパク質の50倍を超えた。企業の発表による</td></tr>
+                <tr><th scope="row">Insilico Medicine の rentosertib（2025年）<sup class="cite"><a href="#ref19">[19]</a></sup></th><td>標的を選び、分子を設計する</td><td><span class="st st-ok">人での第2a相</span></td><td>肺が硬くなる病気の患者71人の試験。高い用量の群で肺活量の指標が平均98.4ミリリットル増え、偽薬の群は20.3ミリリットル減った</td></tr>
+                <tr><th scope="row">Sinclair の1つの分子の探索（2026年）<sup class="cite"><a href="#ref8">[8]</a></sup><sup class="cite"><a href="#ref6">[6]</a></sup></th><td>仮想の分子から候補を絞る</td><td><span class="st st-ng">計算</span></td><td>細胞での試験を予定していると説明。結果は公表されていない</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図6</span>老化に関わる AI の研究と確かめた段階</figcaption>
+          </figure>
+
+          <p>いちばん先へ進んでいるのは rentosertib ですが、これは特発性肺線維症という病気の薬で、若返りの薬ではありません。人数の少ない試験で、主な目的は安全性でした<sup class="cite"><a href="#ref19">[19]</a></sup>。AI が関わった薬が人での試験まで進んだ例はあっても、人の全身を若返らせた例はまだないということです。</p>
+
+          <h2 id="sec7">筆者の見立て</h2>
+          <p>Sinclair の研究と AI には、確かに関係があります。ただし「AI が若返りの薬を見つけた」ではなく、「生物学の研究から生まれた薬の候補を、AI で作り直そうとしている」と言うほうが実態に近いと思います。</p>
+          <p>AI が縮めたのは、開発の入り口にあたる候補選びの時間です。160年が数週間になったとしても、動物での試験や人での試験が同じ割合で短くなるわけではありません。老化の研究では効果を見るのに長い時間がかかるので、入り口が速くなるほど、その先の検証がボトルネックになります。これは、当ブログの「<a href="../20261218-claude-conjectures/">Anthropic が Claude の見つけた生物学の「予想」270件を公開</a>」で見た、AI の出す候補に実験が追いつかない状況とよく似ています。</p>
+          <p>Sinclair は Life Biosciences の共同創業者で、研究の成否に利害のある立場です<sup class="cite"><a href="#ref11">[11]</a></sup>。CzechCrunch は、教授が結果を誇張しているという研究者の批判を The Wall Street Journal の報道として紹介し、自分の研究室の考えや結果は一歩先を行くことが多いのでそう見えるのだろうという本人の反論も載せています<sup class="cite"><a href="#ref2">[2]</a></sup>。数字を受け取るときは、こうした点も頭に置く必要があります。今後の報道では、分子の数よりも次の3つに注目すると進み具合を判断しやすくなります。</p>
+          <ul>
+            <li>どのタンパク質を標的に、どんな方法で探索したのかを書いた論文が出るか</li>
+            <li>AI が選んだ分子を細胞や動物で試した結果が、外れた数も含めて公開されるか</li>
+            <li>ほかの研究室が同じ結果を再現できるか</li>
+          </ul>
+
+          <section class="sources">
+            <h2>出典</h2>
+            <p class="post-note">確認日はすべて2026年12月25日。引用の日本語は筆者の訳です。本文の [番号] は下の一覧の番号に対応し、各項目の「本文：」に、その出典を使った主張を書いています。</p>
+            <ol class="ref-list">
+              <li id="ref1">Gökhan Ergöçün「<a href="https://www.aa.com.tr/en/economy/anti-aging-pill-moves-closer-as-ai-cuts-160-years-of-lab-work-to-weeks-harvard-geneticist/4150467" rel="noopener" target="_blank">Anti-aging pill moves closer as AI cuts 160 years of lab work to weeks: Harvard geneticist</a>」アナドル通信（2026年12月7日）<span class="ref-use">本文：12月の講演の内容、650億個・160年・数週間・10万ドル・1,000個、老化の仮説、遺伝子を全身に届ける難しさ、飲み薬とマウスの結果</span></li>
+              <li id="ref2">Michaela Prešinská「<a href="https://cc.cz/omlazovaci-napoj-pro-lidi-harvardsky-genetik-hlasi-prulom-v-longevity-a-slibuje-seniorum-telo-tricatnika/" rel="noopener" target="_blank">Omlazovací nápoj pro lidi? Harvardský genetik hlásí průlom v longevity a slibuje seniorům tělo třicátníka</a>」CzechCrunch（2026年12月13日、チェコ語）<span class="ref-use">本文：12月の講演の内容、650億個・160年・数週間・約5万ドル、混合物と3年前の研究とのつながり、研究者の批判と本人の反論</span></li>
+              <li id="ref3">ClinicalTrials.gov「<a href="https://clinicaltrials.gov/study/NCT07290244" rel="noopener" target="_blank">NCT07290244</a>」<span class="ref-use">本文：ER-100 の第1相試験の目的と予定人数</span></li>
+              <li id="ref4">Renue By Science「<a href="https://renuebyscience.com/blogs/scientific-evidence-library/sl-100-cellular-reprogramming-early-data" rel="noopener" target="_blank">A Pill to Make Cells Younger? What We Know About SL-100</a>」（サプリメントの販売会社のブログ。研究集会での発表と Endpoints News の報道の紹介）<span class="ref-use">本文：SL-100 の成分が非公開で結果が未発表であること、10月の発表、マウスの寿命の結果と統計、人での試験の登録がないこと</span></li>
+              <li id="ref5">Dealroom「<a href="https://dealroom.co/news/talk-svdww-tW3Ys-david-sinclair-on-er-100s-first-human-data-a-longevity-pill-and-why-esca/" rel="noopener" target="_blank">David Sinclair on ER-100's first human data, a longevity pill</a>」（2026年11月の Moonshots の対談の要約）<span class="ref-use">本文：3種類の組み合わせを約3年かけて見つけたこと、約600億個の探索、1つの分子に置き換える目標、寿命35%</span></li>
+              <li id="ref6">NAD.com「<a href="https://www.nad.com/news/david-sinclairs-age-reversal-pill-sl-100-could-enter-human-trials-in-2027" rel="noopener" target="_blank">David Sinclair’s Age-Reversal Pill SL-100 Could Enter Human Trials in 2027</a>」（2026年12月10日、15日更新）<span class="ref-use">本文：AI で3種類の分子を置き換える1つの分子を探している途中であること</span></li>
+              <li id="ref7">The Singju Post「<a href="https://singjupost.com/transcript-160-years-of-aging-research-w-dr-david-sinclair-impact-theory/" rel="noopener" target="_blank">160 Years of Aging Research w/ Dr. David Sinclair @ Impact Theory</a>」（2026年4月の対談の非公式の文字起こし）<span class="ref-use">本文：約80億個の探索、160年という推定の出どころ、AI と力ずくの計算、細胞の画像のモデル、3種類の混合物と1つの分子の区別</span></li>
+              <li id="ref8">The Singju Post「<a href="https://singjupost.com/transcript-of-david-sinclair-interview-joe-rogan-experience-2537/" rel="noopener" target="_blank">Transcript of David Sinclair Interview: Joe Rogan Experience #2537</a>」（2026年8月の対談の非公式の文字起こし）<span class="ref-use">本文：St. Jude のグループとの協力、1兆個から200個への絞り込み、細胞での試験の予定、画像での判定、1つの分子に3つか4つの働きを求める難しさ</span></li>
+              <li id="ref9">Antonio Regalado「<a href="https://www.technologyreview.com/2026/06/09/1138545/david-sinclair-plans-to-test-whole-body-rejuvenation-drugs-in-the-xprize-competition/" rel="noopener" target="_blank">David Sinclair plans to test whole-body rejuvenation drugs in the XPrize competition</a>」MIT Technology Review（2026年6月9日。無料で読める範囲）<span class="ref-use">本文：飲み薬の改良に AI を使い始めたこと、薬で動物の全身を若返らせる試みについての、ほかの研究チームの見方</span></li>
+              <li id="ref10">「<a href="https://doi.org/10.1101/2025.09.08.674588" rel="noopener" target="_blank">Guided multi-agent AI invents highly accurate, uncertainty-aware transcriptomic aging clocks</a>」bioRxiv（2025年9月12日、査読前。要旨を読んだ）<span class="ref-use">本文：AI エージェントが作った年齢の推定モデル、試料の数と誤差</span></li>
+              <li id="ref11">Jae-Hyun Yang ほか「<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10373966/" rel="noopener" target="_blank">Chemically induced reprogramming to reverse cellular aging</a>」Aging（2023年7月12日）<span class="ref-use">本文：化学物質の選び方、80通りと6つの組み合わせ、AI を今後の手段として挙げていること、Sinclair の利益相反の開示</span></li>
+              <li id="ref12">Cecchini ほか「<a href="https://doi.org/10.1038/s41587-026-03217-x" rel="noopener" target="_blank">AI-enhanced adaptive virtual screening of large libraries for ligand discovery</a>」Nature Biotechnology（2026年9月1日。要旨を読んだ）<span class="ref-use">本文：690億個のライブラリーと有望な区画を優先する方法</span></li>
+              <li id="ref13">St. Jude Children's Research Hospital「<a href="https://www.eurekalert.org/news-releases/1142330" rel="noopener" target="_blank">AI-informed AdaptiveFlow redefines large-scale cloud computing for drug discovery</a>」（2026年9月1日）<span class="ref-use">本文：計算の費用を1,000分の1に減らすという説明、Gorgulla の役割</span></li>
+              <li id="ref14">Tingle・Irwin「<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10170500/" rel="noopener" target="_blank">Large-Scale Docking in the Cloud</a>」Journal of Chemical Information and Modeling（2023年4月18日。要旨を読んだ）<span class="ref-use">本文：45億個の docking の期間と費用</span></li>
+              <li id="ref15">Jiankun Lyu ほか「<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6383769/" rel="noopener" target="_blank">Ultra-large library docking for discovering new chemotypes</a>」Nature（2019年2月6日）<span class="ref-use">本文：docking で選んだ分子の当たりの割合</span></li>
+              <li id="ref16">Mitchell W. ほか「<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12835892/" rel="noopener" target="_blank">In Vivo Chemical Reprogramming Is Associated With a Toxic Accumulation of Lipid Droplets Hindering Rejuvenation</a>」Aging Cell（2026年2月1日）<span class="ref-use">本文：7種類の混合物をマウスに与えた結果</span></li>
+              <li id="ref17">Felix Wong ほか「<a href="https://doi.org/10.1038/s43587-023-00415-z" rel="noopener" target="_blank">Discovering small-molecule senolytics with deep neural networks</a>」Nature Aging（2023年5月4日。要旨を読んだ）<span class="ref-use">本文：老化した細胞を除く化合物の探索の規模と結果</span></li>
+              <li id="ref18">OpenAI「<a href="https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences" rel="noopener" target="_blank">Accelerating life sciences research</a>」（2025年8月22日）<span class="ref-use">本文：初期化に使うタンパク質の設計と50倍という結果</span></li>
+              <li id="ref19">「<a href="https://doi.org/10.1038/s41591-025-03743-2" rel="noopener" target="_blank">A generative AI-discovered TNIK inhibitor for idiopathic pulmonary fibrosis: a randomized phase 2a trial</a>」Nature Medicine（2025年6月3日）<span class="ref-use">本文：rentosertib の試験の人数、主な目的、肺活量の指標の変化</span></li>
+            </ol>
+            <p class="post-note">この記事の下調べと下書きには、Anthropic の Claude を使いました。2本の対談は非公式の文字起こしで読んだもので、音声とは照合していません。「筆者の見立て」は筆者の意見です。</p>
+          </section>
+        </div>
+
+        <footer class="post-foot">
+          <a href="../">← ブログの記事一覧へ</a>
+        </footer>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>

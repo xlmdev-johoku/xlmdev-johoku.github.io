@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>Google の CellGemma は細胞の薬への反応をどこまで予測できるのか ―― 「平均に勝てない」を破った仕組みと公開から3週間で出た検証 | XLM開発会議 城北支部</title>
+  <meta name="description" content="Google DeepMind が2026年12月1日に公開した CellGemma は、薬や遺伝子の操作に細胞がどう反応するかを予測するオープンなモデルです。この分野が越えられなかった「集団の平均」という基準をどう破ったのか、実験での検証はどこまで進んだのかを一次資料で確かめます。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google の CellGemma は細胞の薬への反応をどこまで予測できるのか ―― 「平均に勝てない」を破った仕組みと公開から3週間で出た検証 | XLM開発会議 城北支部">
+  <meta property="og:description" content="Google DeepMind が2026年12月1日に公開した CellGemma は、薬や遺伝子の操作に細胞がどう反応するかを予測するオープンなモデルです。この分野が越えられなかった「集団の平均」という基準をどう破ったのか、実験での検証はどこまで進んだのかを一次資料で確かめます。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/blog/20261225-cellgemma/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/blog-20261225-cellgemma.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="Google の CellGemma は細胞の薬への反応をどこまで予測できるのか ―― 「平均に勝てない」を破った仕組みと公開から3週間で出た検証">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/blog/20261225-cellgemma/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../../contents/">コンテンツ</a>
+        <a href="../" aria-current="page">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article>
+      <header class="section page-head post-head">
+        <div class="wrap">
+          <div class="post-head-in">
+            <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">ブログ</a></p>
+            <p class="content-meta"><time datetime="2026-12-25">2026.12.25</time><span class="content-tag">解説</span></p>
+            <h1>Google の CellGemma は細胞の薬への反応をどこまで予測できるのか ―― 「平均に勝てない」を破った仕組みと公開から3週間で出た検証</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-paper">
+      <div class="wrap">
+        <div class="post-body">
+          <div class="keypoints">
+            <p class="keypoints-title">この記事の要点</p>
+            <ul>
+              <li>Google DeepMind が2026年12月1日に公開した CellGemma は、薬や遺伝子の操作に細胞がどう反応するかを予測する言語モデルです。重みは Apache 2.0 で公開されていて、1枚の GPU を積んだワークステーションで動きます<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup>。</li>
+              <li>この分野には「細胞ごとの予測が、全細胞の平均を答えるだけの単純な基準に勝てない」という問題がありました。発表の核心は、32の評価すべてでその基準を上回った最初の広い範囲を扱うモデルだ、という点です<sup class="cite"><a href="#ref3">[3]</a></sup>。</li>
+              <li>仮想のスクリーニングで選んだ薬を実験で試すと、5つのうち3つが狙いどおりに甲状腺がんの細胞の目印を増やし、免疫細胞が殺せるようになりました。ただし効き方は細胞株によって違います<sup class="cite"><a href="#ref3">[3]</a></sup>。</li>
+              <li>公開から3週間で、外部の研究者による査読前の検証が複数出ています。学習の範囲から外れた場面では成績が落ちる、出力の多くが入力によらない固定の部分だ、といった報告です<sup class="cite"><a href="#ref4">[4]</a></sup><sup class="cite"><a href="#ref5">[5]</a></sup><sup class="cite"><a href="#ref6">[6]</a></sup>。</li>
+            </ul>
+          </div>
+
+          <p class="post-note">この記事は2026年12月25日時点の情報です。</p>
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">目次</p>
+            <ol>
+              <li><a href="#sec1">何が公開されたのか</a></li>
+              <li><a href="#sec2">細胞の反応を予測するとはどういうことか</a></li>
+              <li><a href="#sec3">これまでのモデルは何に負けていたのか</a></li>
+              <li><a href="#sec4">CellGemma が変えた3つの点</a></li>
+              <li><a href="#sec5">成績をどう読むか</a></li>
+              <li><a href="#sec6">言語モデルの部分はどれだけ効いているのか</a></li>
+              <li><a href="#sec7">データは量より幅が効くという結果</a></li>
+              <li><a href="#sec8">仮想スクリーニングから実験室へ</a></li>
+              <li><a href="#sec9">公開から3週間で出てきた検証</a></li>
+              <li><a href="#sec10">筆者の見立て</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="sec1">何が公開されたのか</h2>
+          <p>Google DeepMind は2026年12月1日、CellGemma というモデルを公開しました<sup class="cite"><a href="#ref1">[1]</a></sup>。人の細胞に薬を加えたり遺伝子の働きを止めたりしたときに、細胞の中で働く遺伝子の顔ぶれがどう変わるかを予測します。土台は同社の小型の言語モデル Gemma 4 E4B で<sup class="cite"><a href="#ref7">[7]</a></sup>、重みは Apache 2.0 のライセンスで誰でもダウンロードできます<sup class="cite"><a href="#ref2">[2]</a></sup>。クラウドの大きな計算機を借りなくても、1枚の GPU を積んだワークステーションで動く大きさだというのが、発表が強調している点です<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
+          <p>技術報告は92ページあり、査読前のプレプリントとしても公開されています<sup class="cite"><a href="#ref3">[3]</a></sup><sup class="cite"><a href="#ref8">[8]</a></sup>。Google DeepMind のほか、ペンシルベニア大学とミシガン大学の研究者が著者に並んでいます。実験での検証はペンシルベニア大学側が担当しました<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>項目</th><th>中身</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">土台のモデル</th><td>Gemma 4 E4B。総パラメータ8B、有効パラメータ4.5B、42層、扱える文脈は16Kトークン<sup class="cite"><a href="#ref2">[2]</a></sup></td></tr>
+                <tr><th scope="row">学習データ</th><td>5億6,400万を超える細胞のプロファイル、5,000億トークン。そのあと10のデータセットで追加学習した。内訳は1万5,905種類の介入、235の細胞株、20の組織<sup class="cite"><a href="#ref3">[3]</a></sup></td></tr>
+                <tr><th scope="row">扱える介入</th><td>低分子の薬、CRISPR による遺伝子の操作、サイトカイン、患者の腫瘍のデータの4種類<sup class="cite"><a href="#ref1">[1]</a></sup></td></tr>
+                <tr><th scope="row">入力</th><td>細胞の今の状態（よく働いている遺伝子の名前を上位1,000個並べたもの）、介入の中身（薬なら名前・SMILES・濃度）、学習から求めた平均的な反応<sup class="cite"><a href="#ref2">[2]</a></sup></td></tr>
+                <tr><th scope="row">出力</th><td>平均的な反応からのずれが大きい遺伝子の順位つきの一覧。上がるものに「+」、下がるものに「-」を付けた形<sup class="cite"><a href="#ref2">[2]</a></sup></td></tr>
+                <tr><th scope="row">公開</th><td>Apache 2.0。Hugging Face でのダウンロードは公開から約3週間で3万5千件を超えた<sup class="cite"><a href="#ref2">[2]</a></sup></td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図1</span>CellGemma の仕様。SMILES は分子の構造を文字列で書く記法</figcaption>
+          </figure>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：細胞の状態を「文」として書く</p>
+            <p>細胞の中では、遺伝子ごとに働きの強さが違います。これを全遺伝子について測ったものがトランスクリプトームで、細胞の状態を表す数字の並びになります。CellGemma はこれを、よく働いている順に遺伝子の名前を並べた cell sentence という文に変えて読み込みます<sup class="cite"><a href="#ref2">[2]</a></sup>。言語モデルにとっては、遺伝子の名前が単語、細胞が文になるわけです。</p>
+          </aside>
+
+          <h2 id="sec2">細胞の反応を予測するとはどういうことか</h2>
+          <p>薬は細胞の中で1つのことだけをするわけではありません。狙った標的を叩くと、つながった多くの経路に反応が広がり、しかもその広がり方は細胞の種類によって変わります<sup class="cite"><a href="#ref1">[1]</a></sup>。技術報告は、臨床試験に進んだ薬の候補の9割以上が失敗し、その理由の多くが「狙った仕組みが患者の細胞では病気の生物学を変えなかった」ことにある、と指摘しています<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+          <p>人の遺伝子は2万ほどあり、薬の候補は無数にあります。これを細胞の種類や病気の状態と掛け合わせると、実験で試せる組み合わせは全体のごく一部にしかなりません<sup class="cite"><a href="#ref3">[3]</a></sup>。そこで、測っていない組み合わせの反応を計算で埋められないか、という発想が出てきます。CellGemma が答えようとしているのはこの問いです。</p>
+
+          <figure class="fig">
+            <ol class="flow">
+              <li class="flow-step">
+                <span class="flow-name">細胞の今の状態を渡す</span>
+                <span class="flow-desc">何も加えていない細胞で、よく働いている遺伝子の上位1,000個を順に並べた文にする</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-name">何をするかを渡す</span>
+                <span class="flow-desc">薬なら名前・分子構造・濃度。遺伝子の操作やサイトカインなら、その遺伝子と関係の深いタンパク質を STRING から取って文にしたもの</span>
+              </li>
+              <li class="flow-step is-trusted">
+                <span class="flow-badge">モデルが書く部分</span>
+                <span class="flow-name">平均からのずれを書き出す</span>
+                <span class="flow-desc">同じ介入をしたときの平均的な反応をあらかじめ渡しておき、そこからのずれが大きい遺伝子だけを、上がる・下がるの符号つきで順に並べる</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-name">数値に戻す</span>
+                <span class="flow-desc">ExpressionDecoder という小さなモデルが、遺伝子の並びを実際の発現量の変化に変換する。これはデータセットごとに別々に用意されている</span>
+              </li>
+            </ol>
+            <figcaption><span class="fig-no">図2</span>CellGemma の入力から出力まで<sup class="cite"><a href="#ref2">[2]</a></sup><sup class="cite"><a href="#ref9">[9]</a></sup></figcaption>
+          </figure>
+
+          <h2 id="sec3">これまでのモデルは何に負けていたのか</h2>
+          <p>この分野には、長いあいだ気まずい事実がありました。手の込んだ深層学習のモデルを作っても、「その薬を加えたときに細胞たちが平均してどう動いたか」をそのまま答える単純な基準に勝てなかったのです。技術報告はこの基準を mean shift と呼び、独立した評価では深層学習が線形のモデルに安定して勝てないこと、基盤モデルの埋め込みが主成分分析に確実には勝てないことを挙げています<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+          <p>なぜ平均がこれほど強いかというと、細胞のストレス応答や代謝の変化のように、どの細胞でも似たように起きる反応が、観測される変化のかなりの部分を占めるからです<sup class="cite"><a href="#ref3">[3]</a></sup>。平均を答えておけば、その共通部分は当たります。しかし薬を選ぶ場面で知りたいのは、むしろ共通部分から外れたところです。この細胞株では効くのか、この患者の腫瘍では抵抗性が出るのか、という問いは平均では答えられません。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：正規化回復率という物差し</p>
+            <p>同じ実験を2回やっても、測定値は完全には一致しません。この再現のばらつきが、予測の精度の上限になります。技術報告の正規化回復率（Normalized Recovery）は、「何も変わらないと答えた場合」を0、「実験の再現性で決まる上限」を1として、予測がどこまで届いたかを測る物差しです<sup class="cite"><a href="#ref3">[3]</a></sup>。データセットごとに上限が違っても比べられるようにするための工夫で、以下の%はこの物差しの値です。</p>
+          </aside>
+
+          <h2 id="sec4">CellGemma が変えた3つの点</h2>
+          <p>CellGemma の発想は、平均に勝とうとするのをやめて、平均を前提として配ってしまうことです。モデルには最初から平均的な反応を渡しておき、そこからのずれ（残差）だけを書かせます<sup class="cite"><a href="#ref3">[3]</a></sup>。モデルの能力を、平均ではすくえない細胞ごとの違いに集中させるという考え方です。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>工夫</th><th>中身</th><th>狙い</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">残差を書かせる</th><td>平均的な反応を入力に添え、そこからのずれだけを出力させる</td><td>どの薬でも似たように起きる共通の反応を、モデルが学び直さずに済む</td></tr>
+                <tr><th scope="row">遺伝子を1つの単語にする</th><td>Gemma 4 の語彙に、人のタンパク質をつくる遺伝子1万9,881個ぶんのトークンを足した</td><td>ふつうの言語モデルは遺伝子の名前を意味のない断片に割ってしまう。これを避け、同時に入力を短くできる</td></tr>
+                <tr><th scope="row">効果を大きく言いすぎたら強く罰する</th><td>遺伝子の並びを数値に戻す ExpressionDecoder を、過大評価に50倍の重みをかけた目的関数で学習させた</td><td>変化のない大多数の遺伝子に引きずられず、本当に動いた遺伝子の変化の大きさを合わせる</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図3</span>技術報告が挙げる3つの設計上の工夫<sup class="cite"><a href="#ref3">[3]</a></sup><sup class="cite"><a href="#ref1">[1]</a></sup></figcaption>
+          </figure>
+
+          <h2 id="sec5">成績をどう読むか</h2>
+          <p>評価は10のデータセットにまたがる32の設定で行われました<sup class="cite"><a href="#ref3">[3]</a></sup>。設定は「何を学習から隠したか」で分かれています。見たことのない薬・作用機序・細胞株・ドナーのほか、2つの遺伝子を同時に操作してどちらも学習になかった場合などがあります。隠し方をはっきり分けるのは、よく似た薬が学習に残っていると実力より高く見えてしまうからです<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">正規化回復率の比較（Pearson Δ、32設定の平均）</p>
+              <p class="hbars-meta">1.0 は実験の再現性で決まる上限。Rhaister は32設定のうち13でしか動かせない</p>
+              <div class="hbar"><span class="hbar-label">CellGemma（32設定）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 48.9"></span></span><span class="hbar-val">48.9%</span></div>
+              <div class="hbar"><span class="hbar-label">Rhaister（動かせる13設定のみ）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 42.9"></span></span><span class="hbar-val">42.9%</span></div>
+              <div class="hbar"><span class="hbar-label">mean shift（学習しない基準）</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 32.7"></span></span><span class="hbar-val">32.7%</span></div>
+              <div class="hbar"><span class="hbar-label">TxPert（公開モデルで最強、30設定）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 30.8"></span></span><span class="hbar-val">30.8%</span></div>
+            </div>
+            <figcaption><span class="fig-no">図4</span>主な比較。Rhaister は深層学習ではなく要約統計量による手法で、学習で見た介入にしか使えない<sup class="cite"><a href="#ref3">[3]</a></sup></figcaption>
+          </figure>
+
+          <p>数字そのものより重要なのは、比べた8つの既存手法のうち、32設定の平均で mean shift を上回ったものが1つもなかったという事実です<sup class="cite"><a href="#ref3">[3]</a></sup>。最も強い公開モデルの TxPert でも30.8%で、基準の32.7%に届いていません。設定ごとに見ると、CellGemma は32設定のすべてで mean shift を上回りました。TxPert は30設定のうち10、GEARS は16設定のうち0です<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+          <p>一方で、CellGemma がすべての物差しで勝っているわけではありません。技術報告は19の指標のうち13で首位だとしたうえで、残る6つが ROC-AUC のようなゲノム全体の順位づけを見る指標であることを認めています<sup class="cite"><a href="#ref3">[3]</a></sup>。CellGemma は上位の遺伝子だけを書き出す仕組みなので、書かれなかった遺伝子は変化なしとして扱われ、全体を並べる指標では不利になります。この弱点は、後述する外部の検証でも突かれました。</p>
+
+          <h2 id="sec6">言語モデルの部分はどれだけ効いているのか</h2>
+          <p>ここで気になるのは、「平均を渡す」という仕掛けだけで勝っているのではないか、という疑いです。もしそうなら、巨大な言語モデルは要りません。技術報告はこの点を自分で検証していて、同じ平均の情報を与えた単純なニューラルネットワーク（MLP Residual）と比べています<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">残差の仕掛けだけで説明できるか（正規化回復率、32設定）</p>
+              <p class="hbars-meta">どれも同じ32設定で評価した値</p>
+              <div class="hbar"><span class="hbar-label">CellGemma</span><span class="hbar-track"><span class="hbar-fill" style="--v: 48.9"></span></span><span class="hbar-val">48.9%</span></div>
+              <div class="hbar"><span class="hbar-label">MLP Residual（同じ平均を渡した単純なモデル）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 40.4"></span></span><span class="hbar-val">40.4%</span></div>
+              <div class="hbar"><span class="hbar-label">mean shift</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 32.7"></span></span><span class="hbar-val">32.7%</span></div>
+              <div class="hbar"><span class="hbar-label">MLP（平均を渡さない単純なモデル）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 20.5"></span></span><span class="hbar-val">20.5%</span></div>
+            </div>
+            <figcaption><span class="fig-no">図5</span>平均の情報を渡すだけで20.5%から40.4%に上がるが、CellGemma はそこからさらに8.5ポイント高い<sup class="cite"><a href="#ref3">[3]</a></sup></figcaption>
+          </figure>
+
+          <p>結果は、平均を渡すだけで単純なモデルが20.5%から40.4%へと倍近く上がり、CellGemma はそこからさらに8.5ポイント高い、というものでした。32設定のうち30で CellGemma が上回っています<sup class="cite"><a href="#ref3">[3]</a></sup>。仕掛けの効果は大きいが、それだけではない、というのが開発元の主張です。この主張には外部から異論が出ていて、第9節で触れます。</p>
+          <p>遺伝子の操作とサイトカインを扱う16の設定では、入力に添える STRING の情報も効いています。標的の遺伝子と関係の深いタンパク質20個を並べた文を外すと、変化の大きさを見る指標では55.2%から37.7%へ落ちました<sup class="cite"><a href="#ref3">[3]</a></sup>。学習で一度も操作していない遺伝子を予測するとき、その遺伝子の「知り合い」の名前が手がかりになるという理屈です。</p>
+
+          <h2 id="sec7">データは量より幅が効くという結果</h2>
+          <p>技術報告でいちばん示唆的なのは、データの集め方についての実験だと思います。学習データを5%・10%・25%に減らすとき、減らし方を3通り試しました。どの介入も細胞株も残したまま観測回数だけ減らす方法（深さを削る）、介入の種類を減らす方法、細胞株の種類を減らす方法（どちらも幅を削る）です<sup class="cite"><a href="#ref3">[3]</a></sup>。計算量は同じに揃えてあります。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">学習データを5%に減らしたときの正規化回復率</p>
+              <p class="hbars-meta">減らし方ごとの比較。いちばん下は全データを使った場合</p>
+              <div class="hbar"><span class="hbar-label">全データ（100%）</span><span class="hbar-track"><span class="hbar-fill" style="--v: 48.9"></span></span><span class="hbar-val">48.9%</span></div>
+              <div class="hbar"><span class="hbar-label">5%・観測回数だけ減らす</span><span class="hbar-track"><span class="hbar-fill" style="--v: 45.3"></span></span><span class="hbar-val">45.3%</span></div>
+              <div class="hbar"><span class="hbar-label">5%・細胞株の種類を減らす</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 44.8"></span></span><span class="hbar-val">44.8%</span></div>
+              <div class="hbar"><span class="hbar-label">5%・介入の種類を減らす</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 41.6"></span></span><span class="hbar-val">41.6%</span></div>
+            </div>
+            <figcaption><span class="fig-no">図6</span>同じ量でも、何を削るかで結果が変わる<sup class="cite"><a href="#ref3">[3]</a></sup></figcaption>
+          </figure>
+
+          <p>観測回数を削っただけなら、5%でも45.3%あり、全データの48.9%との差は3.6ポイントにとどまりました。20倍のデータを足して得られるのはこれだけ、ということになります。これに対して介入の種類を削ると41.6%まで落ち、遺伝子の操作の設定では mean shift の基準さえ下回りました<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+          <p>この結果は、実験計画への提案としても読めます。同じ条件を何度も測り直すより、違う薬・違う細胞を少しずつでも広く測るほうが、予測できる範囲を広げるには効く、ということです。技術報告はさらに、幅を削ったデータは学習時の損失こそ下がるのに汎化は悪い、と書いています<sup class="cite"><a href="#ref3">[3]</a></sup>。狭いデータは当てはめやすいだけで、情報が多いわけではないという指摘です。</p>
+
+          <h2 id="sec8">仮想スクリーニングから実験室へ</h2>
+          <p>ベンチマークの点数がよいことと、実験室で役に立つことは別です。技術報告はこの隔たりを埋めるために、学習にも評価にも入っていない介入を対象にした検証を行いました<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+          <p>題材は CAR T 細胞療法です。がん細胞の表面にある目印を手がかりに免疫細胞ががんを攻撃する治療ですが、目印が少ないがんには効きません。そこで「薬で目印を増やせば効くようになるのではないか」という仮説を立て、GPNMB という目印を増やす薬を CellGemma に探させました<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：CAR T 細胞と抗原</p>
+            <p>CAR T 細胞療法は、患者の T 細胞を取り出し、特定の目印（抗原）をつかむ受容体を作るよう遺伝子を加えて戻す治療です。血液のがんでは成果を上げてきましたが、固形がんでは効きにくく、理由の1つが抗原の少なさです。この研究では甲状腺がんの細胞株のうち、GPNMB がほとんど出ていない3種類を選んでいます<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+          </aside>
+
+          <figure class="fig">
+            <ol class="flow">
+              <li class="flow-step">
+                <span class="flow-name">仮想の遺伝子スクリーニング</span>
+                <span class="flow-desc">3つの細胞株それぞれで、1万9,880個の遺伝子を1つずつ止めたらどうなるかを予測する</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-name">仮想の化合物スクリーニング</span>
+                <span class="flow-desc">同じ細胞株に1万5,000種類の化合物を加えたらどうなるかを予測する。どちらも1条件につき10回繰り返し、全体で100万を超える予測を作った</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-name">2つの結果を突き合わせる</span>
+                <span class="flow-desc">「ある遺伝子を止めると GPNMB が増える」という予測と、「その遺伝子を標的とする薬で GPNMB が増える」という予測の両方がそろう候補を優先する</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-name">安全性と入手しやすさで絞る</span>
+                <span class="flow-desc">公開データベースで細胞を無差別に殺す化合物と、生存に必須の遺伝子を外し、手に入らない分子も除く</span>
+              </li>
+              <li class="flow-step is-trusted">
+                <span class="flow-badge">実験で確かめた部分</span>
+                <span class="flow-name">上位10件から5つを選んで試す</span>
+                <span class="flow-desc">標的の種類が重ならないように5つを選び、48時間処理したあとに細胞の表面の GPNMB を測り、さらに CAR T 細胞と一緒に培養した</span>
+              </li>
+            </ol>
+            <figcaption><span class="fig-no">図7</span>GPNMB を増やす薬を探した手順<sup class="cite"><a href="#ref3">[3]</a></sup></figcaption>
+          </figure>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>化合物</th><th>想定される標的</th><th>表面の GPNMB</th><th>CAR T 細胞による殺傷</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">NVP-BHG712</th><td>EPHA2</td><td><span class="st st-ok">3株すべてで増えた</span>。濃度を上げるほど増えた</td><td>B-CPAP と IHH-4 で大きく増強した。TPC-1 では目印が増えても殺傷は増えなかった</td></tr>
+                <tr><th scope="row">マリマスタット</th><td>MMP2</td><td><span class="st st-mid">B-CPAP でのみ増えた</span></td><td>B-CPAP でのみ増強した</td></tr>
+                <tr><th scope="row">DMH-1</th><td>BMPR1B</td><td><span class="st st-mid">B-CPAP でのみ増えた</span></td><td>B-CPAP でのみ増強した</td></tr>
+                <tr><th scope="row">テサグリタザル</th><td>PPARA</td><td><span class="st st-ng">変化なし</span></td><td>試していない</td></tr>
+                <tr><th scope="row">TGX-221</th><td>PIK3CB</td><td><span class="st st-ng">変化なし</span></td><td>試していない</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図8</span>実験で試した5つの化合物と結果。細胞株は B-CPAP・IHH-4・TPC-1 の3つ<sup class="cite"><a href="#ref3">[3]</a></sup></figcaption>
+          </figure>
+
+          <p>いちばん印象的なのは NVP-BHG712 で、予測の順位も1位でした<sup class="cite"><a href="#ref3">[3]</a></sup>。もともと CAR T 細胞がまったく歯が立たなかった IHH-4 の細胞が、この薬で前処理するだけで強く攻撃されるようになっています。薬だけでも CAR T 細胞だけでも効かず、組み合わせて初めて効いたという形です。</p>
+          <p>ただし成功率を冷静に見ると、5つ試して表面の目印が増えたのは3つ、CAR T 細胞の効き目が3つの細胞株すべてで増したものはありません。TPC-1 では目印が増えたのに殺傷は増えませんでした<sup class="cite"><a href="#ref3">[3]</a></sup>。実験はドナー2人ぶんの T 細胞と2回の反復で行われていて、細胞株での原理実証の段階です。著者自身も、健康な組織でも同じ目印が増えてしまう危険が残ること、より複雑な腫瘍や免疫の環境では未確認であることを限界として挙げています<sup class="cite"><a href="#ref3">[3]</a></sup>。モデルカードも、臨床の判断に使ってはならないと明記しています<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+
+          <h2 id="sec9">公開から3週間で出てきた検証</h2>
+          <p>重みが公開されたことで、外部の研究者が自分で動かして確かめられるようになりました。実際、12月に入ってから査読前のプレプリントが相次いで出ています。以下はどれも bioRxiv に投稿された段階のもので、筆者が読んだのは要旨です。本文は bioRxiv の全文ページが自動の取得を断るため確認できていません。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>報告</th><th>何を調べたか</th><th>主な主張</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ポルト大学<sup class="cite"><a href="#ref6">[6]</a></sup></th><td>公開された表と重み、学習データの構成を突き合わせた</td><td>ベンチマークでの優位のうち79.39%は、ベースラインに与えなかった事前情報と補正の与え方で説明でき、言語モデル本体の寄与は残りだと主張する</td></tr>
+                <tr><th scope="row">ハノイ医科大学<sup class="cite"><a href="#ref4">[4]</a></sup></th><td>学習の範囲外にあたる5つの集団、22万5,517細胞で事前登録した検証を行った</td><td>CellGemma は mean shift と Geneformer を下回った。同じ入力への答えの揺れも大きい</td></tr>
+                <tr><th scope="row">温州医科大学<sup class="cite"><a href="#ref5">[5]</a></sup></th><td>カドミウムへの反応を、独立したラットの細胞の測定を正解として調べた</td><td>予測で「下がる」とされた遺伝子の中央値58%が、入力によらずデコーダが必ず挙げる固定の1,000遺伝子だった</td></tr>
+                <tr><th scope="row">温州医科大学<sup class="cite"><a href="#ref10">[10]</a></sup></th><td>学習範囲の中で、プロンプトの濃度だけを6段階に変えた</td><td>濃度を変えると出力は大きく変わるが、その濃度での実測によく合うようにはならなかった</td></tr>
+                <tr><th scope="row">ブラウン大学<sup class="cite"><a href="#ref11">[11]</a></sup></th><td>診断に使う135の遺伝子について、プロンプトに名前が出る場合と出ない場合を比べた</td><td>よく働いている遺伝子かどうかで当たり方が決まり、プロンプトに名前を書き足しても変わらない。1つの答えを得るのに H100 で106秒から410秒かかる</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図9</span>外部の研究者による査読前の検証。2026年12月25日時点で筆者が確認できたもの</figcaption>
+          </figure>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：プレプリントの扱い</p>
+            <p>bioRxiv に出た論文は査読を受けていません。図9に挙げたものも、専門家の審査を通ったわけではなく、第三者による追試も済んでいません。ポルト大学の報告は単著で、分量も主張も大きいものです。一方で、公開された重みを使って誰でも検証でき、その結果が数週間で公開の場に出てくること自体は、オープンな公開の利点だと言えます。</p>
+          </aside>
+
+          <p>これらの指摘は、互いに性質が違います。ハノイ医科大学と温州医科大学の検証は学習の範囲から外れた場面を扱っていて、開発元が主張した32設定の成績と正面からぶつかるものではありません。技術報告自身も、学習データが培養したがん細胞と免疫細胞に偏っていて、ほかの組織や病気への一般化は確かめられていないと認めています<sup class="cite"><a href="#ref3">[3]</a></sup>。ブラウン大学の指摘も、入力が上位1,000遺伝子に限られるという設計から素直に出てくる制約です。</p>
+          <p>温州医科大学の別の報告は、正解とする遺伝子の決め方を変えるだけで、同じ予測の点数が0.312から0.743まで動いたと述べていて、この分野の採点の仕方そのものがまだ定まっていないことをうかがわせます<sup class="cite"><a href="#ref12">[12]</a></sup>。</p>
+          <p>これに対してポルト大学の主張は、ベンチマークの内側の話なので重みが違います。比較の土俵が公平だったかを問うもので、本当なら発表の中心的な主張に響きます。ただし査読前の単著であり、開発元からの応答も確認できていません。もう1件、同じ著者が出した FlashCellGemma は、生成されなかった約1万9千の遺伝子が変化なしになってしまう点を扱い、読み出し方を変えるだけで全遺伝子の順位づけが改善したと報告しています<sup class="cite"><a href="#ref13">[13]</a></sup>。これは批判であると同時に改良の提案で、重みが公開されていなければできなかった仕事です。</p>
+
+          <h2 id="sec10">筆者の見立て</h2>
+          <p>CellGemma の新しさは、派手な予測ができるようになったことではなく、この分野が長く超えられなかった「平均」という低い壁を、広い範囲を扱うモデルとして初めて越えたと主張した点にあると考えます。32設定のすべてで越えたという結果と、平均を渡しただけの単純なモデルより8.5ポイント高いという検証は、少なくとも開発元の土俵の上では筋が通っています。データは量より幅が効くという実験も、これから実験を計画する人に対して具体的な示唆を持ちます。</p>
+          <p>そのうえで、実験で確かめられたのは5つの化合物のうち3つ、細胞株での原理実証までです。GPNMB の例は、AI が候補を出し、人が実験で確かめるという役割分担がうまくいった1件であって、予測がどのくらいの割合で当たるかを示すものではありません。当ブログで扱った「<a href="../20261218-claude-conjectures/">Anthropic が Claude の見つけた生物学の「予想」270件を公開</a>」でも同じ構図がありました。AI が候補を出す速さに対して、確かめる手順が追いついていないという点は共通しています。</p>
+          <p>今回それでも違うのは、重みが公開されたために、確かめる側の作業が3週間で始まっていることです。開発元の主張に疑いを差し挟む報告も、改良の提案も、同じ重みを動かした結果として出てきています。どちらの主張が正しいかは今の時点では決められませんが、閉じたモデルの発表では、そもそもこの議論が成り立ちません。モデルを公開することの意味は、使えることよりも、検証できることのほうにあるのかもしれません。</p>
+
+          <section class="sources">
+            <h2>出典</h2>
+            <p class="post-note">確認日はすべて2026年12月25日。引用の日本語は筆者の訳です。本文の [番号] は下の一覧の番号に対応し、各項目の「本文：」に、その出典を使った主張を書いています。</p>
+            <ol class="ref-list">
+              <li id="ref1">Google「<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" rel="noopener" target="_blank">CellGemma: Predicting cell responses to help accelerate cancer research</a>」（2026年12月1日）<span class="ref-use">本文：発表の日付と内容、1枚のワークステーションの GPU で動くという説明、4種類の介入、3つの設計上の工夫、32の評価すべてで平均を上回ったという主張、100万回を超える仮想の実験、実験室での検証の説明</span></li>
+              <li id="ref2">Google「<a href="https://huggingface.co/google/cellgemma-e4b" rel="noopener" target="_blank">google/cellgemma-e4b</a>」モデルカード（Hugging Face）<span class="ref-use">本文：Apache 2.0 のライセンス、2段階の構成、パラメータ数と語彙、プロンプトの形式、ExpressionDecoder がデータセットごとであること、臨床で使わないという注意、ダウンロード数</span></li>
+              <li id="ref3">Eric Wang ほか「<a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" rel="noopener" target="_blank">Predicting Transcriptional Responses to Diverse Perturbations with CellGemma</a>」（PDF、92ページ、2026年12月1日）<span class="ref-use">本文：学習データの規模、残差の定式化、32設定の成績と正規化回復率、ベースラインとの比較、ablation の結果、データの量と幅の実験、GPNMB の仮想スクリーニングと実験の手順と結果、著者が挙げた限界</span></li>
+              <li id="ref4">Pham Thi Lan ほか「<a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771668v2" rel="noopener" target="_blank">Mechanistic out-of-distribution audit of static-prior anchoring and post-hoc calibration in CellGemma</a>」bioRxiv（2026年12月14日、査読前）<span class="ref-use">本文：5つの集団22万5,517細胞での検証、Mean Shift と Geneformer を下回ったという報告、自己一致の低さ</span></li>
+              <li id="ref5">Dong Yibo ほか「<a href="https://www.biorxiv.org/content/10.64898/2026.12.07.771870v1" rel="noopener" target="_blank">Prior, not prediction: what a cell-perturbation foundation model returns for cadmium</a>」bioRxiv（2026年12月9日、査読前）<span class="ref-use">本文：予測の下げ側の中央値58%が入力によらない固定の1,000遺伝子だったという報告、カドミウムを溶媒や無関係の化合物と区別できなかったという報告</span></li>
+              <li id="ref6">João Rocha-Gomes「<a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771718v2" rel="noopener" target="_blank">Benchmark Shortcuts, Literature Bias, and Clinical Confounding in Virtual-Cell Foundation Models</a>」bioRxiv（2026年12月10日、査読前）<span class="ref-use">本文：ベンチマークの差の79.39%が定式化の非対称性によるという主張、知識グラフの93.39%が文献の自動抽出に依存するという指摘、学習データの8割以上が欧州系の由来であるという指摘</span></li>
+              <li id="ref7">Google「<a href="https://huggingface.co/google/gemma-4-E4B" rel="noopener" target="_blank">google/gemma-4-E4B</a>」（Hugging Face）<span class="ref-use">本文：土台になった Gemma 4 E4B</span></li>
+              <li id="ref8">同論文の bioRxiv 版（<a href="https://www.biorxiv.org/content/10.64898/2026.12.02.770332v1" rel="noopener" target="_blank">doi:10.64898/2026.12.02.770332</a>、2026年12月7日掲載、査読前）<span class="ref-use">本文：技術報告が査読前のプレプリントとしても公開されていること</span></li>
+              <li id="ref9"><a href="https://string-db.org/" rel="noopener" target="_blank">STRING データベース</a><span class="ref-use">本文：入力に添える既知のタンパク質どうしの関係の出どころ</span></li>
+              <li id="ref10">Dong Yibo ほか「<a href="https://www.biorxiv.org/content/10.64898/2026.12.16.774690v3" rel="noopener" target="_blank">Dose moves the output, not the accuracy: a pre-registered in-domain test of a cell-perturbation foundation model</a>」bioRxiv（2026年12月17日、査読前）<span class="ref-use">本文：濃度を変えると出力は変わるが、その濃度での測定によく合うわけではなかったという事前登録の試験</span></li>
+              <li id="ref11">Chai Zhen・George Em Karniadakis「<a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773294v1" rel="noopener" target="_blank">Asking the Cell-Response Language Model CellGemma: Prompt Coverage, Specificity and Inference Cost</a>」bioRxiv（2026年12月14日、査読前）<span class="ref-use">本文：診断に使う135遺伝子のうち84がプロンプトに出てこないという報告、プロンプトに出る遺伝子とそうでない遺伝子での当たり方の違い、1つの答えにかかる時間</span></li>
+              <li id="ref12">Dong Yibo ほか「<a href="https://www.biorxiv.org/content/10.64898/2026.12.04.771352v1" rel="noopener" target="_blank">How the ground truth is defined decides the verdict on a cell-perturbation foundation model</a>」bioRxiv（2026年12月5日、査読前）<span class="ref-use">本文：正解の決め方を変えると同じ予測の点数が0.312から0.743まで動いたという報告</span></li>
+              <li id="ref13">João Rocha-Gomes「<a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771728v2" rel="noopener" target="_blank">FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models</a>」bioRxiv（2026年12月10日、査読前）<span class="ref-use">本文：生成しなかった約1万9千の遺伝子が変化なしになること、1条件あたりの計算量、読み出し方を変えると全遺伝子の順位づけが改善したという報告</span></li>
+            </ol>
+            <p class="post-note">この記事の下調べと下書きには、Anthropic の Claude を使いました。図の数字は発表・技術報告・モデルカードから筆者が拾ったものです。図9に挙げた査読前の報告は、筆者が読んだのは要旨で、本文は確認できていません。「筆者の見立て」は筆者の意見です。</p>
+          </section>
+        </div>
+
+        <footer class="post-foot">
+          <a href="../">← ブログの記事一覧へ</a>
+        </footer>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>

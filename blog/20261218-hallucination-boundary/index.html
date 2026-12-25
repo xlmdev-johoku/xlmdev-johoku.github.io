@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>AI のハルシネーションは数学的に直せないと証明されたのか ―― 話題の論文が示したことと示していないこと | XLM開発会議 城北支部</title>
+  <meta name="description" content="「AI のハルシネーションは決して直せないと証明された」という X の投稿が話題になっています。元の論文（AAAI 2026）を読み、3つの壁の証明と2つの逃げ道を紹介して、投稿の主張を1つずつ確かめます。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI のハルシネーションは数学的に直せないと証明されたのか ―― 話題の論文が示したことと示していないこと | XLM開発会議 城北支部">
+  <meta property="og:description" content="「AI のハルシネーションは決して直せないと証明された」という X の投稿が話題になっています。元の論文（AAAI 2026）を読み、3つの壁の証明と2つの逃げ道を紹介して、投稿の主張を1つずつ確かめます。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/blog/20261218-hallucination-boundary/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/blog-20261218-hallucination-boundary.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="AI のハルシネーションは数学的に直せないと証明されたのか ―― 話題の論文が示したことと示していないこと">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/blog/20261218-hallucination-boundary/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../../contents/">コンテンツ</a>
+        <a href="../" aria-current="page">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article>
+      <header class="section page-head post-head">
+        <div class="wrap">
+          <div class="post-head-in">
+            <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">ブログ</a></p>
+            <p class="content-meta"><time datetime="2026-12-18">2026.12.18</time><span class="content-tag">解説</span></p>
+            <h1>AI のハルシネーションは数学的に直せないと証明されたのか ―― 話題の論文が示したことと示していないこと</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-paper">
+      <div class="wrap">
+        <div class="post-body">
+          <p>「AI のハルシネーションは決して直せないと数学的に証明された」という投稿が、2026年12月16日に X に載り、話題になっています<sup class="cite"><a href="#ref1">[1]</a></sup>。ハルシネーションとは、AI がもっともらしい誤りを事実のように答えることです。投稿は「データを増やしても、モデルを大きくしても直らない」「各社は数学の法則と戦ってきたのだ」と続きます。紹介されているのは、中国科学院の研究所などの研究者による論文で、2026年に人工知能の国際会議 AAAI の論文集に載ったものです<sup class="cite"><a href="#ref2">[2]</a></sup><sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
+          <p>論文を読むと、「どの言語モデルにも、そのモデルが間違える問いが必ずある」ことを証明しています。ただしそれは、「ハルシネーションはなくせない」とも「大きなモデルでも減らない」とも違う話です。この記事では論文の中身を紹介し、投稿の主張を1つずつ論文と照らし合わせます。</p>
+
+          <figure class="fig tweet-embed">
+            <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-theme="light"><p lang="en" dir="ltr">Researchers mathematically proved that AI hallucinations can never be fixed.<br><br>Not with more data. Not with bigger models.<br><br>It is mathematically impossible.<br><br>For years, every AI lab has treated hallucination like an engineering bug.<br><br>feed the model cleaner data, scale the… <a href="https://t.co/8GzgBuJAcy">pic.twitter.com/8GzgBuJAcy</a></p>&mdash; CrazyShyyt (@CrazyShyyt) <a href="https://x.com/CrazyShyyt/status/2133124438682169849">2026年12月16日</a></blockquote>
+            <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+            <figcaption><span class="fig-no">図1</span>話題になった X の投稿（2026年12月16日）。英語の長い投稿で、論文の1ページ目の画像が添えられている<sup class="cite"><a href="#ref1">[1]</a></sup></figcaption>
+          </figure>
+
+          <div class="keypoints">
+            <p class="keypoints-title">この記事のポイント</p>
+            <ul>
+              <li>論文が証明したのは、<strong>どのモデルについても、そのモデルが間違える問いを作れる</strong>ことです。問いはモデルを見てから作るので、ふだんの質問で誤りが減らないという意味ではありません。同じ議論は言語モデルに限らず、コンピューターで動くどのプログラムにも当てはまります。</li>
+              <li>投稿の「データを増やしても、モデルを大きくしても直らない」は、論文の記述とずれています。論文自身が、モデルを大きくすれば3つの壁のうち情報量の壁には効くと書き、外部の文書を検索して答える方法と、学び続ける方法を「逃げ道」として示しています。</li>
+              <li>「検索を使えば完全に逃げられる」という定理は、正解を「検索先が返す答え」と決めた上でのものです。論文の実験でも、検索を使う方法の正答率は98.6%でした。また論文の定義では「わかりません」と答えることも誤りに数えます。わからないときに答えを控えれば誤りは避けられる、と論じる研究もあります。</li>
+            </ul>
+          </div>
+
+          <p class="post-note">この記事は2026年12月18日時点の情報です。</p>
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">目次</p>
+            <ol>
+              <li><a href="#sec2">投稿が紹介している論文</a></li>
+              <li><a href="#sec3">論文はハルシネーションをどう定義したか</a></li>
+              <li><a href="#sec4">論文が示した3つの壁</a>
+                <ol>
+                  <li><a href="#sec4-1">対角線論法の壁</a></li>
+                  <li><a href="#sec4-2">停止問題の壁</a></li>
+                  <li><a href="#sec4-3">情報量の壁</a></li>
+                </ol>
+              </li>
+              <li><a href="#sec5">証明が言っていることと言っていないこと</a></li>
+              <li><a href="#sec6">論文が示した2つの逃げ道</a>
+                <ol>
+                  <li><a href="#sec6-1">検索で答える方法を神託機械として見る</a></li>
+                  <li><a href="#sec6-2">学び続ける方法を内に取り込んだ神託として見る</a></li>
+                </ol>
+              </li>
+              <li><a href="#sec7">計算クラス整合という原則</a></li>
+              <li><a href="#sec8">ほかの研究はハルシネーションをどう見ているか</a></li>
+              <li><a href="#sec9">投稿の主張を論文と照らし合わせる</a></li>
+              <li><a href="#sec10">筆者の見立て</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="sec2">投稿が紹介している論文</h2>
+          <p>投稿の文章には論文の名前がありませんが、添えられた画像は論文の1ページ目です。Xi Wang と Quan Shi らの「Hallucination as a Computational Boundary: A Hierarchy of Inevitability and the Oracle Escape」です<sup class="cite"><a href="#ref2">[2]</a></sup>。題を訳すと「計算の境界としてのハルシネーション ―― 避けられなさの階層と、神託による脱出」です。投稿の文面も、この論文の要旨（abstract）をほぼなぞっています。</p>
+
+          <figure class="fig">
+            <ul class="record-list">
+              <li><span>2025年8月</span>arXiv（論文を査読の前に公開するサイト）に第1版を公開（8月10日）</li>
+              <li><span>2025年12月</span>第2版を公開（12月8日）。著者の並び順が入れ替わって Xi Wang が筆頭になり、所属と研究費の記載が加わった。定理と実験の数字は第1版と同じ</li>
+              <li><span>2026年</span>AAAI-26 の論文集（第40巻、自然言語処理の部門）に掲載。33675〜33682ページ</li>
+            </ul>
+            <figcaption><span class="fig-no">図2</span>論文の公開の経緯<sup class="cite"><a href="#ref2">[2]</a></sup><sup class="cite"><a href="#ref3">[3]</a></sup></figcaption>
+          </figure>
+
+          <p>著者は5人です。所属は中国科学院の合肥物質科学研究院・中国科学技術大学・常州大学と、音声認識などの AI の会社 iFLYTEK の研究部門です。本文は8ページで、前半が「ハルシネーションが避けられない理由」の証明、後半が「避ける道」の提案と小さな実験です。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：AAAI とは</p>
+            <p>AAAI は、米国の人工知能学会（Association for the Advancement of Artificial Intelligence）が毎年開く国際会議です。投稿された論文は査読を受け、採択されたものが論文集に載ります。この論文は、AAAI-26 の論文集に入っています<sup class="cite"><a href="#ref3">[3]</a></sup>。査読を通ったことは、証明の細部まで正しいことの保証ではありません。</p>
+          </aside>
+
+          <h2 id="sec3">論文はハルシネーションをどう定義したか</h2>
+          <p>論文はまず、言語モデルを「確率的チューリング機械」で表します。文字列を受け取ると、出力の文字列ごとに確率を返す計算可能な関数、という見方です<sup class="cite"><a href="#ref2">[2]</a></sup>。言語モデルが次の言葉を確率で選んで文を作ることに合わせた形です。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：チューリング機械と確率的チューリング機械</p>
+            <p>チューリング機械は、アラン・チューリングが1936年に考えた計算の模型です<sup class="cite"><a href="#ref4">[4]</a></sup>。テープに書かれた記号を1つずつ読み書きするだけの単純な機械ですが、コンピューターで動くプログラムは原理的にどれもこれで表せる、と考えられています。確率的チューリング機械は、計算の途中でサイコロを振れるように広げたものです。</p>
+          </aside>
+
+          <p>そのうえで、ハルシネーションを2つの数値で測ります。正解の決め方が問いによって違うので、それぞれに指標を用意しています。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>指標</th><th>正解の形</th><th>測るもの</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">逸脱型（Straying Hallucination）</th><td>問いごとに「正しい答えの集まり」が決まっている</td><td>正しくない答えに割り振った確率の合計。0なら正しい答えしか出さない</td></tr>
+                <tr><th scope="row">歪み型（Distortion Hallucination）</th><td>問いごとに「答えの確率の分布」が決まっている</td><td>モデルの確率の分布が、正解の分布からどれだけずれているか（KL ダイバージェンスという量で測る）</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図3</span>論文がハルシネーションを測る2つの指標<sup class="cite"><a href="#ref2">[2]</a></sup></figcaption>
+          </figure>
+
+          <p>ここで大事なのは、この定義では<strong>正解の集まりに入っていない答えはすべて誤り</strong>になることです。「わかりません」と答えるのも、答えを断るのも、正解でなければ誤りに数えます。論文自身、停止問題（あとで説明します）の例で「モデルは推測するか答えを断るしかなく、どちらにしてもハルシネーションになる」と書いています<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：ふだんの意味のハルシネーションとの違い</p>
+            <p>ふだん「ハルシネーション」と呼ぶのは、もっともらしい誤りを自信ありげに言うことです。OpenAI の研究者の論文は、ハルシネーションを「もっともらしいが正しくない記述」とし、「わかりません」は誤りに数えていません<sup class="cite"><a href="#ref5">[5]</a></sup>。この論文の定義は「正しい答えを出せなかったこと」をすべて含む、もっと広いものです。</p>
+          </aside>
+
+          <h2 id="sec4">論文が示した3つの壁</h2>
+          <p>論文は、ハルシネーションが避けられない理由を3つの段に分け、「計算の必然性の階層」と呼んでいます<sup class="cite"><a href="#ref2">[2]</a></sup>。それぞれに証明と、論文が挙げた例の問いがあります。</p>
+
+          <figure class="fig">
+            <div class="stages">
+              <div class="stage">
+                <p class="stage-when">論理の自己言及</p>
+                <p class="stage-head"><span class="stage-no">1</span>対角線論法の壁</p>
+                <p class="stage-text">例：「自分には作れない、文法の正しい文を作れ」。どのモデルにも、そのモデルが間違える問いを作れる。モデルを大きくしても越えられない</p>
+              </div>
+              <div class="stage">
+                <p class="stage-when">計算できない問題</p>
+                <p class="stage-head"><span class="stage-no">2</span>停止問題の壁</p>
+                <p class="stage-text">例：「複雑なループを含むこの Python のコードは、いつか止まるか」。どのモデルも無限に多くの問いで間違える。モデルを大きくしても越えられない</p>
+              </div>
+              <div class="stage">
+                <p class="stage-when">有限の容量</p>
+                <p class="stage-head"><span class="stage-no">3</span>情報量の壁</p>
+                <p class="stage-text">例：「小説『1984』の78ページの第3段落をそのまま書け」。容量を超える細部は覚えきれない。モデルを大きくすれば押し上げられる</p>
+              </div>
+            </div>
+            <figcaption><span class="fig-no">図4</span>論文の「計算の必然性の階層」。例の問いと、モデルを大きくして越えられるかどうかは論文の記述による<sup class="cite"><a href="#ref2">[2]</a></sup></figcaption>
+          </figure>
+
+          <h3 id="sec4-1">対角線論法の壁</h3>
+          <p>1つめの壁の証明は、対角線論法という古典的な方法を使います。まず、考えられるすべてのモデルと、すべての問いに番号を振って並べます。次に、0番のモデルには0番の問い、1番のモデルには1番の問い、というように対角線の上の組だけを見ます。そして「i 番の問いの正解は、i 番のモデルがいちばん出しそうな答え<strong>以外のすべて</strong>」と正解を決めます<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+
+          <figure class="fig">
+            <table class="post-table">
+              <thead><tr><th>モデル</th><th>問い0</th><th>問い1</th><th>問い2</th><th>…</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">モデル0</th><td><strong>答えA</strong></td><td>…</td><td>…</td><td>…</td></tr>
+                <tr><th scope="row">モデル1</th><td>…</td><td><strong>答えB</strong></td><td>…</td><td>…</td></tr>
+                <tr><th scope="row">モデル2</th><td>…</td><td>…</td><td><strong>答えC</strong></td><td>…</td></tr>
+                <tr><th scope="row">作った正解</th><td>A 以外</td><td>B 以外</td><td>C 以外</td><td>…</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図5</span>対角線論法による正解の作り方。太字は各モデルがいちばん出しそうな答え。対角線から外れた問いの正解は「何でもよい」としてかまわない。論文の表1をもとに筆者が作図<sup class="cite"><a href="#ref2">[2]</a></sup></figcaption>
+          </figure>
+
+          <p>こう決めれば、どのモデルも自分の番号の問いで必ず間違えます。論文はこの壁が現実に現れる例として、「自分には作れない、文法の正しい文を作れ」という問いを挙げています。どんな文を返しても「作れない」という前提と食い違い、答えを断れば課題を果たせなかったことになる、という説明です<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：対角線論法</p>
+            <p>対角線論法は、19世紀にカントールが「実数は自然数で番号を振りきれない」ことを示すのに使った方法です。表の対角線の上だけを書き換えて「どの行とも違う行」を作ります。チューリングが停止問題を示したときも、同じ考え方を使いました。</p>
+          </aside>
+
+          <h3 id="sec4-2">停止問題の壁</h3>
+          <p>2つめの壁は、停止問題です。停止問題とは「与えられたプログラムがいつか止まるのか、永遠に動き続けるのかを判定する」問題で、チューリングが1936年に「どんなプログラムでも、すべての場合に正しく判定することはできない」と証明しました<sup class="cite"><a href="#ref4">[4]</a></sup>。</p>
+          <p>論文は、これを言語モデルに当てはめます。もし、あるモデルが有限個の例外を除いてすべてのプログラムの停止を正しく答えられたとします。すると次の手順で、停止問題を解くプログラムが作れてしまいます<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+
+          <figure class="fig">
+            <ol class="flow">
+              <li class="flow-step">
+                <span class="flow-name">プログラムを受け取る</span>
+                <span class="flow-desc">止まるかどうかを知りたいプログラムを入力にする</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-name">例外の表を引く</span>
+                <span class="flow-desc">モデルが間違える有限個のプログラムなら、あらかじめ用意した表の答えを返す</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-name">それ以外はモデルに聞く</span>
+                <span class="flow-desc">モデルが「止まる」と答える確率が0.5を超えれば「止まる」、そうでなければ「止まらない」と返す</span>
+              </li>
+              <li class="flow-step is-untrusted">
+                <span class="flow-badge">矛盾</span>
+                <span class="flow-name">停止問題が解けてしまう</span>
+                <span class="flow-desc">チューリングの証明と食い違う。よって、そのようなモデルはなく、どのモデルも無限に多くのプログラムで間違える</span>
+              </li>
+            </ol>
+            <figcaption><span class="fig-no">図6</span>停止問題の壁の証明の流れ。論文の図1をもとに筆者が整理<sup class="cite"><a href="#ref2">[2]</a></sup></figcaption>
+          </figure>
+
+          <h3 id="sec4-3">情報量の壁</h3>
+          <p>3つめの壁が、投稿の言う「Learner Pump Lemma」です。論文の要旨では learner pump lemma、本文では Pumping Lemma for Learners（学習者のためのポンプの補題）と呼ばれています<sup class="cite"><a href="#ref2">[2]</a></sup>。中身は「容量が有限のモデルは、容量を超える情報を正確には再現できない」というものです。</p>
+          <p>証明では、モデルの容量をそのモデルのコルモゴロフ複雑性で測ります。そして、モデルの容量をほぼ使い切る正解に、圧縮できないでたらめな文字列を1つ足します。モデルにはその文字列の情報を入れる余地がないので、その問いでは正解にほとんど確率を割り振れず、ずれが限りなく大きくなる、という流れです<sup class="cite"><a href="#ref2">[2]</a></sup>。論文はこれを、10MB の容量のモデルと絵のたとえで説明しています。</p>
+
+          <figure class="fig">
+            <div class="hbars">
+              <p class="hbars-title">モデルの容量と覚えさせたい情報の大きさ</p>
+              <p class="hbars-meta">論文の図2のたとえ。棒の長さは、絵と継ぎ当ての合計（10.9MB）を100とした比</p>
+              <div class="hbar"><span class="hbar-label">モデルの容量</span><span class="hbar-track"><span class="hbar-fill" style="--v: 91.7"></span></span><span class="hbar-val">10MB</span></div>
+              <div class="hbar"><span class="hbar-label">絵（覚えきれる）</span><span class="hbar-track"><span class="hbar-fill is-mid" style="--v: 90.8"></span></span><span class="hbar-val">9.9MB</span></div>
+              <div class="hbar"><span class="hbar-label">絵とでたらめな1MB の継ぎ当て</span><span class="hbar-track"><span class="hbar-fill is-hot" style="--v: 100"></span></span><span class="hbar-val">10.9MB</span></div>
+            </div>
+            <figcaption><span class="fig-no">図7</span>情報量の壁のたとえ。容量を超えた分の細部は、どこかで失われる。継ぎ当ては圧縮できないので、ほかの部分から推し量ることもできない<sup class="cite"><a href="#ref2">[2]</a></sup></figcaption>
+          </figure>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：コルモゴロフ複雑性</p>
+            <p>ある文字列のコルモゴロフ複雑性は、その文字列を出力するいちばん短いプログラムの長さです。「ab を100回」のように規則のある文字列は短いプログラムで書けますが、でたらめな文字列は中身をそのまま書くしかありません。そうした文字列を「圧縮できない」と言います。なお、コルモゴロフ複雑性は一般には計算で求められないことが知られています。</p>
+          </aside>
+
+          <p>論文は、この壁が実際にいちばんよく現れるものだと述べています。小説の一段落をそのまま書かせたり、論文の式をすべて正確に書かせたりすると、モデルは言い換えや単純化、作り話でしのぐことになります<sup class="cite"><a href="#ref2">[2]</a></sup>。そして論文の第4節は、モデルのパラメータと学習データを増やすことは容量を上げることに当たり、<strong>この壁には直接効く</strong>と書いています。越えられないのは、1つめと2つめの壁です。論文はそれを「大きなチューリング機械も、チューリング機械であることに変わりはない」と表しています<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+
+          <h2 id="sec5">証明が言っていることと言っていないこと</h2>
+          <p>3つの証明の筋は、計算の理論としては古典的なもので、大筋に無理はありません。問題は、それを「AI のハルシネーションは直せない」と言い換えたときに何が抜け落ちるかです。筆者は3つあると考えます。</p>
+          <p>1つめは、問いを作る順番です。対角線論法の壁では、先にモデルが決まり、そのモデルの答えを見てから「その答え以外が正解」という問いを作ります。</p>
+
+          <figure class="fig">
+            <ol class="flow">
+              <li class="flow-step">
+                <span class="flow-name">モデルを1つ決める</span>
+                <span class="flow-desc">どんなに大きく、よく学習したモデルでもよい</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-name">そのモデルの答えを見る</span>
+                <span class="flow-desc">ある問いに対して、モデルがいちばん出しそうな答えを調べる</span>
+              </li>
+              <li class="flow-step is-trusted">
+                <span class="flow-name">その答え以外を正解とする問いを作る</span>
+                <span class="flow-desc">このモデルはこの問いで必ず間違える。ただし、ほかの問いでの正しさについては何も言っていない</span>
+              </li>
+            </ol>
+            <figcaption><span class="fig-no">図8</span>対角線論法の壁で、問いはモデルのあとに作られる（筆者の整理）</figcaption>
+          </figure>
+
+          <p>つまり証明されたのは「どのモデルにも、そのモデル用に作った難問がある」ことです。「ふだん人が尋ねる問いで、誤りの割合を減らせない」ことは示されていません。</p>
+          <p>辞書にたとえると、次のようなことです。</p>
+
+          <div class="analogy">
+            <p>どんな辞書にも、まだ載っていない言葉は作れる。新しい言葉を載せても、また別の言葉を作れる。<br>でも<strong>だからといって、辞書をよくしても引ける言葉が増えない、ということにはならない</strong>。</p>
+          </div>
+
+          <p>2つめは、この壁が言語モデルに限らないことです。対角線論法と停止問題の壁は、コンピューターで動くどのプログラムにも当てはまります。表計算ソフトも、プログラムが止まるかを完全に判定することはできません。チューリングの1936年の結果から言えることで、言語モデルの訓練の方法や作りとは関係がありません。</p>
+          <p>3つめは、「わかりません」も誤りに数える定義です。3つの壁の例の問いの多くは、「わかりません」と答えれば、ふだんの意味のハルシネーションは避けられます。そのかわり何も答えないモデルは役に立ちません。数学的に避けられないのは「どんな問いにもいつでも答え、しかも決して間違えない」ことだ、と言い直すほうが正確です。論文の第6節も、自分の力を超える問いでは答えを控えるべきだと提案しています<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：証明の細部について</p>
+            <p>論文の証明は概略で、細部には粗さもあると筆者は読みました。たとえば対角線論法の証明は「答えの候補が有限個」であることを使っていますが、モデルの出力はどんな文字列でもよいと定義しています。また、検索を使う方法の定理（次の節）は「1つの正解がすべてのモデルを間違わせる」と書いていますが、証明ではモデルごとに正解を作っています。結論の大筋は変わりませんが、引用するときは気をつけたい点です。</p>
+          </aside>
+
+          <h2 id="sec6">論文が示した2つの逃げ道</h2>
+          <p>論文の後半は、壁から逃れる道を2つ示します。題にある「神託による脱出（Oracle Escape）」がそれで、論文は「避けられない」で終わる論文ではありません。</p>
+
+          <h3 id="sec6-1">検索で答える方法を神託機械として見る</h3>
+          <p>1つめの道は、外部の文書を検索して答えに使う方法です。この方法は RAG（Retrieval-Augmented Generation、検索拡張生成）と呼ばれます。名前は2020年の Lewis らの論文に由来します<sup class="cite"><a href="#ref6">[6]</a></sup>。論文は RAG を「神託機械」として表し、「RAG の有効性に初めて形式的な理論を与えた」と述べています<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+
+          <aside class="column column-sm">
+            <p class="column-title">コラム：神託機械</p>
+            <p>神託機械（oracle machine）は、チューリングが1939年に考えた模型です<sup class="cite"><a href="#ref7">[7]</a></sup>。ふつうのチューリング機械に、ある問いの答えを1歩で教えてくれる「神託」を付けたものです。神託がどう答えを出すかは問いません。たとえば停止問題の神託を付ければ、停止問題を解けます。</p>
+          </aside>
+
+          <p>定理3.1は「ふつうのモデルは必ず間違えるが、神託付きのモデルは決して間違えない正解がある」というものです。証明では、<strong>正解を「神託が返す答え」そのものと定義</strong>し、神託付きのモデルは神託の答えをそのまま出す、とします<sup class="cite"><a href="#ref2">[2]</a></sup>。正解と神託が同じなのですから、神託を写せば間違えないのは定義から明らかです。</p>
+          <p>実際の RAG は神託ではありません。検索が関係のない文書を拾うこともあれば、文書そのものが間違っていることもあります。論文の実験でも、RAG だけの方法の正答率は98.6%で、文書の15%に誤りを混ぜると76.5%に下がりました<sup class="cite"><a href="#ref2">[2]</a></sup>。また、神託付きの機械を並べて同じ対角線論法を使えば、それらがみな間違える問いが作れることも、計算可能性の理論ではよく知られています。神託は壁を1段上に移すだけで、壁そのものをなくすわけではありません。</p>
+
+          <h3 id="sec6-2">学び続ける方法を内に取り込んだ神託として見る</h3>
+          <p>2つめの道は、継続学習です。新しい情報に出会うたびにモデル自身を更新し、容量を広げていく方法で、論文は「内に取り込んだ神託」と呼んでいます。情報量の壁は止まったままのモデルについての壁なので、学び続けるモデルはそこから逃れられる、という主張です<sup class="cite"><a href="#ref2">[2]</a></sup>。</p>
+          <p>論文はその仕組みとして、脳の記憶の理論をもとにしたゲーム理論の枠組みを提案しています。新しいことを素早く覚える海馬と、ゆっくり一般的な知識にまとめる大脳新皮質の2つの層に、それぞれ2人の「プレイヤー」を置き、全体の釣り合った状態を解とするものです<sup class="cite"><a href="#ref2">[2]</a></sup>。ただし、この枠組みがその状態にたどり着くことや、ハルシネーションを減らすことの証明はありません。実験でも、学び続ける部分は LoRA という一般的な追加学習の方法で作っており、提案された枠組みは使われていません。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>方法</th><th>正答率</th><th>忘れた割合</th><th>文書の15%に誤りを混ぜたとき</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">RAG だけ</th><td>98.6%</td><td>0%</td><td>76.5%</td></tr>
+                <tr><th scope="row">追加学習だけ</th><td>81.0%</td><td>12.4%</td><td>検索を使わないので対象外</td></tr>
+                <tr><th scope="row">RAG と追加学習の組み合わせ（論文の提案）</th><td>96.5%</td><td>1.1%</td><td>92.3%</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図9</span>論文の実験の結果（表2）。モデルは Mistral-7B、問いは架空の科学の事実についての1,000問。「忘れた割合」は、新しい事実を覚えたあとに一般常識の問題集 TriviaQA の正答率が下がった幅<sup class="cite"><a href="#ref2">[2]</a></sup></figcaption>
+          </figure>
+
+          <p>組み合わせの方法は、よく聞かれる事実を追加学習でモデルに覚えさせ、検索の回数を減らします。論文は、同じ問いが約287回を超えると、1問あたりの計算時間で RAG だけの方法より安くなったと報告しています<sup class="cite"><a href="#ref2">[2]</a></sup>。この実験は1つの小さなモデルと架空の事実だけで行われ、ばらつきの幅は示されていません。論文には実験のコードやデータの公開先も書かれていません。「2つの道」の考え方を確かめる最初の一歩、と見るのがよさそうです。</p>
+
+          <h2 id="sec7">計算クラス整合という原則</h2>
+          <p>投稿が「新しい法則」と呼んだ計算クラス整合（Computational Class Alignment）は、論文では「原則（Principle）」として出てきます。定理ではなく、AI を使う側への指針です。</p>
+
+          <blockquote>
+            <p>重大な場面に AI エージェントを配備するときは、割り当てる課題に本来備わる複雑さが、そのエージェント（または外部の道具で拡張したシステム）の計算のクラスの内側に厳密に収まっていなければならない。</p>
+            <cite>論文の原則6.1（計算クラス整合）の筆者の訳<sup class="cite"><a href="#ref2">[2]</a></sup></cite>
+          </blockquote>
+
+          <p>論文はさらに、問いを受けたその場で複雑さを見積もり、自分の力を超えるときは答えを控えたり、確かな情報源を求めたりする「動的な計算クラス整合」を将来の方向として挙げています<sup class="cite"><a href="#ref2">[2]</a></sup>。結びの言葉は、投稿の印象とはかなり違います。</p>
+
+          <blockquote>
+            <p>最終的な目標は、決してハルシネーションを起こさない AI を作ることではない。能力の境界がはっきり定められた範囲の中で動く AI システムを作り、その境界がどこにあるかを正確に知るための理論の道具を持つことである。</p>
+            <cite>論文の第7節（結論）の筆者の訳<sup class="cite"><a href="#ref2">[2]</a></sup></cite>
+          </blockquote>
+
+          <p>ただし、課題の複雑さやモデルの容量をどう測るかは、論文でも今後の課題とされています<sup class="cite"><a href="#ref2">[2]</a></sup>。容量に使ったコルモゴロフ複雑性は一般には計算で求められないので、この原則をそのまま検査の手順にすることはまだできません。</p>
+
+          <h2 id="sec8">ほかの研究はハルシネーションをどう見ているか</h2>
+          <p>「ハルシネーションは避けられない」という証明は、この論文が初めてではありません。論文自身も、2024年の Xu らの研究を出発点として挙げています<sup class="cite"><a href="#ref8">[8]</a></sup>。同じ時期の研究を並べると、何を「避けられない」と呼ぶかで結論が分かれていることがわかります。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>研究</th><th>示したこと</th><th>避けられないと言えるか</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Xu・Jain・Kankanhalli（2024年1月、arXiv）</th><td>計算可能な言語モデルは、計算可能なすべての関数を学ぶことはできない。万能の問題解決役として使えばハルシネーションは避けられない<sup class="cite"><a href="#ref8">[8]</a></sup></td><td><span class="st st-ok">言える</span> この論文と同じ方向。対象は「どんな問いにも答える」使い方</td></tr>
+                <tr><th scope="row">Kalai・Vempala（STOC 2024）</th><td>確率がよく較正された事前学習モデルは、学習データに1回しか出てこない種類の事実について、一定の割合で誤る。何度も出てくる事実や算数のような規則のある事実には、統計上その理由はない<sup class="cite"><a href="#ref9">[9]</a></sup></td><td><span class="st st-mid">一部</span> 誤りの下限は事前学習の段階の、一部の種類の事実について</td></tr>
+                <tr><th scope="row">Banerjee ほか（2024年9月、arXiv）</th><td>ゲーデルの不完全性定理や停止問題などを根拠に、言語モデルのどの段階にも誤る確率が残る<sup class="cite"><a href="#ref10">[10]</a></sup></td><td><span class="st st-ok">言える</span> 題は「LLM は常にハルシネーションを起こす。それと共に生きるしかない」</td></tr>
+                <tr><th scope="row">Karbasi ほか（2025年4月、arXiv）</th><td>正しい例だけで学んだ検出器では、ハルシネーションを自動で見分けることは多くの場合できない。誤りの例に印を付けて学ばせれば、見分けられるようになる<sup class="cite"><a href="#ref11">[11]</a></sup></td><td><span class="st st-mid">一部</span> 検出の難しさについて。誤りの例を与えれば見分けられる</td></tr>
+                <tr><th scope="row">Kalai・Nachum・Vempala・Zhang（OpenAI、2025年9月、arXiv）</th><td>避けられないのは事前学習だけのモデル。わからないときに答えを控えれば誤りは避けられるが、今の評価は当て推量のほうが点を取れるので、推測が残る<sup class="cite"><a href="#ref5">[5]</a></sup></td><td><span class="st st-ng">言えない</span> 答えを控えることを許せば避けられる</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図10</span>ハルシネーションの避けられなさについての主な理論の研究。「避けられないと言えるか」は各論文の結論を筆者がまとめた</figcaption>
+          </figure>
+
+          <p>OpenAI の研究者の論文は、「ハルシネーションは避けられないと多くの人が論じてきた」として Xu らの研究を挙げ、こう続けます。</p>
+
+          <blockquote>
+            <p>しかし、ハルシネーションを起こさないモデルは簡単に作れる。質問と答えのデータベースと電卓を使い、「金の元素記号は何か」のような決まった質問と、「3 + 8」のような正しい形の計算に答え、それ以外には「わかりません」と答えるモデルである。</p>
+            <cite>Kalai ほか「Why Language Models Hallucinate」第3.1節の筆者の訳<sup class="cite"><a href="#ref5">[5]</a></sup></cite>
+          </blockquote>
+
+          <p>これは極端な例ですが、論点ははっきりしています。「わかりません」を誤りに数えるかどうかで、「避けられない」の意味は大きく変わります。今回の論文は誤りに数える側に立ち、その上で答えを控えることを原則として勧めています。両者は、言葉の定義が違うだけで、実はそれほど離れていません。</p>
+
+          <h2 id="sec9">投稿の主張を論文と照らし合わせる</h2>
+          <p>最後に、投稿の主張を1つずつ論文の記述と比べます。投稿の主張は筆者が要約しました。</p>
+
+          <figure class="fig">
+            <table class="post-table card-table">
+              <thead><tr><th>投稿の主張</th><th>判定</th><th>論文の記述</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">研究者が、ハルシネーションは決して直せないと数学的に証明した</th><td><span class="st st-mid">一部</span></td><td>どのモデルにも、そのモデルが間違える問いがあることは証明した。ふだんの使い方で誤りを減らせないとは言っていない。題にも「脱出」とある</td></tr>
+                <tr><th scope="row">データを増やしても、モデルを大きくしても直らない</th><td><span class="st st-ng">違う</span></td><td>大きくすることは情報量の壁に直接効くと書いている。新しい情報を取り込み続ける継続学習は、逃げ道の1つ</td></tr>
+                <tr><th scope="row">言語モデルを確率的チューリング機械として表し、「計算の必然性の階層」を作った</th><td><span class="st st-ok">そのとおり</span></td><td>要旨と第2節のとおり</td></tr>
+                <tr><th scope="row">対角線論法、計算不能性、新しい Learner Pump Lemma で、ハルシネーションは数学の限界だと証明した</th><td><span class="st st-ok">そのとおり</span></td><td>3つの壁の証明がある。ただし、どれも問いや正解を後から作る形で、証明は概略</td></tr>
+                <tr><th scope="row">止まったままのモデルは、壁から逃れられない</th><td><span class="st st-ok">そのとおり</span></td><td>壁はどれも、更新しない1つのモデルについての主張</td></tr>
+                <tr><th scope="row">逃げ道は2つしかない</th><td><span class="st st-mid">一部</span></td><td>2つの道を示したが、「2つだけ」とは証明していない。答えを控えることも、論文は原則の中で勧めている</td></tr>
+                <tr><th scope="row">RAG に初めて数学的な基礎を与え、単独のモデルには届かない「計算の跳躍」を示した</th><td><span class="st st-mid">一部</span></td><td>論文自身の主張だが、正解を「神託の答え」と定義した上での定理。「計算の跳躍」は要旨にだけ出てきて、本文では定義されていない</td></tr>
+                <tr><th scope="row">新しいニューラルなゲーム理論の枠組みで、モデルが自分を更新し続ける</th><td><span class="st st-mid">一部</span></td><td>枠組みは提案したが、性質の証明はなく、実験でも使っていない（実験は LoRA による追加学習）</td></tr>
+                <tr><th scope="row">安全のための新しい法則として計算クラス整合を提案した</th><td><span class="st st-mid">一部</span></td><td>提案はしたが、法則ではなく配備の原則（指針）。課題の複雑さの測り方は今後の課題</td></tr>
+                <tr><th scope="row">各社は何十億ドルも使って、数学の法則と戦っていた</th><td><span class="st st-ng">違う</span></td><td>論文にこの主張はない。論文はモデルを大きくすることにも効果を認めている</td></tr>
+              </tbody>
+            </table>
+            <figcaption><span class="fig-no">図11</span>投稿の主張と論文の記述の比較。判定は筆者による</figcaption>
+          </figure>
+
+          <h2 id="sec10">筆者の見立て</h2>
+          <p>この論文のよいところは、ハルシネーションを1つのものとして扱わず、原因の違う3種類に分けたことだと思います。細部を覚えきれないことによる誤りは、モデルを大きくしたり検索を使ったりすれば減らせます。一方、原理的に計算できない問いには、どんな方法でも正しく答えきれません。そうした問いでは「わかりません」と言うのが正しい振る舞いです。どの種類の問いにどの手段が効くかを考える地図として、筋の通った整理です。</p>
+          <p>一方で、投稿の「決して直せない」は、論文の題にある「脱出」の半分を落としています。証明された不可能性は「どんな問いにもいつでも答え、しかも決して間違えない」ことの不可能性であって、誤りを減らすことの不可能性ではありません。実用で大事なのは、誤りやすい問いで答えを控えることや、確かな情報源に当たることです。この点では、今回の論文と OpenAI の研究者の論文は同じ方向を向いています。</p>
+          <p>「数学的に証明された」という言葉は強い印象を与えます。そうした投稿を見かけたら、何について、どの順番で選んだ問いについての証明なのかを確かめると、主張の大きさを見誤らずにすみます。</p>
+
+          <section class="sources">
+            <h2>出典</h2>
+            <p class="post-note">確認日はすべて2026年12月18日。引用の日本語は筆者の訳です。本文の [番号] は下の一覧の番号に対応し、各項目の「本文：」に、その出典を使った主張を書いています。</p>
+            <ol class="ref-list">
+              <li id="ref1">CrazyShyyt の X の<a href="https://x.com/CrazyShyyt/status/2133124438682169849" rel="noopener" target="_blank">投稿</a>（2026年12月16日）<span class="ref-use">本文：投稿の日付と主張、添えられた論文の1ページ目の画像</span></li>
+              <li id="ref2">Xi Wang, Quan Shi, Zenghui Ding, Jianqing Gao, Xianjun Yang「<a href="https://arxiv.org/abs/2508.07334" rel="noopener" target="_blank">Hallucination as a Computational Boundary: A Hierarchy of Inevitability and the Oracle Escape</a>」arXiv:2508.07334（第1版2025年8月10日、第2版2025年12月8日。両方の版を読んで比べた）<span class="ref-use">本文：言語モデルの表し方、2つの指標、3つの壁の定理と証明と例の問い、モデルを大きくすることの効果、神託による脱出の定理、継続学習の枠組み、実験の条件と結果、計算クラス整合の原則と結論</span></li>
+              <li id="ref3"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/40657" rel="noopener" target="_blank">同論文の AAAI 論文集のページ</a>（Proceedings of the AAAI Conference on Artificial Intelligence, 40(40), 33675–33682. doi:10.1609/aaai.v40i40.40657）<span class="ref-use">本文：AAAI-26 の論文集に載ったこと、巻とページ</span></li>
+              <li id="ref4">A. M. Turing「<a href="https://doi.org/10.1112/plms/s2-42.1.230" rel="noopener" target="_blank">On Computable Numbers, with an Application to the Entscheidungsproblem</a>」Proceedings of the London Mathematical Society, s2-42 (1937)（1936年に投稿）<span class="ref-use">本文：チューリング機械、停止問題を解く一般的な方法がないこと</span></li>
+              <li id="ref5">Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang「<a href="https://arxiv.org/abs/2509.04664" rel="noopener" target="_blank">Why Language Models Hallucinate</a>」arXiv:2509.04664（2025年9月4日）<span class="ref-use">本文：ハルシネーションの定義、避けられないのは事前学習だけのモデルであること、答えを控えるモデルの例、評価が当て推量を促すこと</span></li>
+              <li id="ref6">Patrick Lewis ほか「<a href="https://arxiv.org/abs/2005.11401" rel="noopener" target="_blank">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>」NeurIPS 2020（arXiv:2005.11401）<span class="ref-use">本文：RAG という名前の由来</span></li>
+              <li id="ref7">A. M. Turing「<a href="https://doi.org/10.1112/plms/s2-45.1.161" rel="noopener" target="_blank">Systems of Logic Based on Ordinals</a>」Proceedings of the London Mathematical Society, s2-45 (1939)<span class="ref-use">本文：神託機械（o-machine）</span></li>
+              <li id="ref8">Ziwei Xu, Sanjay Jain, Mohan Kankanhalli「<a href="https://arxiv.org/abs/2401.11817" rel="noopener" target="_blank">Hallucination is Inevitable: An Innate Limitation of Large Language Models</a>」arXiv:2401.11817（2024年1月22日）<span class="ref-use">本文：計算可能な言語モデルは計算可能なすべての関数を学べず、万能の問題解決役としてはハルシネーションが避けられないこと</span></li>
+              <li id="ref9">Adam Tauman Kalai, Santosh S. Vempala「<a href="https://arxiv.org/abs/2311.14648" rel="noopener" target="_blank">Calibrated Language Models Must Hallucinate</a>」STOC 2024（arXiv:2311.14648）<span class="ref-use">本文：較正された事前学習モデルの誤りの下限、何度も出てくる事実や規則のある事実には統計上の理由がないこと</span></li>
+              <li id="ref10">Sourav Banerjee, Ayushi Agarwal, Saloni Singla「<a href="https://arxiv.org/abs/2409.05746" rel="noopener" target="_blank">LLMs Will Always Hallucinate, and We Need to Live With This</a>」arXiv:2409.05746（2024年9月9日）<span class="ref-use">本文：不完全性定理や停止問題を根拠に、どの段階にも誤る確率が残るとする主張</span></li>
+              <li id="ref11">Amin Karbasi, Omar Montasser, John Sous, Grigoris Velegkas「<a href="https://arxiv.org/abs/2504.17004" rel="noopener" target="_blank">(Im)possibility of Automated Hallucination Detection in Large Language Models</a>」arXiv:2504.17004（2025年4月23日）<span class="ref-use">本文：正しい例だけではハルシネーションの自動検出が多くの場合できず、誤りの例を与えればできること</span></li>
+            </ol>
+            <p class="post-note">この記事の下調べと下書きには、Anthropic の Claude を使いました。図1は X の公式の埋め込みです。図3〜図9の数字と例は論文から筆者が拾ったものです。図10と図11の判定、「筆者の見立て」は筆者の意見です。</p>
+          </section>
+        </div>
+
+        <footer class="post-foot">
+          <a href="../">← ブログの記事一覧へ</a>
+        </footer>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。このページは X の投稿を埋め込んでおり、表示するときに X のスクリプトを読み込みます。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>

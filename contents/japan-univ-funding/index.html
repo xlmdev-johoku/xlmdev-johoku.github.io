@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ja" class="content-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/analytics.js" async></script>
+  <title>日本の大学と研究資金 | XLM開発会議 城北支部</title>
+  <meta name="description" content="日本の研究資金はどこから来て、どこで使われているのか。OECD の統計で研究開発費の流れをサンキー図にし、大学の研究費と研究者の給料を海外と比べました。参考として、各国の研究開発費の総額・GDP比・推移、政府の支援の形なども比べています。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="日本の大学と研究資金 | XLM開発会議 城北支部">
+  <meta property="og:description" content="日本の研究資金の流れと大学の研究費を海外と比べる。各国の研究開発費の比較も参考に。">
+  <meta property="og:url" content="https://xlmdev-johoku.github.io/contents/japan-univ-funding/">
+  <meta property="og:image" content="https://xlmdev-johoku.github.io/images/og/contents-japan-univ-funding.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="日本の大学と研究資金">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@xlm_dev">
+  <link rel="canonical" href="https://xlmdev-johoku.github.io/contents/japan-univ-funding/">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="data/rd.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="XLM開発会議 城北支部 トップへ">
+        <img class="circle-logo" src="../../images/circle-logo-dark.svg" width="760" height="290" alt="">
+      </a>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="../../#event">出展情報</a>
+        <a href="../../#books">頒布物</a>
+        <a href="../../#novelty">〇LM大全</a>
+        <a href="../" aria-current="page">コンテンツ</a>
+        <a href="../../blog/">ブログ</a>
+        <a href="../../#about">サークルについて</a>
+        <a href="../../#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section page-head rd-head">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../../">ホーム</a><span aria-hidden="true"> / </span><a href="../">コンテンツ</a><span aria-hidden="true"> / </span>日本の大学と研究資金</p>
+        <h1 class="section-title"><span class="en">University Funding</span>日本の大学と研究資金</h1>
+        <p class="page-lead">「日本の研究費は少ない」とよく言われます。けれども国全体の研究開発費で見ると、日本は世界でも上位にいます。差が大きいのは、大学の研究を支えるお金と若い研究者の給料・雇用です。このページでは、日本の研究資金がどこから来てどこで使われているのかを図にし、大学の研究費と若い研究者の雇用・給料を統計と海外との比較で見ます。後半には参考として、OECD の統計で各国の研究開発費を比べた図を置きました。</p>
+
+        <section class="rd-keyfigs" aria-label="数字のまとめ">
+          <div class="rd-fig"><span class="rd-fig-num"><span data-k="jpTotal">—</span><span class="unit">兆円</span></span><span class="rd-fig-cap">日本の研究開発費（<span data-k="jpYear">—</span>年）</span></div>
+          <div class="rd-fig"><span class="rd-fig-num"><span data-k="jpUniv">—</span><span class="unit">兆円</span></span><span class="rd-fig-cap">そのうち大学で使われた額</span></div>
+          <div class="rd-fig"><span class="rd-fig-num"><span data-k="univRatio">—</span><span class="unit">倍</span></span><span class="rd-fig-cap">大学の研究者1人あたりの研究開発費で米国は日本の何倍か</span></div>
+          <div class="rd-fig"><span class="rd-fig-num rd-fig-date" data-k="asOf">—</span><span class="rd-fig-cap">OECD の統計を取得した日</span></div>
+        </section>
+
+        <nav class="rd-toc" aria-label="このページの節">
+          <p class="rd-toc-label">研究資金の流れと大学の今</p>
+          <ol>
+            <li><a href="#flow">研究資金の出どころと使い道</a></li>
+            <li><a href="#univ-money">大学の研究を支えるお金</a></li>
+            <li><a href="#agencies">研究費を配る機関の予算</a></li>
+            <li><a href="#univ-income">国立大学の収入の中身</a></li>
+            <li><a href="#young">若い研究者の雇用</a></li>
+            <li><a href="#salary">研究者の給料</a></li>
+            <li><a href="#recent">最近の動き</a></li>
+          </ol>
+          <p class="rd-toc-label">参考：各国の研究開発費を比べる</p>
+          <ol class="rd-toc-ref">
+            <li><a href="#total">総額は換算の仕方で順位が変わる</a></li>
+            <li><a href="#trend">2000年からの推移</a></li>
+            <li><a href="#intensity">GDP 比で比べる</a></li>
+            <li><a href="#structure">誰がお金を出して誰が使うか</a></li>
+            <li><a href="#basic">基礎研究の割合</a></li>
+            <li><a href="#government">政府の研究開発予算の使い道</a></li>
+            <li><a href="#support">企業の研究開発への政府の支援</a></li>
+            <li><a href="#researchers">研究者1人あたりの研究開発費</a></li>
+            <li><a href="#companies">企業1社と国を並べる</a></li>
+            <li><a href="#targets">各国の目標と計画</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 主な内容：日本の大学と研究資金 -->
+    <section class="section" id="japan" aria-labelledby="jpH">
+      <div class="wrap">
+        <h2 class="section-title" id="jpH"><span class="en">Japan</span>研究資金の流れと大学の今</h2>
+        <p class="rd-lead">日本の研究開発費は、購買力平価で換算した総額で世界3位で、GDP 比でも高い水準です（後半の参考の節）。差が大きいのは、大学の研究を支えるお金と若い研究者の給料・雇用です。ここではまず研究資金の流れを図にし、そのあとこの2つを統計で掘り下げます。</p>
+
+        <h3 class="rd-sub-title" id="flow">研究資金の出どころと使い道</h3>
+        <div class="rd-two">
+          <div class="rd-prose"><p data-k="flowLead">—</p></div>
+          <aside class="rd-column">
+            <p class="rd-column-title">大学の基盤経費とは</p>
+            <p>政府が大学に、使い道を決めずにまとめて配るお金のうち、研究に使われたと見積もった分です。OECD の統計では General University Funds（GUF）と呼びます。日本では国立大学の運営費交付金などがこれに当たります。</p>
+            <p>「そのほかの政府の資金」は、科研費のような競争的な研究費や、国からの委託研究などです。</p>
+          </aside>
+        </div>
+        <figure class="rd-figure" aria-labelledby="fSkTitle">
+          <div>
+            <p class="rd-fig-label">図1</p>
+            <p class="rd-fig-title" id="fSkTitle">研究開発費の流れ：誰が出して誰が使ったか（<span id="skTitleArea">日本</span>、<span id="skTitleYear">—</span>年）</p>
+            <p class="rd-fig-sub">左がお金を出した側（負担）、右が研究に使った側（使用）です。帯の太さが金額を表します。単位は <span id="skUnit">億円</span>です。</p>
+          </div>
+          <div class="rd-chart-ctl">
+            <label class="rd-ctl"><span class="rd-ctl-l">国・地域</span><select id="skArea"></select></label>
+            <div class="rd-seg" id="skMode" role="group" aria-label="表示する範囲">
+              <button type="button" class="rd-seg-btn" data-self="show" aria-pressed="true">全体</button>
+              <button type="button" class="rd-seg-btn" data-self="hide" aria-pressed="false">企業の自社研究を除く</button>
+            </div>
+          </div>
+          <p class="rd-fig-sub" id="skNote" aria-live="polite"></p>
+          <div class="rd-chart-box" id="skBox"><svg class="rd-chart" id="sk" role="img" aria-labelledby="fSkTitle"></svg></div>
+          <figcaption class="rd-fig-cap-long">帯や箱に触れると金額と割合が出ます。日本は円、ほかの国は購買力平価で換算したドルで表しています。内訳の合計が総額に足りない分は「大学・非営利団体の自己資金」にまとめました。</figcaption>
+          <div class="rd-findings rd-findings-2" id="skFindings"></div>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="skTable"></div></details>
+        </figure>
+
+        <h3 class="rd-sub-title" id="univ-money">大学の研究を支えるお金が増えていない</h3>
+        <div class="rd-two">
+          <div class="rd-prose"><p data-k="uGLead">—</p></div>
+          <aside class="rd-column">
+            <p class="rd-column-title">大学の研究開発費とは</p>
+            <p>大学で行われた研究開発に使われたお金です。OECD の統計では Higher Education Expenditure on R&amp;D（HERD）と呼びます。研究者の人件費のうち研究に当たる分も含みます。</p>
+            <p>教員が教育や診療に使う時間は含めないため、人件費の何割を研究に数えるかの見積もり方で国ごとの値が変わります。</p>
+          </aside>
+        </div>
+        <figure class="rd-figure" aria-labelledby="uGTitle">
+          <div>
+            <p class="rd-fig-label">図2</p>
+            <p class="rd-fig-title" id="uGTitle">大学の研究開発費の伸び（2000年＝100）</p>
+            <p class="rd-fig-sub">物価の上昇分を除き、購買力平価でドルに換算した値を、2000年を100として表しました。</p>
+          </div>
+          <div class="rd-legend" id="uGLegend"></div>
+          <div class="rd-chart-box" id="uGBox"><svg class="rd-chart" id="uG" role="img" aria-labelledby="uGTitle"></svg></div>
+          <figcaption class="rd-fig-cap-long">線に触れると、その年の各国の値が出ます。点線は2000年の水準（100）です。出典は OECD の主要科学技術指標（MSTI）です。統計の取り方が変わった年（<span data-k="uGBreaks">—</span>）は、その前後で値がつながらないことがあります。英国は2018年の変更で値が大きく跳ねるため外しました。中国は伸びが大きすぎて図に収まらないため外しました。</figcaption>
+          <div class="rd-findings rd-findings-2" id="uGFindings"></div>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="uGTable"></div></details>
+        </figure>
+
+        <div class="rd-prose rd-prose-wide"><p data-k="uFLead">—</p></div>
+        <figure class="rd-figure" aria-labelledby="uFTitle">
+          <div>
+            <p class="rd-fig-label">図3</p>
+            <p class="rd-fig-title" id="uFTitle">日本の大学の研究開発費の出どころの推移（億円）</p>
+            <p class="rd-fig-sub">物価の上昇分を除かない金額です。海外からの資金は年に数十億円と小さいので「自己資金など」に含めました。</p>
+          </div>
+          <div class="rd-legend" id="uFLegend"></div>
+          <div class="rd-chart-box" id="uFBox"><svg class="rd-chart" id="uF" role="img" aria-labelledby="uFTitle"></svg></div>
+          <figcaption class="rd-fig-cap-long">出典は OECD の負担部門別の研究開発費の表で、元は総務省の科学技術研究調査です。「自己資金など」は、大学自身や非営利団体が負担した分と海外からの資金です。</figcaption>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="uFTable"></div></details>
+        </figure>
+
+        <div class="rd-prose rd-prose-wide"><p data-k="uKLead">—</p></div>
+        <figure class="rd-figure" aria-labelledby="uKTitle">
+          <div>
+            <p class="rd-fig-label">図4</p>
+            <p class="rd-fig-title" id="uKTitle">国立大学法人運営費交付金の予算額の推移（億円）</p>
+            <p class="rd-fig-sub">毎年度の当初予算です。物価の上昇分は除いていません。</p>
+          </div>
+          <div class="rd-chart-box" id="uKBox"><svg class="rd-chart" id="uK" role="img" aria-labelledby="uKTitle"></svg></div>
+          <figcaption class="rd-fig-cap-long">線に触れると、その年度の額が出ます。<span id="uKSrc"></span></figcaption>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="uKTable"></div></details>
+        </figure>
+
+        <h3 class="rd-sub-title" id="agencies">研究費を配る機関の予算を比べる</h3>
+        <div class="rd-two">
+          <div class="rd-prose">
+            <p>大学の研究者が応募する研究費で比べると、日本と米国・ドイツの差は国全体の研究開発費よりずっと大きくなります。日本の科研費は2026年度の当初予算で2,479億円です。米国の国立衛生研究所（NIH）は約474.9億ドルで、円に換算すると科研費の約31倍です。</p>
+            <p>人口あたりで比べると、米国（NIH と全米科学財団 NSF の合計）は科研費の約13倍、ドイツ研究振興協会（DFG）は約4倍です。中国の国家自然科学基金委員会（NSFC）は、人口あたりでは日本の約半分です。</p>
+          </div>
+          <aside class="rd-column">
+            <p class="rd-column-title">科研費とは</p>
+            <p>研究者が自分の発想で応募する研究に、国が出す補助金です。日本学術振興会などが審査して配ります。</p>
+            <p>日本にはほかに科学技術振興機構（JST）や日本医療研究開発機構（AMED）の研究費もあり、NIH の予算には自前の研究所の運営費も入っています。厳密に同じものを比べているわけではありません。</p>
+          </aside>
+        </div>
+        <figure class="rd-figure" aria-labelledby="f10Title">
+          <div>
+            <p class="rd-fig-label">図5</p>
+            <p class="rd-fig-title" id="f10Title">主な研究資金配分機関の年間予算（億円、概算）</p>
+            <p class="rd-fig-sub">1ドル＝160円、1ユーロ＝174円、1元＝22.5円で換算しました（日本銀行の2026年11月30日の相場をもとにした概算）。ERC は7年分の計画額を7で割った年平均です。</p>
+          </div>
+          <div class="rd-chart-box" id="f10Box"><svg class="rd-chart" id="f10" role="img" aria-labelledby="f10Title"></svg></div>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f10Table"></div></details>
+        </figure>
+
+        <h3 class="rd-sub-title" id="univ-income">国立大学の収入の中身が変わった</h3>
+        <div class="rd-prose">
+          <p>国立大学の基盤となる運営費交付金の予算は、2004年度の1兆2,415億円から2015年度には1兆945億円まで減り、その後もほぼ横ばいです。代わりに増えたのが、受託研究や補助金など期限と目的が決まった外部資金です。</p>
+        </div>
+        <div class="rd-table-wrap">
+          <table class="rd-table">
+            <caption class="rd-fig-sub" style="caption-side: bottom; text-align: left; padding: 8px 11px;">国立大学の経常収益のうち主な区分。かっこ内は収益全体に占める割合です。</caption>
+            <thead><tr><th scope="col">区分</th><th scope="col">2004年度</th><th scope="col">2024年度</th><th scope="col">変化</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">運営費交付金</th><td>1兆1,654億円（47%）</td><td>1兆828億円（29%）</td><td>約0.9倍</td></tr>
+              <tr><th scope="row">附属病院の収入</th><td>6,245億円（26%）</td><td>1兆4,148億円（39%）</td><td>約2.3倍</td></tr>
+              <tr><th scope="row">外部資金など</th><td>1,718億円（7%）</td><td>7,521億円（20%）</td><td>約4.4倍</td></tr>
+              <tr><th scope="row">授業料など</th><td>3,560億円（15%）</td><td>3,624億円（10%）</td><td>ほぼ横ばい</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rd-prose" style="margin-top: 16px;">
+          <p>収入で一番大きいのは、もう運営費交付金ではなく附属病院の収入です。ただ、病院の収入は診療の対価なので、研究に自由に使えるお金ではありません。使い道の自由な基盤のお金が減り、期限付きのお金で埋めているのが今の姿です。</p>
+        </div>
+
+        <h3 class="rd-sub-title" id="young">若い研究者の雇用が不安定になった</h3>
+        <div class="rd-two">
+          <div class="rd-prose"><p data-k="yNLead">—</p><p data-k="yYLead">—</p></div>
+          <aside class="rd-column">
+            <p class="rd-column-title">任期付きとテニュアトラック</p>
+            <p>任期付きの教員は、3年や5年など決まった期間だけ雇われます。任期が終わると、次の職を探さなければなりません。</p>
+            <p>テニュアトラックは、任期のあいだに審査を受け、通れば任期のない職に移れる仕組みです。</p>
+          </aside>
+        </div>
+        <figure class="rd-figure" aria-labelledby="yNTitle">
+          <div>
+            <p class="rd-fig-label">図6</p>
+            <p class="rd-fig-title" id="yNTitle">国立大学の40歳未満の教員のうち任期付きの割合（%）</p>
+            <p class="rd-fig-sub">85の国立大学の本務教員が対象です。2021年度から助手も数えています。</p>
+          </div>
+          <div class="rd-chart-box" id="yNBox"><svg class="rd-chart" id="yN" role="img" aria-labelledby="yNTitle"></svg></div>
+          <figcaption class="rd-fig-cap-long">線に触れると、その年度の値が出ます。<span id="yNSrc"></span></figcaption>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="yNTable"></div></details>
+        </figure>
+
+        <figure class="rd-figure" aria-labelledby="yYTitle">
+          <div>
+            <p class="rd-fig-label">図7</p>
+            <p class="rd-fig-title" id="yYTitle">大学の本務教員に占める40歳未満の割合（%、国公私立）</p>
+            <p class="rd-fig-sub">3年ごとの調査の値です。</p>
+          </div>
+          <div class="rd-chart-box" id="yYBox"><svg class="rd-chart" id="yY" role="img" aria-labelledby="yYTitle"></svg></div>
+          <figcaption class="rd-fig-cap-long"><span id="yYSrc"></span></figcaption>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="yYTable"></div></details>
+        </figure>
+
+        <div class="rd-prose rd-prose-wide"><p data-k="yPLead">—</p></div>
+        <figure class="rd-figure" aria-labelledby="yPTitle">
+          <div>
+            <p class="rd-fig-label">図8</p>
+            <p class="rd-fig-title" id="yPTitle">博士課程の入学者数（人）</p>
+            <p class="rd-fig-sub">国公私立の合計で、社会人と留学生を含みます。</p>
+          </div>
+          <div class="rd-chart-box" id="yPBox"><svg class="rd-chart" id="yP" role="img" aria-labelledby="yPTitle"></svg></div>
+          <figcaption class="rd-fig-cap-long"><span id="yPSrc"></span></figcaption>
+          <div class="rd-findings rd-findings-2" id="yPFindings"></div>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="yPTable"></div></details>
+        </figure>
+
+        <div class="rd-prose rd-prose-wide"><p data-k="yDLead">—</p></div>
+        <figure class="rd-figure" aria-labelledby="yDTitle">
+          <div>
+            <p class="rd-fig-label">図9</p>
+            <p class="rd-fig-title" id="yDTitle">人口100万人あたりの博士号取得者数（人）</p>
+            <p class="rd-fig-sub">上の棒が2010年度、下の棒が最新の年度です。</p>
+          </div>
+          <div class="rd-legend" id="yDLegend"></div>
+          <div class="rd-chart-box" id="yDBox"><svg class="rd-chart" id="yD" role="img" aria-labelledby="yDTitle"></svg></div>
+          <figcaption class="rd-fig-cap-long">棒に触れると値が出ます。<span id="yDSrc"></span></figcaption>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="yDTable"></div></details>
+        </figure>
+
+        <div class="rd-prose rd-prose-wide"><p data-k="ySLead">—</p></div>
+        <figure class="rd-figure" aria-labelledby="ySTitle">
+          <div>
+            <p class="rd-fig-label">図10</p>
+            <p class="rd-fig-title" id="ySTitle">ポストドクター等の月額の給与（2021年度、%）</p>
+            <p class="rd-fig-sub">延べ人数に対する割合です。50万円以上は、5万円ごとの区分の割合を足しました。</p>
+          </div>
+          <div class="rd-chart-box" id="ySBox"><svg class="rd-chart" id="yS" role="img" aria-labelledby="ySTitle"></svg></div>
+          <figcaption class="rd-fig-cap-long">棒に触れると割合と人数の目安が出ます。<span id="ySSrc"></span></figcaption>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="ySTable"></div></details>
+        </figure>
+
+        <h3 class="rd-sub-title" id="salary">研究者の給料を比べる</h3>
+        <div class="rd-table-wrap">
+          <table class="rd-table">
+            <thead><tr><th scope="col">段階と国</th><th scope="col" class="txt">基準</th><th scope="col">年額（円換算）</th><th scope="col" class="txt">確かめ方</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ポスドク・日本</th><td class="txt">日本学術振興会の特別研究員 PD：月36.2万円</td><td>約434万円</td><td class="txt">公式資料</td></tr>
+              <tr><th scope="row">ポスドク・米国</th><td class="txt">NIH の研究奨励金（NRSA）の経験0年の額：年6万3,480ドル</td><td>約1,016万円</td><td class="txt">NIH の通知を転載した大学のページ（NIH の原文は開けなかった）</td></tr>
+              <tr><th scope="row">ポスドク・ドイツ</th><td class="txt">州の公務員の給与表 TV-L E13（2026年4月〜）：月4,759〜6,765ユーロ</td><td>約994万〜1,412万円</td><td class="txt">州の公式の給与表。年1回の特別手当は含まない</td></tr>
+              <tr><th scope="row">教授・日本</th><td class="txt">国立大学の教授の平均年収。上位の大学でも1,100万円台（2022年度）</td><td>約1,140万円</td><td class="txt">文部科学省のデータをまとめた報道。原資料は未確認</td></tr>
+              <tr><th scope="row">教授・米国</th><td class="txt">博士課程のある大学の正教授の平均（2024〜25年度）：約18.1万ドル。夏の給与を含まない</td><td>約2,900万円</td><td class="txt">未確認（米国大学教授協会 AAUP の資料を開けなかった）</td></tr>
+              <tr><th scope="row">教授・ドイツ</th><td class="txt">最上位の教授職 W3 の基本給（バーデン＝ヴュルテンベルク州、2026年4月〜）：月8,667.56ユーロ。個別に交渉する業績給が加わる</td><td>約1,810万円〜</td><td class="txt">州の公式の給与表</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rd-prose" style="margin-top: 16px;">
+          <p>給料はすべて税や社会保険料を引く前の額で、生活費の違いは調整していません。1ドル＝160円の円安で差が大きく見えている面もあります。それでも、ポスドクで2倍以上という差は、海外と人材を取り合ううえで大きな不利です。</p>
+        </div>
+
+        <h3 class="rd-sub-title" id="recent">最近の動き</h3>
+        <ul class="rd-points">
+          <li><strong>科研費の倍増を要求：</strong>文部科学省は2027年度の概算要求で、科研費に4,552億円を求めました。このうち2,042億円は「強く豊かな日本」投資枠での要求です。実際の額は政府予算案で決まります。</li>
+          <li><strong>補正予算：</strong>2025年度の補正予算では、若手や新しい分野を支える433億円が付きました。このうち科研費は300億円、残りは科学技術振興機構（JST）の創発的研究支援事業です。</li>
+          <li><strong>10兆円の大学ファンド：</strong>国が作った大学向けの基金で、2025年度の運用収益は1兆1,822億円（＋10.7%）でした。国際卓越研究大学の東北大学には、2025年度分として154億円が配られたと報じられています。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ここから参考 -->
+    <section class="section section-alt rd-ref-banner" id="reference" aria-labelledby="refH">
+      <div class="wrap">
+        <p class="rd-ref-kicker">参考</p>
+        <h2 class="section-title" id="refH"><span class="en">Reference</span>各国の研究開発費を比べる</h2>
+        <p class="rd-lead">ここからは参考として、OECD の統計で各国の研究開発費を比べます。総額・推移・GDP 比のほか、お金の出どころと使い道、政府の予算の目的、企業への支援の形、研究者1人あたりの額を並べました。</p>
+      </div>
+    </section>
+
+    <!-- 1. 総額 -->
+    <section class="section" id="total" aria-labelledby="totalH">
+      <div class="wrap">
+        <h2 class="section-title" id="totalH"><span class="en">Total</span>総額は換算の仕方で順位が変わる</h2>
+        <p class="rd-lead">国ごとの研究開発費を比べるには、各国の通貨をドルなどにそろえる必要があります。OECD や日本の科学技術・学術政策研究所（NISTEP）の国際比較は、ふつう<strong>購買力平価</strong>で換算します。<span data-k="totalLead">—</span></p>
+        <div class="rd-two">
+          <figure class="rd-figure" aria-labelledby="f1Title">
+            <div>
+              <p class="rd-fig-label">図11</p>
+              <p class="rd-fig-title" id="f1Title">研究開発費の総額（<span data-k="year">—</span>年、10億ドル）</p>
+              <p class="rd-fig-sub">同じ国の研究開発費を2通りに換算して並べています。</p>
+            </div>
+            <div class="rd-legend" id="f1Legend"></div>
+            <div class="rd-chart-box" id="f1Box"><svg class="rd-chart" id="f1" role="img" aria-labelledby="f1Title"></svg></div>
+            <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f1Table"></div></details>
+          </figure>
+          <aside class="rd-column">
+            <p class="rd-column-title">購買力平価とは</p>
+            <p>同じ物やサービスを買うのに、それぞれの国の通貨でいくら要るかを比べて決めた換算の比率です。物価の安い国の金額は、市場の為替で換算したときより大きくなります。</p>
+            <p>研究開発費の大半は研究者の人件費なので、国内でどれだけの研究ができるかを比べるには購買力平価が向いています。一方で、海外から装置を買う力や、国どうしで研究者を取り合う給料の比較には、市場の為替のほうが実感に近くなります。</p>
+          </aside>
+        </div>
+        <div class="rd-findings" id="f1Findings"></div>
+      </div>
+    </section>
+
+    <!-- 2. 推移 -->
+    <section class="section section-alt" id="trend" aria-labelledby="trendH">
+      <div class="wrap">
+        <h2 class="section-title" id="trendH"><span class="en">Trend</span>2000年からの推移</h2>
+        <p class="rd-lead"><span data-k="trendLead">—</span></p>
+        <figure class="rd-figure" aria-labelledby="f2Title">
+          <div>
+            <p class="rd-fig-label">図12</p>
+            <p class="rd-fig-title" id="f2Title"><span id="f2TitleText">研究開発費の推移</span></p>
+            <p class="rd-fig-sub" id="f2Sub"></p>
+          </div>
+          <div class="rd-chart-ctl">
+            <div class="rd-seg" role="group" aria-label="表示する値">
+              <button type="button" class="rd-seg-btn" data-mode="real" aria-pressed="true">総額（2020年の物価）</button>
+              <button type="button" class="rd-seg-btn" data-mode="pct" aria-pressed="false">GDP 比</button>
+            </div>
+            <label class="rd-ctl"><span class="rd-ctl-l">ほかの国を重ねる</span><select id="f2Extra"><option value="">選ばない</option></select></label>
+          </div>
+          <div class="rd-legend" id="f2Legend"></div>
+          <div class="rd-chart-box" id="f2Box"><svg class="rd-chart" id="f2" role="img" aria-labelledby="f2Title"></svg></div>
+          <figcaption class="rd-fig-cap-long">線に触れると、その年の各国の値が出ます。「総額」は、物価の上昇分を除いた2020年の物価での値を、購買力平価でドルに換算したものです。</figcaption>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f2Table"></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. GDP比 -->
+    <section class="section" id="intensity" aria-labelledby="intH">
+      <div class="wrap">
+        <h2 class="section-title" id="intH"><span class="en">Intensity</span>GDP 比で比べる</h2>
+        <p class="rd-lead">総額は国の経済の大きさにほぼ比例します。経済の大きさのわりにどれだけ研究開発にお金を使っているかは、<strong>GDP 比</strong>で比べます。<span data-k="intLead">—</span></p>
+        <div class="rd-two">
+          <figure class="rd-figure" aria-labelledby="f3Title">
+            <div>
+              <p class="rd-fig-label">図13</p>
+              <p class="rd-fig-title" id="f3Title">研究開発費の GDP 比（各国の最新年、%）</p>
+              <p class="rd-fig-sub">OECD の統計に値がある国をすべて並べています。点線は EU と OECD 全体の値です。</p>
+            </div>
+            <div class="rd-chart-box" id="f3Box"><svg class="rd-chart" id="f3" role="img" aria-labelledby="f3Title"></svg></div>
+            <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f3Table"></div></details>
+          </figure>
+          <aside class="rd-column">
+            <p class="rd-column-title">GDP 比とは</p>
+            <p>国内で1年間に使われた研究開発費を、その年の国内総生産（GDP）で割った値です。「研究開発集約度」とも呼びます。</p>
+            <p>GDP 比が高い国は、企業の研究開発が大きい国です。たとえばイスラエルは研究開発費の9割以上を企業が使い、その資金の4割以上は海外から来ています（図14）。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 負担と使用 -->
+    <section class="section section-alt" id="structure" aria-labelledby="strH">
+      <div class="wrap">
+        <h2 class="section-title" id="strH"><span class="en">Structure</span>誰がお金を出して誰が使うか</h2>
+        <p class="rd-lead">研究開発費の統計には、お金を出した側で分ける<strong>負担</strong>と、実際に研究に使った側で分ける<strong>使用</strong>の2つの見方があります。<span data-k="strLead">—</span></p>
+        <div class="rd-two">
+          <figure class="rd-figure" aria-labelledby="f4Title">
+            <div>
+              <p class="rd-fig-label">図14</p>
+              <p class="rd-fig-title" id="f4Title"><span id="f4TitleText">研究開発費の負担の内訳（%）</span></p>
+              <p class="rd-fig-sub">各国の最新年の値です。年は棒の右に書いています。</p>
+            </div>
+            <div class="rd-chart-ctl">
+              <div class="rd-seg" role="group" aria-label="内訳の見方">
+                <button type="button" class="rd-seg-btn" data-view="fund" aria-pressed="true">負担（お金を出す側）</button>
+                <button type="button" class="rd-seg-btn" data-view="perf" aria-pressed="false">使用（研究をする側）</button>
+              </div>
+            </div>
+            <div class="rd-legend" id="f4Legend"></div>
+            <div class="rd-chart-box" id="f4Box"><svg class="rd-chart" id="f4" role="img" aria-labelledby="f4Title"></svg></div>
+            <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f4Table"></div></details>
+          </figure>
+          <aside class="rd-column">
+            <p class="rd-column-title">負担と使用</p>
+            <p>政府が大学に研究費を配ると、負担は「政府」、使用は「大学」に数えます。企業が大学と共同研究をすると、負担は「企業」、使用は「大学」です。</p>
+            <p>「その他」は大学や非営利団体が自分で出したお金です。中国は海外とその他を分けて公表していないので、企業と政府の残りをまとめて「その他」にしています。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 基礎研究 -->
+    <section class="section" id="basic" aria-labelledby="basicH">
+      <div class="wrap">
+        <h2 class="section-title" id="basicH"><span class="en">Basic Research</span>基礎研究の割合</h2>
+        <p class="rd-lead">研究開発は、すぐの応用を考えない<strong>基礎研究</strong>、目的に向けた<strong>応用研究</strong>、製品や工程を作る<strong>開発研究</strong>に分けて数えます。<span data-k="basicLead">—</span></p>
+        <figure class="rd-figure" aria-labelledby="f5Title">
+          <div>
+            <p class="rd-fig-label">図15</p>
+            <p class="rd-fig-title" id="f5Title">研究開発費のうち基礎研究の割合（%）</p>
+            <p class="rd-fig-sub">研究開発費が300億ドル（購買力平価）以上の国を並べています。基礎研究費の GDP 比を研究開発費の GDP 比で割って求めました。2018年より前の値しかない国（ドイツ・英国など）は載せていません。</p>
+          </div>
+          <div class="rd-chart-box" id="f5Box"><svg class="rd-chart" id="f5" role="img" aria-labelledby="f5Title"></svg></div>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f5Table"></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. GBARD -->
+    <section class="section section-alt" id="government" aria-labelledby="govH">
+      <div class="wrap">
+        <h2 class="section-title" id="govH"><span class="en">Government</span>政府の研究開発予算の使い道</h2>
+        <p class="rd-lead">政府の研究開発予算を目的で分けると、国ごとの考え方の違いがはっきり出ます。<span data-k="govLead">—</span></p>
+        <div class="rd-two">
+          <figure class="rd-figure" aria-labelledby="f6Title">
+            <div>
+              <p class="rd-fig-label">図16</p>
+              <p class="rd-fig-title" id="f6Title">政府の研究開発予算（GBARD）の目的別の割合（%）</p>
+              <p class="rd-fig-sub">棒の右は予算の総額（10億ドル、購買力平価）です。中国と韓国は目的別の値が OECD の統計にありません。</p>
+            </div>
+            <div class="rd-legend" id="f6Legend"></div>
+            <div class="rd-chart-box" id="f6Box"><svg class="rd-chart" id="f6" role="img" aria-labelledby="f6Title"></svg></div>
+            <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f6Table"></div></details>
+          </figure>
+          <aside class="rd-column">
+            <p class="rd-column-title">GBARD とは</p>
+            <p>Government Budget Allocations for R&amp;D の略で、政府が予算で研究開発に割り当てた額です。実際に使った額ではなく、予算の段階の額を数えます。</p>
+            <p>「基礎的な研究」は、目的を決めずに出す研究費（日本なら科研費など）と、大学の運営費のうち研究に当たる分の合計です。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 税制 -->
+    <section class="section" id="support" aria-labelledby="supH">
+      <div class="wrap">
+        <h2 class="section-title" id="supH"><span class="en">Support</span>企業の研究開発への政府の支援</h2>
+        <p class="rd-lead">政府は企業の研究開発を、補助金や委託費として<strong>直接</strong>お金を出す形と、法人税を減らす<strong>税制</strong>の形で支えています。<span data-k="supLead">—</span></p>
+        <div class="rd-two">
+          <figure class="rd-figure" aria-labelledby="f7Title">
+            <div>
+              <p class="rd-fig-label">図17</p>
+              <p class="rd-fig-title" id="f7Title">企業の研究開発への政府の支援（GDP 比、%）</p>
+              <p class="rd-fig-sub">直接の資金と税制による支援を積み上げています。各国の最新年の値です。</p>
+            </div>
+            <div class="rd-legend" id="f7Legend"></div>
+            <div class="rd-chart-box" id="f7Box"><svg class="rd-chart" id="f7" role="img" aria-labelledby="f7Title"></svg></div>
+            <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f7Table"></div></details>
+          </figure>
+          <aside class="rd-column">
+            <p class="rd-column-title">研究開発税制</p>
+            <p>企業が研究開発に使った額の一部を、法人税から差し引ける仕組みです。政府にとっては、受け取るはずだった税が減る形の支出になります。</p>
+            <p>補助金と違って政府が研究の中身を選ばないので、企業が自分で選んだ研究を広く支えられます。その分、政府が力を入れたい分野に絞ることはできません。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 研究者1人あたり -->
+    <section class="section section-alt" id="researchers" aria-labelledby="rsH">
+      <div class="wrap">
+        <h2 class="section-title" id="rsH"><span class="en">Per Researcher</span>研究者1人あたりの研究開発費</h2>
+        <p class="rd-lead">研究者の数は、研究に使った時間で換算した<strong>専従換算</strong>で数えるのが国際的な決まりです。大学の教員なら、教育などに使った時間を除いて数えます。<span data-k="rsLead">—</span></p>
+        <figure class="rd-figure" aria-labelledby="f8Title">
+          <div>
+            <p class="rd-fig-label">図18</p>
+            <p class="rd-fig-title" id="f8Title">研究者1人あたりの研究開発費（千ドル、購買力平価）</p>
+            <p class="rd-fig-sub">「全体」は国全体の研究開発費を研究者数で割った値、「大学」は大学部門の研究開発費を大学の研究者数で割った値です。</p>
+          </div>
+          <div class="rd-legend" id="f8Legend"></div>
+          <div class="rd-chart-box" id="f8Box"><svg class="rd-chart" id="f8" role="img" aria-labelledby="f8Title"></svg></div>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f8Table"></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 9. 企業 -->
+    <section class="section" id="companies" aria-labelledby="coH">
+      <div class="wrap">
+        <h2 class="section-title" id="coH"><span class="en">Companies</span>企業1社と国を並べる</h2>
+        <p class="rd-lead" id="coLead"></p>
+        <figure class="rd-figure" aria-labelledby="f9Title">
+          <div>
+            <p class="rd-fig-label">図19</p>
+            <p class="rd-fig-title" id="f9Title">企業の研究開発費と国の研究開発費（10億ドル、市場の為替）</p>
+            <p class="rd-fig-sub" id="f9Sub"></p>
+          </div>
+          <div class="rd-legend" id="f9Legend"></div>
+          <div class="rd-chart-box" id="f9Box"><svg class="rd-chart" id="f9" role="img" aria-labelledby="f9Title"></svg></div>
+          <details class="rd-table-details"><summary>表で見る</summary><div class="rd-table-wrap" id="f9Table"></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 11. 目標 -->
+    <section class="section section-alt" id="targets" aria-labelledby="tgH">
+      <div class="wrap">
+        <h2 class="section-title" id="tgH"><span class="en">Targets</span>各国の目標と計画</h2>
+        <p class="rd-lead">多くの国や地域が、研究開発費の GDP 比や金額に目標を掲げています。提案の段階のものは、交渉で額が変わることがあります。</p>
+        <ul class="rd-targets" id="targetList"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="notes" aria-labelledby="notesH">
+      <div class="wrap">
+        <h2 class="section-title" id="notesH"><span class="en">Notes</span>読み方の注意と出典</h2>
+        <ul class="rd-note-list">
+          <li>国際比較の値は OECD の主要科学技術指標（MSTI）などから取りました。国によって最新の年が違うので、図や表には年を添えています。</li>
+          <li>OECD が「推計値」「暫定値」「定義が OECD の基準と異なる」などの印を付けている値には、表で印を付けました。米国とイスラエルの値には「定義が異なる」の印が付いています。</li>
+          <li>市場の為替での換算は、自国通貨の研究開発費をその年の年平均の為替で割って求めました。台湾は OECD の為替の表に無いので、市場の為替での値を出していません。</li>
+          <li>中国は OECD の加盟国ではありませんが、OECD の統計に値が載っています。国によっては OECD の統計より新しい年の値を自国で発表していますが、このページの図は国をそろえるために OECD の値（<span data-k="year">—</span>年まで）を使っています。</li>
+          <li>日本の節と企業の節、各国の目標は、各機関の資料と報道で確かめた値です。出典は下の一覧にあります。</li>
+          <li id="asOfNote">—</li>
+        </ul>
+        <h3 class="rd-sub-title">出典</h3>
+        <ul class="rd-sources" id="sourceList"></ul>
+        <p class="note">誤りに気付かれた方は、X（<a href="https://x.com/xlm_dev" rel="noopener" target="_blank">@xlm_dev</a>）までお知らせください。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand-name">XLM開発会議 <b>城北支部</b></span>
+      <a class="footer-x" href="https://x.com/xlm_dev" rel="noopener" target="_blank"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@xlm_dev</span></a>
+      <a class="footer-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSfa0vMUp9T4L2N7PCdQwbP4U8q5azS8LR5XxJe7ykYqs90m5w/viewform" rel="noopener" target="_blank">お問い合わせ</a>
+      <small class="footer-note">このサイトはアクセスの集計に Google アナリティクス（Cookie を使用）を利用しています。</small>
+      <small>&copy; 2026 XLM開発会議 城北支部</small>
+    </div>
+  </footer>
+</body>
+</html>
